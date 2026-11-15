@@ -54,6 +54,7 @@ flutter:
     - assets/audio/ps/
     - assets/audio/fa/
     - assets/audio/ar/
+    - assets/audio/ur/
     - assets/templates/thumbnails/
     - assets/templates/
     - assets/fonts/

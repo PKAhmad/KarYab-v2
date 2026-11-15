@@ -119,7 +119,7 @@ class TtsService {
     await stop();
     final myRequestId = _requestId;
 
-    // Pre-generated clips (Phase 14): a fixed set of ps/fa/ar texts has a
+    // Pre-generated clips (Phase 14): a fixed set of ps/fa/ar/ur texts has a
     // recorded ElevenLabs clip bundled as an asset (see
     // prerecorded_voice.dart). Play the asset instead of the Azure
     // round-trip. Any text that misses the lookup (dynamic texts, de/en,

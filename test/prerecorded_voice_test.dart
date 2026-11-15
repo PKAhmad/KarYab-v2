@@ -5,28 +5,32 @@ import 'package:karyab/services/prerecorded_voice.dart';
 
 // Phase 14 pilot: every manifest entry must have its compressed clip
 // bundled, and the (language + exact text) lookup must hit only for the
-// recorded texts in ps/fa/ar.
+// recorded texts in ps/fa/ar/ur.
 void main() {
   group('prerecorded voice assets', () {
     test(
-        'manifest covers pilot 11 per language + full Pashto/Persian/Arabic '
-        'packs', () {
-      expect(kPrerecordedVoice.keys, containsAll(<String>['ps', 'fa', 'ar']));
+        'manifest covers pilot 11 per language + full Pashto/Persian/Arabic/'
+        'Urdu packs', () {
+      expect(
+          kPrerecordedVoice.keys, containsAll(<String>['ps', 'fa', 'ar', 'ur']));
       // Pilot: 11 clips in each of ps/fa/ar. Full packs: +224 Pashto
       // clips (workspace/karyab/voice/full/ps-list.json), +221
-      // Persian clips (workspace/karyab/voice/full/fa-list.json) and
-      // +224 Arabic clips (workspace/karyab/voice/full/ar-list.json).
+      // Persian clips (workspace/karyab/voice/full/fa-list.json),
+      // +224 Arabic clips (workspace/karyab/voice/full/ar-list.json) and
+      // +234 Urdu clips (workspace/karyab/voice/full/ur-list.json).
       expect(kPrerecordedVoice['ps']!.length, 235,
           reason: 'ps should have 11 pilot + 224 full-pack clips');
       expect(kPrerecordedVoice['fa']!.length, 232,
           reason: 'fa should have 11 pilot + 221 full-pack clips');
       expect(kPrerecordedVoice['ar']!.length, 235,
           reason: 'ar should have 11 pilot + 224 full-pack clips');
+      expect(kPrerecordedVoice['ur']!.length, 234,
+          reason: 'ur should have 234 full-pack clips');
       var total = 0;
       kPrerecordedVoice.forEach((lang, byText) {
         total += byText.length;
       });
-      expect(total, 702);
+      expect(total, 936);
     });
 
     test('every entry has its asset file present and larger than 1 KB', () {
@@ -147,6 +151,30 @@ void main() {
             'غير مضمون، والشهادة المشتراة لا قيمة لها ويمكن أن تسبب لك '
             'مشاكل كبيرة. التسجيل آمن فقط في الصفحات الرسمية.'),
         'audio/ar/ar_guides_exam_step_register.mp3',
+      );
+    });
+
+    test('hits for full-pack Urdu texts (education gate, permissions, '
+        'questionnaire, guides)', () {
+      expect(
+        prerecordedVoiceAsset('ur', 'کیا آپ پڑھنا اور لکھنا جانتے ہیں؟'),
+        'audio/ur/ur_education_gate_question.mp3',
+      );
+      expect(
+        prerecordedVoiceAsset('ur', 'یہ بٹن کیمرے کی اجازت دیتا ہے'),
+        'audio/ur/ur_permissions_camera.mp3',
+      );
+      expect(
+        prerecordedVoiceAsset('ur', 'آپ کے پاس کون سی مہارتیں ہیں؟'),
+        'audio/ur/ur_questionnaire_q8_skills.mp3',
+      );
+      expect(
+        prerecordedVoiceAsset(
+            'ur',
+            'یہ رہنمائیں آپ کو سرکاری راستہ دکھاتی ہیں، قدم بہ قدم۔ ایک قدم '
+            'کے بعد دوسرا کریں، اور جب کوئی قدم مکمل ہو جائے تو اسے نشان زد '
+            'کریں۔ آپ ہر قدم سن سکتے ہیں۔'),
+        'audio/ur/ur_guides_intro.mp3',
       );
     });
 
