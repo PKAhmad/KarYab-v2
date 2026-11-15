@@ -1089,9 +1089,18 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
               ),
             ),
           ),
-          _LangPill(
-            lang: _lang,
-            onLanguageChanged: (_, __) {
+          KLanguageDropdown(
+            currentLang: _lang,
+            onSelect: (newLang) async {
+              final provider = context.read<LanguageProvider>();
+              final currentVoiceMode = provider.voiceMode;
+              // Switching TO English always forces the educated interface;
+              // switching between Pashto/Dari leaves voiceMode untouched.
+              final voiceMode = newLang == 'en' ? false : currentVoiceMode;
+              final prefs = await SharedPreferences.getInstance();
+              await prefs.setBool('voice_mode', voiceMode);
+              await prefs.setString('app_language', newLang);
+              provider.syncFromNav(newLang, voiceMode: voiceMode);
               if (mounted) setState(() {});
             },
           ),
@@ -2238,209 +2247,6 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
           ],
         ),
       ],
-    );
-  }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Language pill — same style/behavior as introduction_screen.dart's _LangPill
-// ─────────────────────────────────────────────────────────────────────────────
-
-class _LangPill extends StatelessWidget {
-  static const Color _navy = KColors.navy;
-
-  final String lang;
-  final void Function(String newLang, bool voiceMode)? onLanguageChanged;
-
-  const _LangPill({required this.lang, this.onLanguageChanged});
-
-  String get _label {
-    switch (lang) {
-      case 'ps':
-        return 'PS';
-      case 'fa':
-        return 'FA';
-      case 'ar':
-        return 'AR';
-      case 'ur':
-        return 'UR';
-      default:
-        return 'EN';
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        final provider = context.read<LanguageProvider>();
-        final currentVoiceMode = provider.voiceMode;
-        showModalBottomSheet(
-          context: context,
-          backgroundColor: Colors.transparent,
-          isScrollControlled: true,
-          builder: (ctx) => _LanguagePicker(
-            currentLang: lang,
-            onSelect: (newLang) async {
-              Navigator.pop(ctx);
-              // Switching TO English always forces the educated interface;
-              // switching between Pashto/Dari leaves voiceMode untouched.
-              final voiceMode = newLang == 'en' ? false : currentVoiceMode;
-              final prefs = await SharedPreferences.getInstance();
-              await prefs.setBool('voice_mode', voiceMode);
-              await prefs.setString('app_language', newLang);
-              provider.syncFromNav(newLang, voiceMode: voiceMode);
-              onLanguageChanged?.call(newLang, voiceMode);
-            },
-          ),
-        );
-      },
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-        decoration: BoxDecoration(
-          color: _navy,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color: _navy.withValues(alpha: 0.20),
-              blurRadius: 8,
-              offset: const Offset(0, 3),
-            ),
-          ],
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              _label,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.5,
-              ),
-            ),
-            const SizedBox(width: 4),
-            const Icon(
-              Icons.keyboard_arrow_down_rounded,
-              color: Colors.white,
-              size: 14,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Language picker bottom sheet — same as introduction_screen.dart's
-// ─────────────────────────────────────────────────────────────────────────────
-
-class _LanguagePicker extends StatelessWidget {
-  static const Color _navy = KColors.navy;
-  static const Color _green = KColors.green;
-
-  final String currentLang;
-  final ValueChanged<String> onSelect;
-
-  const _LanguagePicker({required this.currentLang, required this.onSelect});
-
-  @override
-  Widget build(BuildContext context) {
-    final langs = [
-      {'code': 'ps', 'native': 'پښتو', 'roman': 'Pashto'},
-      {'code': 'fa', 'native': 'دری', 'roman': 'Dari'},
-      {'code': 'ar', 'native': 'العربية', 'roman': 'Arabic'},
-      {'code': 'ur', 'native': 'اردو', 'roman': 'Urdu'},
-      {'code': 'en', 'native': 'English', 'roman': 'English'},
-    ];
-    return Container(
-      padding: const EdgeInsets.fromLTRB(16, 20, 16, 32),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Center(
-            child: Container(
-              width: 36,
-              height: 4,
-              decoration: BoxDecoration(
-                color: KColors.handle,
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-          ),
-          const SizedBox(height: 18),
-          const Text(
-            'Language / ژبه / زبان',
-            style: TextStyle(
-              color: _navy,
-              fontSize: 15,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          const SizedBox(height: 14),
-          ...langs.map((e) {
-            final isSelected = e['code'] == currentLang;
-            return GestureDetector(
-              onTap: () => onSelect(e['code']!),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 150),
-                margin: const EdgeInsets.only(bottom: 10),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 14,
-                ),
-                decoration: BoxDecoration(
-                  color: isSelected
-                      ? _green.withValues(alpha: 0.08)
-                      : KColors.pageBase,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(
-                    color: isSelected ? _green : KColors.borderSoft,
-                    width: isSelected ? 2.0 : 1.2,
-                  ),
-                ),
-                child: Row(
-                  children: [
-                    Text(
-                      e['native']!,
-                      style: TextStyle(
-                        color: _navy,
-                        fontSize: 16,
-                        fontWeight: isSelected
-                            ? FontWeight.w800
-                            : FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      e['roman']!,
-                      style: const TextStyle(
-                        color: KColors.textSecondary,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    const Spacer(),
-                    if (isSelected)
-                      const Icon(
-                        Icons.check_circle_rounded,
-                        color: _green,
-                        size: 20,
-                      ),
-                  ],
-                ),
-              ),
-            );
-          }),
-        ],
-      ),
     );
   }
 }

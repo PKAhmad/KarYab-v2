@@ -41,6 +41,18 @@ void main() {
       });
     });
 
+    test('no key has leading or trailing whitespace', () {
+      // Phase 16 fix: one ps key once carried a trailing space, which
+      // the trimming lookup could never match, so that option silently
+      // fell through to the live voice. Every key must equal its trim.
+      kPrerecordedVoice.forEach((lang, byText) {
+        for (final text in byText.keys) {
+          expect(text, text.trim(),
+              reason: 'key with surrounding whitespace in $lang: "$text"');
+        }
+      });
+    });
+
     test('every asset path follows assets/audio/<lang>/<key>.mp3', () {
       kPrerecordedVoice.forEach((lang, byText) {
         for (final asset in byText.values) {
@@ -135,6 +147,13 @@ void main() {
             'غير مضمون، والشهادة المشتراة لا قيمة لها ويمكن أن تسبب لك '
             'مشاكل كبيرة. التسجيل آمن فقط في الصفحات الرسمية.'),
         'audio/ar/ar_guides_exam_step_register.mp3',
+      );
+    });
+
+    test('hits for the part-time availability option (Phase 16 fix)', () {
+      expect(
+        prerecordedVoiceAsset('ps', 'تایل سایټ یعنی له څلوېښت ساعتونو کم'),
+        'audio/ps/ps_questionnaire_opt_avail_parttime.mp3',
       );
     });
 

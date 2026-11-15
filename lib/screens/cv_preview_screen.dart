@@ -491,6 +491,12 @@ class _CvPreviewScreenState extends State<CvPreviewScreen> {
                   const SizedBox(height: 8),
                   _buildCvPreview(),
                   const SizedBox(height: 12),
+                  // CEO order 2026-11-15: the action buttons sit
+                  // above the status panel (AtsCheckPanel), inside
+                  // the scroll column - no longer fixed at the
+                  // bottom of the screen with the status on top.
+                  _buildBottomButtons(lang, showSpeaker),
+                  const SizedBox(height: 12),
                   AtsCheckPanel(
                     language: lang,
                     items: _atsItems,
@@ -502,7 +508,6 @@ class _CvPreviewScreenState extends State<CvPreviewScreen> {
               ),
             ),
           ),
-          _buildBottomButtons(lang, showSpeaker),
         ],
       ),
     );
@@ -664,7 +669,7 @@ class _CvPreviewScreenState extends State<CvPreviewScreen> {
   }
 
 
-  // ── Bottom buttons (fixed) ────────────────────────────────────────────────
+  // ── Action buttons (in the scroll column, above the status panel) ───────
 
   Widget _buildBottomButtons(String lang, bool showSpeaker) {
     final downloadLabel = lang == 'ps' ? 'ډاونلوډ کړئ CV '

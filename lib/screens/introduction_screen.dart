@@ -941,11 +941,10 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
 
   // ── The Karyab name box ──────────────────────────────────────────────
   // The hero box of the new-user home: the KarYab name, the page
-  // title and the subtitle. Phase 13: it used to sit inside the
-  // scroll content, below the official-letters and guides cards and
-  // below the language/sound row. The CEO asked for the name box to
-  // be the first thing on the home page, so build() now renders it
-  // above everything else and the controls row sits below it.
+  // title and the subtitle. Phase 13 moved it to the very top of the
+  // home page; the CEO's 2026-11-15 order reversed that again: the
+  // language and sound controls now sit on top of all, and build()
+  // renders this box directly below the controls row.
   Widget _heroNameBox() {
     return KGlassSurface(
       borderRadius: 24,
@@ -1039,36 +1038,35 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  // ── Phase 13: the Karyab name box comes first ─────────
-                  // Nothing renders above it: no card, no button. The
-                  // language pill and the sound toggle that used to
-                  // share the top row with a small text logo now sit in
-                  // their own controls row BELOW the name box. The box
-                  // exists in the new-user state; returning users (who
-                  // have their welcome box in the content) go straight
-                  // to the controls row, as before.
-                  if (!_cvCreated && !_ausbildungCvCreated) ...[
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                      child: Center(
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 430),
-                          child: _heroNameBox(),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                  ],
-
                   // ── Controls row (language + sound) ─────────────────────
+                  // CEO order 2026-11-15: the language and sound icons
+                  // sit on top of all, ABOVE the Karyab name box. This
+                  // reverses the Phase 13 order (name box first, the
+                  // controls row below it).
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        _LangPill(
-                          lang: _lang,
-                          onLanguageChanged: (newLang, voiceMode) {
+                        KLanguageDropdown(
+                          currentLang: _lang,
+                          onSelect: (newLang) async {
+                            final provider =
+                                context.read<LanguageProvider>();
+                            final currentVoiceMode = provider.voiceMode;
+                            // Switching TO English always forces the
+                            // educated interface; switching between
+                            // Pashto/Dari leaves voiceMode untouched -
+                            // that was set explicitly on the education
+                            // screen.
+                            final voiceMode =
+                                newLang == 'en' ? false : currentVoiceMode;
+                            final prefs =
+                                await SharedPreferences.getInstance();
+                            await prefs.setBool('voice_mode', voiceMode);
+                            await prefs.setString('app_language', newLang);
+                            provider.syncFromNav(newLang,
+                                voiceMode: voiceMode);
                             if (mounted) {
                               setState(() => _voiceMode = voiceMode);
                             }
@@ -1089,6 +1087,24 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
                       ],
                     ),
                   ),
+
+                  // ── The Karyab name box ─────────────────────────────────
+                  // Below the controls row since the CEO's 2026-11-15
+                  // order (Phase 13 had it first). The box exists in
+                  // the new-user state; returning users (who have their
+                  // welcome box in the content) skip it, as before.
+                  if (!_cvCreated && !_ausbildungCvCreated) ...[
+                    const SizedBox(height: 12),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 430),
+                          child: _heroNameBox(),
+                        ),
+                      ),
+                    ),
+                  ],
 
                   const SizedBox(height: 16),
 
@@ -2031,163 +2047,6 @@ class _MyCvScreenState extends State<_MyCvScreen> {
           exists: widget.ausbildungExists,
         ),
       ],
-    );
-  }
-}
-
-// ── Language pill ─────────────────────────────────────────────────────────────
-
-class _LangPill extends StatelessWidget {
-  final String lang;
-  // Called after the language switch (and its SharedPreferences /
-  // LanguageProvider updates) completes, so the parent screen can refresh
-  // any of its own local state that depends on voiceMode (e.g. which tile
-  // grid to show) immediately instead of waiting for the next screen load.
-  final void Function(String newLang, bool voiceMode)? onLanguageChanged;
-
-  const _LangPill({required this.lang, this.onLanguageChanged});
-
-  String get _label {
-    switch (lang) {
-      case 'ps':
-        return 'PS';
-      case 'fa':
-        return 'FA';
-      case 'ar':
-        return 'AR';
-      case 'ur':
-        return 'UR';
-      default:
-        return 'EN';
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return KLangPill(
-      label: _label,
-      onTap: () {
-        final provider = context.read<LanguageProvider>();
-        final currentVoiceMode = provider.voiceMode;
-        showModalBottomSheet(
-          context: context,
-          backgroundColor: Colors.transparent,
-          isScrollControlled: true,
-          builder: (ctx) => _LanguagePicker(
-            currentLang: lang,
-            onSelect: (newLang) async {
-              Navigator.pop(ctx);
-              // Switching TO English always forces the educated interface;
-              // switching between Pashto/Dari leaves voiceMode untouched —
-              // that was set explicitly on the education screen.
-              final voiceMode = newLang == 'en' ? false : currentVoiceMode;
-              final prefs = await SharedPreferences.getInstance();
-              await prefs.setBool('voice_mode', voiceMode);
-              await prefs.setString('app_language', newLang);
-              provider.syncFromNav(newLang, voiceMode: voiceMode);
-              onLanguageChanged?.call(newLang, voiceMode);
-            },
-          ),
-        );
-      },
-    );
-  }
-}
-
-// ── Language picker bottom sheet ──────────────────────────────────────────────
-
-class _LanguagePicker extends StatelessWidget {
-  static const Color _navy = KColors.navy;
-  static const Color _green = KColors.green;
-
-  final String currentLang;
-  final ValueChanged<String> onSelect;
-
-  const _LanguagePicker({required this.currentLang, required this.onSelect});
-
-  @override
-  Widget build(BuildContext context) {
-    final langs = [
-      {'code': 'ps', 'native': 'پښتو', 'roman': 'Pashto'},
-      {'code': 'fa', 'native': 'دری', 'roman': 'Dari'},
-      {'code': 'ar', 'native': 'العربية', 'roman': 'Arabic'},
-      {'code': 'ur', 'native': 'اردو', 'roman': 'Urdu'},
-      {'code': 'en', 'native': 'English', 'roman': 'English'},
-    ];
-    return Container(
-      padding: const EdgeInsets.fromLTRB(16, 20, 16, 32),
-      decoration: kSheetDecoration,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Center(child: KSheetHandle()),
-          const SizedBox(height: 18),
-          const Text(
-            'Language / ژبه / زبان',
-            style: TextStyle(
-              color: _navy,
-              fontSize: 15,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          const SizedBox(height: 14),
-          ...langs.map((e) {
-            final isSelected = e['code'] == currentLang;
-            return GestureDetector(
-              onTap: () => onSelect(e['code']!),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 150),
-                margin: const EdgeInsets.only(bottom: 10),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 14,
-                ),
-                decoration: BoxDecoration(
-                  color: isSelected
-                      ? _green.withValues(alpha: 0.08)
-                      : KColors.pageBase,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(
-                    color: isSelected ? _green : KColors.borderSoft,
-                    width: isSelected ? 2.0 : 1.2,
-                  ),
-                ),
-                child: Row(
-                  children: [
-                    Text(
-                      e['native']!,
-                      style: TextStyle(
-                        color: _navy,
-                        fontSize: 16,
-                        fontWeight: isSelected
-                            ? FontWeight.w800
-                            : FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      e['roman']!,
-                      style: const TextStyle(
-                        color: KColors.textSecondary,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    const Spacer(),
-                    if (isSelected)
-                      const Icon(
-                        Icons.check_circle_rounded,
-                        color: _green,
-                        size: 20,
-                      ),
-                  ],
-                ),
-              ),
-            );
-          }),
-        ],
-      ),
     );
   }
 }

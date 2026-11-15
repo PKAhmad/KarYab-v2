@@ -217,7 +217,7 @@ const Map<String, Map<String, String>> kPrerecordedVoice = {
     'مورنۍ ژبه': 'audio/ps/ps_questionnaire_mother_tongue.mp3',
     'څرنګه کار غواړی پیدا کړي؟': 'audio/ps/ps_questionnaire_q13_availability.mp3',
     'فول سایټ یعنی څلوېښت ساعته': 'audio/ps/ps_questionnaire_opt_avail_fulltime.mp3',
-    'تایل سایټ یعنی له څلوېښت ساعتونو کم ': 'audio/ps/ps_questionnaire_opt_avail_parttime.mp3',
+    'تایل سایټ یعنی له څلوېښت ساعتونو کم': 'audio/ps/ps_questionnaire_opt_avail_parttime.mp3',
     'مینی جوب یعنی لږ ساعته کار': 'audio/ps/ps_questionnaire_opt_avail_flexible.mp3',
     'زمستاګ او زونتاګ یعنی د اونۍ پای (شنبه او یکشنبه)': 'audio/ps/ps_questionnaire_opt_avail_weekends.mp3',
     'کله نوی کار شروع کولی شئ؟': 'audio/ps/ps_questionnaire_q14_start.mp3',

@@ -370,6 +370,11 @@ class _AusbildungDocumentPreviewScreenState
                 children: [
                   _buildCvSection(),
                   const SizedBox(height: 12),
+                  _buildAusbildungPostingsButton(),
+                  const SizedBox(height: 14),
+                  // CEO order 2026-11-15: the status panel
+                  // (AtsCheckPanel) sits UNDER the buttons, not on
+                  // top of them.
                   AtsCheckPanel(
                     language: _lang,
                     items: _atsItems,
@@ -377,8 +382,6 @@ class _AusbildungDocumentPreviewScreenState
                     onExpand: _runAtsCheck,
                     onTapItem: _onAtsTap,
                   ),
-                  const SizedBox(height: 14),
-                  _buildAusbildungPostingsButton(),
                 ],
               ),
             ),

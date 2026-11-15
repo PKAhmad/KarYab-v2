@@ -50,7 +50,14 @@ class _EducationScreenState extends State<EducationScreen> {
           ? 'کیا آپ پڑھنا اور لکھنا جانتے ہیں؟'
           : 'آیا می‌توانید بخوانید و بنویسید؟';
       Future.delayed(const Duration(milliseconds: 500), () {
-        if (mounted) TtsService().speak(text, widget.language);
+        if (!mounted) return;
+        // Speak only when this screen is actually the visible route.
+        // goHomeToIntroduction() can rebuild the home stack with a new
+        // Education route sitting UNDER the home page; that covered
+        // screen is mounted, so without this check its question voice
+        // played on the homepage.
+        if (ModalRoute.of(context)?.isCurrent != true) return;
+        TtsService().speak(text, widget.language);
       });
     }
   }
@@ -58,7 +65,9 @@ class _EducationScreenState extends State<EducationScreen> {
   @override
   void dispose() {
     TtsService().removeListener(_onSoundChange);
-    _hasAutoPlayed = false;
+    // _hasAutoPlayed is deliberately NOT reset here: the question
+    // autoplay is once per app session, so a recreated Education
+    // screen (e.g. when the home stack is rebuilt) stays silent.
     TtsService().stop();
     super.dispose();
   }

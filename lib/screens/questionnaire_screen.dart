@@ -671,100 +671,6 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
   }
 
   // ─────────────────────────────────────────────────────────────────────────────
-  // Language picker
-  // ─────────────────────────────────────────────────────────────────────────────
-
-  void _showLangPicker() {
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: Colors.transparent,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (ctx) {
-        return Container(
-          padding: const EdgeInsets.fromLTRB(16, 20, 16, 32),
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 36, height: 4,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFD1D9E6),
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-              const SizedBox(height: 18),
-              const Text(
-                'Language / ژبه / زبان',
-                style: TextStyle(
-                  color: _navy,
-                  fontSize: 15,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              const SizedBox(height: 14),
-              for (final pair in [
-                ['ps', 'پښتو',    'Pashto'],
-                ['fa', 'دری',     'Dari'],
-                ['ar', 'العربية', 'Arabic'],
-                ['ur', 'اردو', 'Urdu'],
-                ['en', 'English', 'English'],
-              ])
-                GestureDetector(
-                  onTap: () {
-                    setState(() => _lang = pair[0]);
-                    Navigator.pop(ctx);
-                  },
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 150),
-                    margin: const EdgeInsets.only(bottom: 10),
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                    decoration: BoxDecoration(
-                      color: _lang == pair[0]
-                          ? _green.withValues(alpha: 0.08)
-                          : const Color(0xFFF7FAFF),
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(
-                        color: _lang == pair[0] ? _green : const Color(0xFFE4EAF5),
-                        width: _lang == pair[0] ? 2.0 : 1.2,
-                      ),
-                    ),
-                    child: Row(
-                      children: [
-                        Text(pair[1], style: TextStyle(
-                          color: _navy,
-                          fontSize: 16,
-                          fontWeight: _lang == pair[0]
-                              ? FontWeight.w800
-                              : FontWeight.w600,
-                        )),
-                        const SizedBox(width: 8),
-                        Text(pair[2], style: const TextStyle(
-                          color: _muted,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w500,
-                        )),
-                        const Spacer(),
-                        if (_lang == pair[0])
-                          const Icon(Icons.check_circle_rounded,
-                              color: _green, size: 20),
-                      ],
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-
-  // ─────────────────────────────────────────────────────────────────────────────
   // Build
   // ─────────────────────────────────────────────────────────────────────────────
 
@@ -834,7 +740,10 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
             ),
             const SizedBox(width: 8),
           ],
-          _LangPill(lang: _lang, onPick: _showLangPicker),
+          KLanguageDropdown(
+            currentLang: _lang,
+            onSelect: (code) => setState(() => _lang = code),
+          ),
           const SizedBox(width: 8),
           _NavIconBtn(
             icon: TtsService().soundEnabled
@@ -1506,12 +1415,12 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
         _lang == 'ar' ? 'دوام كامل يعني 40 ساعة' : null,
         _lang == 'ur' ? 'فل ٹائم یعنی 40 گھنٹے' : null),
     _Opt('parttime', Icons.access_time_rounded,
-        _lang == 'ps' ? 'تایل سایټ یعنی له څلوېښت ساعتونو کم '
+        _lang == 'ps' ? 'تایل سایټ یعنی له څلوېښت ساعتونو کم'
             : _lang == 'fa' ? 'تایل تایم یعنی کمتر از ۴۰ ساعت'
             : _lang == 'ar' ? 'دوام جزئي يعني أقل من 40 ساعة'
             : _lang == 'ur' ? 'پارٹ ٹائم یعنی 40 گھنٹے سے کم'
             : 'Part time',
-        _lang == 'ps' ? 'تایل سایټ یعنی له څلوېښت ساعتونو کم ' : null,
+        _lang == 'ps' ? 'تایل سایټ یعنی له څلوېښت ساعتونو کم' : null,
         _lang == 'ar' ? 'دوام جزئي يعني أقل من 40 ساعة' : null,
         _lang == 'ur' ? 'پارٹ ٹائم یعنی 40 گھنٹے سے کم' : null),
     _Opt('flexible', Icons.tune_rounded,
@@ -3786,54 +3695,6 @@ class _TxtField extends StatelessWidget {
           suffixIcon: type == TextInputType.text
               ? KDictationButton(controller: controller)
               : null,
-        ),
-      ),
-    );
-  }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Language pill
-// ─────────────────────────────────────────────────────────────────────────────
-
-class _LangPill extends StatelessWidget {
-  final String lang;
-  final VoidCallback onPick;
-
-  const _LangPill({required this.lang, required this.onPick});
-
-  @override
-  Widget build(BuildContext context) {
-    final label = lang == 'ps' ? 'PS' : lang == 'fa' ? 'FA' : lang == 'ar' ? 'AR' : lang == 'ur' ? 'UR' : 'EN';
-    return GestureDetector(
-      onTap: onPick,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-        decoration: BoxDecoration(
-          color: const Color(0xFF091733),
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color: const Color(0xFF091733).withValues(alpha: 0.20),
-              blurRadius: 8,
-              offset: const Offset(0, 3),
-            ),
-          ],
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(label,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.5,
-                )),
-            const SizedBox(width: 4),
-            const Icon(Icons.keyboard_arrow_down_rounded,
-                color: Colors.white, size: 14),
-          ],
         ),
       ),
     );

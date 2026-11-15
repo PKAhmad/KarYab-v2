@@ -18,10 +18,11 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Phase 13 home-top tests, from the CEO's phone pass:
-//  1. The Karyab name box is the FIRST element of the home page. No
-//     box and no button renders above it; the language pill and the
-//     sound toggle sit below it.
+// Home-top tests, from the CEO's phone passes:
+//  1. Phase 16 (CEO order 2026-11-15, reversing Phase 13): the
+//     language dropdown and the sound toggle sit ON TOP OF ALL,
+//     above the Karyab name box. The name box still sits above the
+//     official-letters and guides cards.
 //  2. The top two cards (official letters, guides, in the state a
 //     fresh install shows) are real glass buttons (KGlassCard with a
 //     tap action, the kit's button widget) and still navigate.
@@ -42,7 +43,7 @@ void main() {
         );
   });
 
-  group('Home top layout (Phase 13)', () {
+  group('Home top layout (Phase 16)', () {
     late AppDatabase db;
 
     setUp(() async {
@@ -94,18 +95,21 @@ void main() {
     double topOf(WidgetTester tester, Finder finder) =>
         tester.getTopLeft(finder).dy;
 
-    testWidgets('name box is first, cards are glass buttons, taps navigate', (
+    testWidgets(
+        'controls on top, name box below them, cards are glass buttons, '
+        'taps navigate', (
       tester,
     ) async {
       await pumpHome(tester, 'en');
 
-      // The name box (the big Kar / Yab hero) is the topmost element:
-      // above the language pill, the sound toggle and both cards.
+      // The language dropdown and the sound toggle are the topmost
+      // elements (CEO order 2026-11-15): above the name box (the big
+      // Kar / Yab hero), which is itself above both cards.
       final nameTop = topOf(tester, find.text('Kar'));
-      expect(nameTop, lessThan(topOf(tester, find.text('EN'))));
+      expect(topOf(tester, find.text('EN')), lessThan(nameTop));
       expect(
-        nameTop,
-        lessThan(topOf(tester, find.byIcon(Icons.volume_up_rounded))),
+        topOf(tester, find.byIcon(Icons.volume_up_rounded)),
+        lessThan(nameTop),
       );
       expect(nameTop, lessThan(topOf(tester, find.text('Official letters'))));
       expect(nameTop, lessThan(topOf(tester, find.text('Guides'))));
@@ -136,23 +140,23 @@ void main() {
       expect(find.byType(GuidesScreen), findsOneWidget);
     });
 
-    testWidgets('EN at 360px, text scale 1.3: name box first, no overflow', (
+    testWidgets('EN at 360px, text scale 1.3: controls first, no overflow', (
       tester,
     ) async {
       await pumpHome(tester, 'en', small: true);
       expect(tester.takeException(), isNull);
       final nameTop = topOf(tester, find.text('Kar'));
-      expect(nameTop, lessThan(topOf(tester, find.text('EN'))));
+      expect(topOf(tester, find.text('EN')), lessThan(nameTop));
       expect(nameTop, lessThan(topOf(tester, find.text('Official letters'))));
     });
 
-    testWidgets('PS at 360px, text scale 1.3: name box first, no overflow', (
+    testWidgets('PS at 360px, text scale 1.3: controls first, no overflow', (
       tester,
     ) async {
       await pumpHome(tester, 'ps', small: true);
       expect(tester.takeException(), isNull);
       final nameTop = topOf(tester, find.text('Kar'));
-      expect(nameTop, lessThan(topOf(tester, find.text('PS'))));
+      expect(topOf(tester, find.text('PS')), lessThan(nameTop));
       expect(nameTop, lessThan(topOf(tester, find.text('رسمي لیکونه'))));
     });
   });

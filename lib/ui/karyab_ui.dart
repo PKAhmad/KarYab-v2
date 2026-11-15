@@ -292,6 +292,127 @@ class KLangPill extends StatelessWidget {
   }
 }
 
+// ── Language dropdown (Phase 16) ─────────────────────────────────────────────
+
+// The same navy pill as [KLangPill], but tapping it opens a dropdown
+// menu (anchored below the pill) instead of a bottom sheet - CEO order
+// 2026-11-15. The menu lists the 5 app languages, native name plus
+// roman name, with a check icon on the current one. Purely visual
+// regarding side effects: [onSelect] hands the chosen code to the
+// caller, which owns any prefs / provider updates.
+class KLanguageDropdown extends StatelessWidget {
+  final String currentLang;
+  final ValueChanged<String> onSelect;
+
+  const KLanguageDropdown({
+    super.key,
+    required this.currentLang,
+    required this.onSelect,
+  });
+
+  // (code, native name, roman name) in menu order.
+  static const List<(String, String, String)> _langs = [
+    ('ps', 'پښتو', 'Pashto'),
+    ('fa', 'دری', 'Dari'),
+    ('ar', 'العربية', 'Arabic'),
+    ('ur', 'اردو', 'Urdu'),
+    ('en', 'English', 'English'),
+  ];
+
+  String get _label {
+    switch (currentLang) {
+      case 'ps':
+        return 'PS';
+      case 'fa':
+        return 'FA';
+      case 'ar':
+        return 'AR';
+      case 'ur':
+        return 'UR';
+      default:
+        return 'EN';
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PopupMenuButton<String>(
+      onSelected: onSelect,
+      position: PopupMenuPosition.under,
+      padding: EdgeInsets.zero,
+      itemBuilder: (context) => [
+        for (final (code, native, roman) in _langs)
+          PopupMenuItem<String>(
+            value: code,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  native,
+                  style: TextStyle(
+                    color: KColors.navy,
+                    fontSize: 15,
+                    fontWeight: code == currentLang
+                        ? FontWeight.w800
+                        : FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  roman,
+                  style: const TextStyle(
+                    color: KColors.textSecondary,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                if (code == currentLang) ...[
+                  const SizedBox(width: 12),
+                  const Icon(
+                    Icons.check_circle_rounded,
+                    color: KColors.green,
+                    size: 18,
+                  ),
+                ],
+              ],
+            ),
+          ),
+      ],
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+        decoration: BoxDecoration(
+          color: KColors.navy,
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: [
+            BoxShadow(
+              color: KColors.navy.withValues(alpha: 0.20),
+              blurRadius: 8,
+              offset: const Offset(0, 3),
+            ),
+          ],
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              _label,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.5,
+              ),
+            ),
+            const SizedBox(width: 4),
+            const Icon(Icons.keyboard_arrow_down_rounded,
+                color: Colors.white, size: 14),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 // ── Primary button ───────────────────────────────────────────────────────────
 
 // Full-width navy gradient button: 64 high, radius 22, two shadows, green icon
