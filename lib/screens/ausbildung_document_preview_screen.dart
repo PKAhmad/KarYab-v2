@@ -289,6 +289,7 @@ class _AusbildungDocumentPreviewScreenState
       case 'fa': return 'اسناد کارآموزی';
       case 'ar': return 'مستندات Ausbildung';
       case 'ur': return 'Ausbildung کی دستاویزات';
+      case 'tr': return 'Ausbildung Belgeleri';
       default:   return 'Ausbildung Documents';
     }
   }
@@ -299,6 +300,7 @@ class _AusbildungDocumentPreviewScreenState
       case 'fa': return 'CV';
       case 'ar': return 'CV';
       case 'ur': return 'CV';
+      case 'tr': return 'CV';
       default:   return 'CV';
     }
   }
@@ -309,6 +311,7 @@ class _AusbildungDocumentPreviewScreenState
       case 'fa': return 'انتخاب قالب';
       case 'ar': return 'اختيار القالب';
       case 'ur': return 'نمونہ چنیں';
+      case 'tr': return 'Şablon Seçin';
       default:   return 'Choose Template';
     }
   }
@@ -319,6 +322,7 @@ class _AusbildungDocumentPreviewScreenState
       case 'fa': return 'دانلود';
       case 'ar': return 'تنزيل';
       case 'ur': return 'ڈاؤن لوڈ کریں';
+      case 'tr': return 'CV’yi İndirin (PDF)';
       default:   return 'Download CV (PDF)';
     }
   }
@@ -329,6 +333,7 @@ class _AusbildungDocumentPreviewScreenState
       case 'fa': return 'CV در دانلودها ذخیره شد';
       case 'ar': return 'تم حفظ السيرة الذاتية في التنزيلات';
       case 'ur': return 'CV ڈاؤن لوڈز میں محفوظ ہو گیا';
+      case 'tr': return 'CV, İndirilenler klasörüne kaydedildi';
       default:   return 'CV saved to Downloads';
     }
   }
@@ -339,6 +344,7 @@ class _AusbildungDocumentPreviewScreenState
       case 'fa': return 'ویرایش پاسخ‌ها';
       case 'ar': return 'تعديل الإجابات';
       case 'ur': return 'جوابات کی ترمیم کریں';
+      case 'tr': return 'Yanıtları Düzenleyin';
       default:   return 'Edit answers';
     }
   }
@@ -349,6 +355,7 @@ class _AusbildungDocumentPreviewScreenState
       case 'fa': return 'مشاهده آگهی‌های کارآموزی';
       case 'ar': return 'عرض إعلانات Ausbildung';
       case 'ur': return 'Ausbildung کی نوکریاں دیکھیں';
+      case 'tr': return 'Ausbildung İlanlarını Görüntüleyin';
       default:   return 'Ausbildung Postings';
     }
   }

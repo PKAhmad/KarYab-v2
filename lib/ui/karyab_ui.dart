@@ -296,7 +296,7 @@ class KLangPill extends StatelessWidget {
 
 // The same navy pill as [KLangPill], but tapping it opens a dropdown
 // menu (anchored below the pill) instead of a bottom sheet - CEO order
-// 2026-11-15. The menu lists the 5 app languages, native name plus
+// 2026-11-15. The menu lists the 6 app languages, native name plus
 // roman name, with a check icon on the current one. Purely visual
 // regarding side effects: [onSelect] hands the chosen code to the
 // caller, which owns any prefs / provider updates.
@@ -316,6 +316,7 @@ class KLanguageDropdown extends StatelessWidget {
     ('fa', 'دری', 'Dari'),
     ('ar', 'العربية', 'Arabic'),
     ('ur', 'اردو', 'Urdu'),
+    ('tr', 'Türkçe', 'Turkish'),
     ('en', 'English', 'English'),
   ];
 
@@ -329,6 +330,8 @@ class KLanguageDropdown extends StatelessWidget {
         return 'AR';
       case 'ur':
         return 'UR';
+      case 'tr':
+        return 'TR';
       default:
         return 'EN';
     }

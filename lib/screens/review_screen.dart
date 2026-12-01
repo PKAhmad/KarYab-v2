@@ -95,6 +95,16 @@ class _ReviewScreenState extends State<ReviewScreen> {
     'mobile_repair': 'موبائل کی مرمت','amazon_packing': 'گودام کا کام',
     'dhl': 'پارسل پہنچانا',
   };
+  static const _skillTr = {
+    'lifting': 'Ağır kaldırma',      'cooking': 'Yemek pişirme',
+    'driving': 'Araç kullanma',      'cleaning': 'Temizlik',
+    'fixing': 'Tamir',               'packing': 'Paketleme',
+    'security': 'Güvenlik',          'forklift': 'Forklift',
+    'farming': 'Çiftçilik',          'sales': 'Satış',
+    'sewing': 'Dikiş',               'construction': 'İnşaat',
+    'mobile_repair': 'Telefon tamiri','amazon_packing': 'Depo',
+    'dhl': 'Teslimat',
+  };
 
   static const _workExpEn = {
     'more2': 'Yes, > 2 years',   'less2': 'Yes, < 2 years',
@@ -115,6 +125,10 @@ class _ReviewScreenState extends State<ReviewScreen> {
   static const _workExpUr = {
     'more2': 'جی ہاں، 2 سال سے زیادہ', 'less2': 'جی ہاں، 2 سال سے کم',
     'small': 'صرف چھوٹے کام',   'never': 'کبھی کام نہیں کیا',
+  };
+  static const _workExpTr = {
+    'more2': 'Evet, 2 yıldan fazla', 'less2': 'Evet, 2 yıldan az',
+    'small': 'Yalnızca küçük işler',  'never': 'Hiç çalışmadım',
   };
 
   static const _workTypeEn = {
@@ -137,6 +151,10 @@ class _ReviewScreenState extends State<ReviewScreen> {
     'construction': 'تعمیرات', 'cleaning': 'صفائی',
     'kitchen': 'باورچی خانہ / ریستوران', 'driving': 'گاڑی چلانا',
   };
+  static const _workTypeTr = {
+    'construction': 'İnşaat', 'cleaning': 'Temizlik',
+    'kitchen': 'Mutfak / Restoran', 'driving': 'Araç kullanma',
+  };
 
   static const _toolsEn = {
     'power_tools': 'Power tools',   'kitchen_equip': 'Kitchen equipment',
@@ -157,6 +175,10 @@ class _ReviewScreenState extends State<ReviewScreen> {
   static const _toolsUr = {
     'power_tools': 'بجلی کے اوزار', 'kitchen_equip': 'باورچی خانے کا سامان',
     'tractor': 'ٹریکٹر / بھاری گاڑیاں', 'no_tools': 'اوزار کا تجربہ نہیں',
+  };
+  static const _toolsTr = {
+    'power_tools': 'Elektrikli aletler', 'kitchen_equip': 'Mutfak ekipmanı',
+    'tractor': 'Traktör / Ağır araçlar', 'no_tools': 'Alet deneyimi yok',
   };
 
   static const _licenseEn = {
@@ -179,6 +201,10 @@ class _ReviewScreenState extends State<ReviewScreen> {
     'german_license': 'جرمن لائسنس',    'foreign_license': 'غیر ملکی لائسنس',
     'want_license': 'نہیں، سیکھنا چاہتا ہوں', 'no_license': 'نہیں',
   };
+  static const _licenseTr = {
+    'german_license': 'Alman ehliyeti',    'foreign_license': 'Yabancı ehliyet',
+    'want_license': 'Hayır, öğrenmek istiyor', 'no_license': 'Hayır',
+  };
 
   static const _langEn = {
     'pashto': 'Pashto', 'dari': 'Dari / Farsi', 'urdu': 'Urdu',
@@ -199,6 +225,10 @@ class _ReviewScreenState extends State<ReviewScreen> {
   static const _langUr = {
     'pashto': 'پشتو', 'dari': 'دری / فارسی', 'urdu': 'اردو',
     'arabic': 'عربی', 'english': 'انگریزی',  'german': 'جرمن', 'other': 'دیگر',
+  };
+  static const _langTr = {
+    'pashto': 'Peştuca', 'dari': 'Darice / Farsça', 'urdu': 'Urduca',
+    'arabic': 'Arapça', 'english': 'İngilizce',  'german': 'Almanca', 'other': 'Diğer',
   };
 
   static const _availEn = {
@@ -221,6 +251,10 @@ class _ReviewScreenState extends State<ReviewScreen> {
     'fulltime': 'پورا وقت (40 گھنٹے)', 'parttime': 'جز وقتی (20 گھنٹے)',
     'flexible': 'لچکدار',               'weekends': 'صرف ہفتے کے آخر میں',
   };
+  static const _availTr = {
+    'fulltime': 'Tam zamanlı (haftada 40 saat)', 'parttime': 'Yarı zamanlı (haftada 20 saat)',
+    'flexible': 'Esnek',           'weekends': 'Yalnızca hafta sonları',
+  };
 
   static const _startEn = {
     'immediately': 'Immediately',    'two_weeks': 'Within 2 weeks',
@@ -242,15 +276,20 @@ class _ReviewScreenState extends State<ReviewScreen> {
     'immediately': 'فوراً',        'two_weeks': '2 ہفتوں کے اندر',
     'one_month': 'ایک مہینے کے اندر', 'unsure': 'ابھی یقین نہیں',
   };
+  static const _startTr = {
+    'immediately': 'Hemen',        'two_weeks': '2 hafta içinde',
+    'one_month': '1 ay içinde', 'unsure': 'Henüz emin değilim',
+  };
 
   // ── Helpers ────────────────────────────────────────────────────────────────
 
-  static String _t(String lang, String en, String ps, String fa, String ar, String ur) {
+  static String _t(String lang, String en, String ps, String fa, String ar, String ur, String tr) {
     switch (lang) {
       case 'ps': return ps;
       case 'fa': return fa;
       case 'ar': return ar;
       case 'ur': return ur;
+      case 'tr': return tr;
       default:   return en;
     }
   }
@@ -263,9 +302,10 @@ class _ReviewScreenState extends State<ReviewScreen> {
     required Map<String, String> fa,
     required Map<String, String> ar,
     required Map<String, String> ur,
+    required Map<String, String> tr,
   }) {
     if (key == null || key.isEmpty) return '—';
-    final map = lang == 'ps' ? ps : lang == 'fa' ? fa : lang == 'ar' ? ar : lang == 'ur' ? ur : en;
+    final map = lang == 'ps' ? ps : lang == 'fa' ? fa : lang == 'ar' ? ar : lang == 'ur' ? ur : lang == 'tr' ? tr : en;
     return map[key] ?? key;
   }
 
@@ -350,7 +390,9 @@ class _ReviewScreenState extends State<ReviewScreen> {
                   'خپل معلومات وګورئ',
                   'اطلاعات خود را بررسی کنید',
                   'راجع معلوماتك',
-                  'اپنی معلومات دیکھیں'),
+                  'اپنی معلومات دیکھیں',
+                'Bilgilerinizi Gözden Geçirin',
+              ),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 color: _navy,
@@ -469,7 +511,9 @@ class _ReviewScreenState extends State<ReviewScreen> {
                       'د درخواست لپاره چمتو ✓',
                       'آماده درخواست ✓',
                       'جاهز للتقدم ✓',
-                      'درخواست کے لیے تیار ✓'),
+                      'درخواست کے لیے تیار ✓',
+                    'Başvurmaya Hazır ✓',
+                  ),
                   style: const TextStyle(
                     color: Color(0xFF0E7A20),
                     fontSize: 13,
@@ -489,28 +533,28 @@ class _ReviewScreenState extends State<ReviewScreen> {
   Widget _buildPersonalSection(UserProfile p, String lang, bool isRtl) {
     return _SectionCard(
       icon: Icons.person_rounded,
-      title: _t(lang, 'Personal Information', 'شخصي معلومات', 'اطلاعات شخصی', 'المعلومات الشخصية', 'ذاتی معلومات'),
+      title: _t(lang, 'Personal Information', 'شخصي معلومات', 'اطلاعات شخصی', 'المعلومات الشخصية', 'ذاتی معلومات', 'Kişisel Bilgiler'),
       isRtl: isRtl,
       children: [
         _DataRowWidget(
-          label: _t(lang, 'Date of Birth', 'د زیږیدو نیټه', 'تاریخ تولد', 'تاريخ الميلاد', 'تاریخ پیدائش'),
+          label: _t(lang, 'Date of Birth', 'د زیږیدو نیټه', 'تاریخ تولد', 'تاريخ الميلاد', 'تاریخ پیدائش', 'Doğum Tarihi'),
           value: p.dobFormatted,
           isRtl: isRtl,
         ),
         _DataRowWidget(
-          label: _t(lang, 'Country', 'هیواد', 'کشور', 'البلد', 'ملک'),
+          label: _t(lang, 'Country', 'هیواد', 'کشور', 'البلد', 'ملک', 'Ülke'),
           value: p.country != null && p.country!.isNotEmpty
               ? _countryFullName(p.country!)
               : '—',
           isRtl: isRtl,
         ),
         _DataRowWidget(
-          label: _t(lang, 'Street Address', 'کوڅه', 'خیابان', 'الشارع', 'گلی کا پتہ'),
+          label: _t(lang, 'Street Address', 'کوڅه', 'خیابان', 'الشارع', 'گلی کا پتہ', 'Sokak Adresi'),
           value: p.street.isEmpty ? '—' : p.street,
           isRtl: isRtl,
         ),
         _DataRowWidget(
-          label: _t(lang, 'City & Postal', 'ښار', 'شهر', 'المدينة', 'شہر'),
+          label: _t(lang, 'City & Postal', 'ښار', 'شهر', 'المدينة', 'شہر', 'Şehir ve Posta Kodu'),
           value: p.city.isEmpty ? '—' : p.city,
           isRtl: isRtl,
         ),
@@ -525,11 +569,11 @@ class _ReviewScreenState extends State<ReviewScreen> {
         .split(',')
         .where((s) => s.isNotEmpty)
         .toList();
-    final skillMap = lang == 'ps' ? _skillPs : lang == 'fa' ? _skillFa : lang == 'ar' ? _skillAr : lang == 'ur' ? _skillUr : _skillEn;
+    final skillMap = lang == 'ps' ? _skillPs : lang == 'fa' ? _skillFa : lang == 'ar' ? _skillAr : lang == 'ur' ? _skillUr : lang == 'tr' ? _skillTr : _skillEn;
 
     return _SectionCard(
       icon: Icons.work_rounded,
-      title: _t(lang, 'Work & Skills', 'کار او مهارتونه', 'کار و مهارت‌ها', 'العمل والمهارات', 'کام اور مہارتیں'),
+      title: _t(lang, 'Work & Skills', 'کار او مهارتونه', 'کار و مهارت‌ها', 'العمل والمهارات', 'کام اور مہارتیں', 'İş ve Beceriler'),
       isRtl: isRtl,
       children: [
         if (skillKeys.isNotEmpty) ...[
@@ -544,34 +588,34 @@ class _ReviewScreenState extends State<ReviewScreen> {
           ),
         ],
         _DataRowWidget(
-          label: _t(lang, 'Experience', 'تجربه', 'تجربه', 'الخبرة', 'تجربہ'),
+          label: _t(lang, 'Experience', 'تجربه', 'تجربه', 'الخبرة', 'تجربہ', 'Deneyim'),
           value: _resolve(p.workExperience, lang,
-              en: _workExpEn, ps: _workExpPs, fa: _workExpFa, ar: _workExpAr, ur: _workExpUr),
+              en: _workExpEn, ps: _workExpPs, fa: _workExpFa, ar: _workExpAr, ur: _workExpUr, tr: _workExpTr),
           isRtl: isRtl,
         ),
         if (p.workType != null)
           _DataRowWidget(
-            label: _t(lang, 'Work Type', 'د کار ډول', 'نوع کار', 'نوع العمل', 'کام کی قسم'),
+            label: _t(lang, 'Work Type', 'د کار ډول', 'نوع کار', 'نوع العمل', 'کام کی قسم', 'İş Türü'),
             value: _resolve(p.workType, lang,
-                en: _workTypeEn, ps: _workTypePs, fa: _workTypeFa, ar: _workTypeAr, ur: _workTypeUr),
+                en: _workTypeEn, ps: _workTypePs, fa: _workTypeFa, ar: _workTypeAr, ur: _workTypeUr, tr: _workTypeTr),
             isRtl: isRtl,
           ),
         _DataRowWidget(
-          label: _t(lang, 'Tools', 'وسیلې', 'ابزار', 'الأدوات', 'اوزار'),
+          label: _t(lang, 'Tools', 'وسیلې', 'ابزار', 'الأدوات', 'اوزار', 'Aletler'),
           value: _resolve(p.tools, lang,
-              en: _toolsEn, ps: _toolsPs, fa: _toolsFa, ar: _toolsAr, ur: _toolsUr),
+              en: _toolsEn, ps: _toolsPs, fa: _toolsFa, ar: _toolsAr, ur: _toolsUr, tr: _toolsTr),
           isRtl: isRtl,
         ),
         _DataRowWidget(
-          label: _t(lang, 'Driving License', 'د موټر جواز', 'گواهینامه', 'رخصة القيادة', 'ڈرائیونگ لائسنس'),
+          label: _t(lang, 'Driving License', 'د موټر جواز', 'گواهینامه', 'رخصة القيادة', 'ڈرائیونگ لائسنس', 'Ehliyet'),
           value: _resolve(p.drivingLicense, lang,
-              en: _licenseEn, ps: _licensePs, fa: _licenseFa, ar: _licenseAr, ur: _licenseUr),
+              en: _licenseEn, ps: _licensePs, fa: _licenseFa, ar: _licenseAr, ur: _licenseUr, tr: _licenseTr),
           isRtl: isRtl,
         ),
         if (p.previousEmployers.isNotEmpty) ...[
           const SizedBox(height: 10),
           Text(
-            _t(lang, 'Previous Employers', 'پخوانۍ کارونه', 'کارفرمایان قبلی', 'أصحاب العمل السابقون', 'پچھلے آجر'),
+            _t(lang, 'Previous Employers', 'پخوانۍ کارونه', 'کارفرمایان قبلی', 'أصحاب العمل السابقون', 'پچھلے آجر', 'Önceki İşverenler'),
             textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
             style: const TextStyle(
                 color: _muted, fontSize: 12, fontWeight: FontWeight.w600),
@@ -596,12 +640,13 @@ class _ReviewScreenState extends State<ReviewScreen> {
   // ── Section 3: Languages & Availability ───────────────────────────────────
 
   Widget _buildLangSection(UserProfile p, String lang, bool isRtl) {
-    final langMap = lang == 'ps' ? _langPs : lang == 'fa' ? _langFa : lang == 'ar' ? _langAr : lang == 'ur' ? _langUr : _langEn;
+    final langMap = lang == 'ps' ? _langPs : lang == 'fa' ? _langFa : lang == 'ar' ? _langAr : lang == 'ur' ? _langUr : lang == 'tr' ? _langTr : _langEn;
 
     return _SectionCard(
       icon: Icons.language_rounded,
       title: _t(lang, 'Languages & Availability',
-          'ژبې او شتون', 'زبان‌ها و در دسترس بودن', 'اللغات والتوفر', 'زبانیں اور دستیابی'),
+          'ژبې او شتون', 'زبان‌ها و در دسترس بودن', 'اللغات والتوفر', 'زبانیں اور دستیابی',
+          'Diller ve Müsaitlik'),
       isRtl: isRtl,
       children: [
         if (p.languages.isNotEmpty) ...[
@@ -632,15 +677,15 @@ class _ReviewScreenState extends State<ReviewScreen> {
           ),
         ],
         _DataRowWidget(
-          label: _t(lang, 'Availability', 'شتون', 'در دسترس', 'التوفر', 'دستیابی'),
+          label: _t(lang, 'Availability', 'شتون', 'در دسترس', 'التوفر', 'دستیابی', 'Müsaitlik'),
           value: _resolve(p.availability, lang,
-              en: _availEn, ps: _availPs, fa: _availFa, ar: _availAr, ur: _availUr),
+              en: _availEn, ps: _availPs, fa: _availFa, ar: _availAr, ur: _availUr, tr: _availTr),
           isRtl: isRtl,
         ),
         _DataRowWidget(
-          label: _t(lang, 'Start Date', 'د پیل نیټه', 'تاریخ شروع', 'تاريخ البدء', 'شروع کی تاریخ'),
+          label: _t(lang, 'Start Date', 'د پیل نیټه', 'تاریخ شروع', 'تاريخ البدء', 'شروع کی تاریخ', 'Başlangıç Tarihi'),
           value: _resolve(p.startDate, lang,
-              en: _startEn, ps: _startPs, fa: _startFa, ar: _startAr, ur: _startUr),
+              en: _startEn, ps: _startPs, fa: _startFa, ar: _startAr, ur: _startUr, tr: _startTr),
           isRtl: isRtl,
         ),
       ],
@@ -654,8 +699,8 @@ class _ReviewScreenState extends State<ReviewScreen> {
     // Shortened Pashto label — the previous phrase ("edit your answers
     // again") overflowed the button at this width; "سمون" ("Edit/Fix")
     // conveys the same action and fits.
-    final editLabel   = _t(lang, 'Edit', 'سمون', 'ویرایش', 'تعديل', 'ترمیم');
-    final createLabel = _t(lang, 'Create My CV', 'زما سییوی جوړ کړئ', 'CV من را بسازید', 'إنشاء سيرتي الذاتية', 'میرا CV بنائیں');
+    final editLabel   = _t(lang, 'Edit', 'سمون', 'ویرایش', 'تعديل', 'ترمیم', 'Düzenle');
+    final createLabel = _t(lang, 'Create My CV', 'زما سییوی جوړ کړئ', 'CV من را بسازید', 'إنشاء سيرتي الذاتية', 'میرا CV بنائیں', 'CV\'mi Oluşturun');
 
     return SafeArea(
       child: Container(

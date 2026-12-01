@@ -258,6 +258,8 @@ class _JobApplyScreenState extends State<JobApplyScreen>
         return 'التقديم على وظيفة';
       case 'ur':
         return 'ملازمت کے لیے درخواست';
+      case 'tr':
+        return 'İşe Başvuru';
       default:
         return 'Apply for Job';
     }
@@ -273,6 +275,8 @@ class _JobApplyScreenState extends State<JobApplyScreen>
         return 'كيف تريد التقديم؟';
       case 'ur':
         return 'آپ کیسے درخواست دینا چاہتے ہیں؟';
+      case 'tr':
+        return 'Nasıl başvurmak istersiniz?';
       default:
         return 'How would you like to apply?';
     }
@@ -288,6 +292,8 @@ class _JobApplyScreenState extends State<JobApplyScreen>
         return 'التقديم عن طريق النموذج عبر الإنترنت';
       case 'ur':
         return 'آن لائن فارم کے ذریعے درخواست';
+      case 'tr':
+        return 'Çevrimiçi Form ile Başvuru';
       default:
         return 'Apply via Online Form';
     }
@@ -303,6 +309,8 @@ class _JobApplyScreenState extends State<JobApplyScreen>
         return 'افتح نموذج التقديم الرسمي';
       case 'ur':
         return 'سرکاری درخواست فارم کھولیں';
+      case 'tr':
+        return 'Resmi başvuru formunu açın';
       default:
         return 'Open the official application form';
     }
@@ -318,6 +326,8 @@ class _JobApplyScreenState extends State<JobApplyScreen>
         return 'التقديم عن طريق البريد الإلكتروني';
       case 'ur':
         return 'ای میل کے ذریعے درخواست';
+      case 'tr':
+        return 'E-posta ile Başvuru';
       default:
         return 'Apply via Email';
     }
@@ -333,6 +343,8 @@ class _JobApplyScreenState extends State<JobApplyScreen>
         return 'أرسل سيرتك الذاتية CV ورسالة التغطية بالبريد الإلكتروني';
       case 'ur':
         return 'اپنا CV اور کور لیٹر ای میل کے ذریعے بھیجیں';
+      case 'tr':
+        return 'Özgeçmişinizi ve ön yazınızı e-posta ile gönderin';
       default:
         return 'Send your CV and cover letter by email';
     }
@@ -348,6 +360,8 @@ class _JobApplyScreenState extends State<JobApplyScreen>
         return 'الاتصال بالشركة';
       case 'ur':
         return 'کمپنی کو فون کریں';
+      case 'tr':
+        return 'Şirketi Arayın';
       default:
         return 'Call the Company';
     }
@@ -363,6 +377,8 @@ class _JobApplyScreenState extends State<JobApplyScreen>
         return 'اتصل واسأل عن الوظيفة';
       case 'ur':
         return 'فون کریں اور ملازمت کے بارے میں پوچھیں';
+      case 'tr':
+        return 'Arayın ve pozisyon hakkında soru sorun';
       default:
         return 'Call and ask about the position';
     }
@@ -378,6 +394,8 @@ class _JobApplyScreenState extends State<JobApplyScreen>
         return 'إرسال CV عن طريق واتساب';
       case 'ur':
         return 'WhatsApp کے ذریعے CV بھیجیں';
+      case 'tr':
+        return 'WhatsApp ile CV Gönderin';
       default:
         return 'Send CV via WhatsApp';
     }
@@ -393,6 +411,8 @@ class _JobApplyScreenState extends State<JobApplyScreen>
         return 'راسلهم مباشرة على واتساب';
       case 'ur':
         return 'انہیں براہ راست WhatsApp پر پیغام بھیجیں';
+      case 'tr':
+        return 'Onlara doğrudan WhatsApp üzerinden mesaj gönderin';
       default:
         return 'Message them directly on WhatsApp';
     }
@@ -409,6 +429,9 @@ class _JobApplyScreenState extends State<JobApplyScreen>
       case 'ur':
         return 'السلام علیکم، مجھے کمپنی ${widget.companyName} میں ${widget.jobTitle} '
             'کی ملازمت میں دلچسپی ہے۔ میں نے اپنا CV منسلک کر دیا ہے۔ انٹرویو کے لیے میں کب آ سکتا ہوں؟';
+      case 'tr':
+        return 'Merhaba, ${widget.companyName} şirketindeki ${widget.jobTitle} '
+            'işi ile ilgileniyorum. Özgeçmişimi ekledim. Görüşme için ne zaman gelebilirim?';
       default:
         return 'Hello, I am interested in the position ${widget.jobTitle} at '
             '${widget.companyName}. I have attached my CV. '
@@ -426,6 +449,8 @@ class _JobApplyScreenState extends State<JobApplyScreen>
         return 'الذهاب إلى الشركة بنفسك';
       case 'ur':
         return 'خود کمپنی کے پتے پر جائیں';
+      case 'tr':
+        return 'Şirket Adresine Kendiniz Gidin';
       default:
         return 'Go to The Company Address';
     }
@@ -441,6 +466,8 @@ class _JobApplyScreenState extends State<JobApplyScreen>
         return 'اذهب مباشرة إلى الشركة مع سيرتك الذاتية CV المطبوعة';
       case 'ur':
         return 'اپنا چھپا ہوا CV لے کر براہ راست کمپنی جائیں اور خود درخواست دیں';
+      case 'tr':
+        return 'Basılı özgeçmişinizle doğrudan şirkete gidin ve şahsen başvurun';
       default:
         return 'Go directly to the company with your printed CV and apply in person';
     }
@@ -456,6 +483,8 @@ class _JobApplyScreenState extends State<JobApplyScreen>
         return 'نصائح:';
       case 'ur':
         return 'خود جا کر درخواست دینے کے لیے تجاویز:';
+      case 'tr':
+        return 'Şahsen başvuru için ipuçları:';
       default:
         return 'Tips for applying in person:';
     }
@@ -491,6 +520,13 @@ class _JobApplyScreenState extends State<JobApplyScreen>
           'منیجر سے بات کرنے کو کہیں',
           'صبح 9 سے 11 بجے کے درمیان جائیں',
         ];
+      case 'tr':
+        return [
+          'Özgeçmişinizin basılı kopyalarını getirin',
+          'Temiz ve düzgün giyinin',
+          'Müdürle konuşmayı isteyin',
+          'Sabah 9 ile 11 arasında gidin',
+        ];
       default:
         return [
           'Bring printed copies of your CV',
@@ -511,6 +547,8 @@ class _JobApplyScreenState extends State<JobApplyScreen>
         return 'رسالة التغطية';
       case 'ur':
         return 'کور لیٹر (Anschreiben)';
+      case 'tr':
+        return 'Ön Yazı (Anschreiben)';
       default:
         return 'Cover Letter (Anschreiben)';
     }
@@ -526,6 +564,8 @@ class _JobApplyScreenState extends State<JobApplyScreen>
         return 'نسخ';
       case 'ur':
         return 'کاپی';
+      case 'tr':
+        return 'Kopyala';
       default:
         return 'Copy';
     }
@@ -541,6 +581,8 @@ class _JobApplyScreenState extends State<JobApplyScreen>
         return 'تم النسخ!';
       case 'ur':
         return 'کاپی ہو گیا!';
+      case 'tr':
+        return 'Kopyalandı!';
       default:
         return 'Copied!';
     }
@@ -556,6 +598,8 @@ class _JobApplyScreenState extends State<JobApplyScreen>
         return 'تنزيل PDF';
       case 'ur':
         return 'PDF ڈاؤن لوڈ';
+      case 'tr':
+        return 'PDF İndir';
       default:
         return 'Download PDF';
     }
@@ -571,6 +615,8 @@ class _JobApplyScreenState extends State<JobApplyScreen>
         return 'تم حفظ رسالة التغطية في التنزيلات';
       case 'ur':
         return 'کور لیٹر ڈاؤن لوڈز میں محفوظ ہو گیا';
+      case 'tr':
+        return 'Ön yazı İndirilenler klasörüne kaydedildi';
       default:
         return 'Cover letter saved to Downloads';
     }
@@ -588,6 +634,8 @@ class _JobApplyScreenState extends State<JobApplyScreen>
         return 'أنشئ رسالة التغطية الخاصة بك لهذه الوظيفة';
       case 'ur':
         return 'اس ملازمت کے لیے اپنا کور لیٹر خود بنائیں';
+      case 'tr':
+        return 'Bu pozisyon için kendi ön yazınızı oluşturun';
       default:
         return 'Create your own cover letter for this position.';
     }
@@ -603,6 +651,8 @@ class _JobApplyScreenState extends State<JobApplyScreen>
         return 'إنشاء رسالة تغطية لهذه الوظيفة';
       case 'ur':
         return 'اس ملازمت کے لیے کور لیٹر بنائیں';
+      case 'tr':
+        return 'Bu iş için ön yazı oluşturun';
       case 'de':
         return 'Anschreiben für diese Stelle erstellen';
       default:
@@ -620,6 +670,8 @@ class _JobApplyScreenState extends State<JobApplyScreen>
         return 'أضف معلوماتك الشخصية أولا عن طريق إنشاء سيرة ذاتية';
       case 'ur':
         return 'اپنی معلومات شامل کرنے کے لیے پہلے ملازمت کا CV یا Ausbildung CV بنائیں';
+      case 'tr':
+        return 'Bilgilerinizi eklemek için önce bir İş özgeçmişi veya Ausbildung özgeçmişi oluşturun';
       default:
         return 'Please create a Job CV or Ausbildung CV first to add your details';
     }
@@ -873,6 +925,8 @@ class _JobApplyScreenState extends State<JobApplyScreen>
         return 'تعذر حفظ PDF. حاول مرة أخرى.';
       case 'ur':
         return 'PDF محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔';
+      case 'tr':
+        return 'PDF kaydedilemedi. Lütfen tekrar deneyin.';
       default:
         return 'Could not save PDF. Please try again.';
     }
@@ -1676,6 +1730,8 @@ class _JobApplyScreenState extends State<JobApplyScreen>
               ? 'يمكنك تنزيل رسالة تغطية جاهزة لهذه الوظيفة بالضغط على زر التنزيل في الأسفل'
               : _language == 'ur'
               ? 'اس ملازمت کے لیے تیار کور لیٹر نیچے ڈاؤن لوڈ بٹن دبا کر ڈاؤن لوڈ کریں'
+              : _language == 'tr'
+              ? 'Bu iş için hazır bir ön yazıyı aşağıdaki indirme düğmesine basarak indirebilirsiniz'
               : 'Download a ready-made cover letter for this job below.',
           textDirection: _isRtl ? TextDirection.rtl : TextDirection.ltr,
           style: const TextStyle(color: _muted, fontSize: 12, height: 1.5),
@@ -2390,6 +2446,8 @@ class _CaptchaGuideSheetState extends State<_CaptchaGuideSheet> {
         return 'ملء النموذج عبر الإنترنت';
       case 'ur':
         return 'آن لائن فارم پُر کرنا';
+      case 'tr':
+        return 'Çevrimiçi Formu Doldurma';
       default:
         return 'Apply via Online Form';
     }
@@ -2405,6 +2463,8 @@ class _CaptchaGuideSheetState extends State<_CaptchaGuideSheet> {
         return '١. اضغط على الزر في الأسفل لفتح النموذج';
       case 'ur':
         return '1. فارم کھولنے کے لیے نیچے والا بٹن دبائیں';
+      case 'tr':
+        return '1. Formu açmak için aşağıdaki düğmeye dokunun';
       default:
         return '1. Tap the button below to open the form';
     }
@@ -2420,6 +2480,8 @@ class _CaptchaGuideSheetState extends State<_CaptchaGuideSheet> {
         return '٢. إذا رأيت CAPTCHA، فاختر الصور المطلوبة';
       case 'ur':
         return '2. اگر CAPTCHA نظر آئے تو دکھایا گیا کوڈ لکھیں';
+      case 'tr':
+        return '2. CAPTCHA görürseniz gösterilen kodu yazın';
       default:
         return '2. If you see a CAPTCHA, Fil the Code as Shown';
     }
@@ -2435,6 +2497,8 @@ class _CaptchaGuideSheetState extends State<_CaptchaGuideSheet> {
         return '٣. انسخ بريد الشركة الإلكتروني، ثم ارجع إلى هنا';
       case 'ur':
         return '3. کمپنی کی ای میل کاپی کریں، پھر یہاں واپس آئیں';
+      case 'tr':
+        return '3. Şirketin e-postasını kopyalayın, sonra buraya geri dönün';
       default:
         return '3. Copy the company email, then return here';
     }
@@ -2450,6 +2514,8 @@ class _CaptchaGuideSheetState extends State<_CaptchaGuideSheet> {
         return 'فتح النموذج';
       case 'ur':
         return 'درخواست فارم کھولیں';
+      case 'tr':
+        return 'Başvuru Formunu Açın';
       default:
         return 'Open Application Form';
     }
@@ -2465,6 +2531,8 @@ class _CaptchaGuideSheetState extends State<_CaptchaGuideSheet> {
         return 'ثم الصق بريد الشركة الإلكتروني هنا';
       case 'ur':
         return 'پھر کمپنی کی ای میل نیچے لگائیں اور بھیجیں';
+      case 'tr':
+        return 'Sonra şirketin e-postasını aşağıya yapıştırın ve gönderin';
       default:
         return 'Then paste the company email below and send';
     }
@@ -2480,6 +2548,8 @@ class _CaptchaGuideSheetState extends State<_CaptchaGuideSheet> {
         return 'الإرسال عبر Gmail';
       case 'ur':
         return 'Gmail کے ذریعے بھیجیں';
+      case 'tr':
+        return 'Gmail ile Gönderin';
       default:
         return 'Send via Gmail';
     }
@@ -2515,6 +2585,8 @@ class _CaptchaGuideSheetState extends State<_CaptchaGuideSheet> {
                 ? 'الصق بريد الشركة الإلكتروني أولا من فضلك'
                 : widget.language == 'ur'
                 ? 'براہ کرم پہلے کمپنی کی ای میل لگائیں'
+                : widget.language == 'tr'
+                ? 'Lütfen önce şirketin e-postasını yapıştırın'
                 : 'Please paste the company email first',
           ),
           backgroundColor: Colors.red,
@@ -2550,6 +2622,8 @@ class _CaptchaGuideSheetState extends State<_CaptchaGuideSheet> {
                     ? 'تعذر تجهيز المستندات'
                     : widget.language == 'ur'
                     ? 'دستاویزات تیار نہیں ہو سکیں'
+                    : widget.language == 'tr'
+                    ? 'Belgeler hazırlanamadı'
                     : 'Could not prepare documents',
               ),
               backgroundColor: Colors.red,
@@ -2585,6 +2659,8 @@ class _CaptchaGuideSheetState extends State<_CaptchaGuideSheet> {
                 ? 'اختر Gmail ثم الصق البريد الإلكتروني في حقل To: (تم نسخه)'
                 : widget.language == 'ur'
                 ? 'Gmail منتخب کریں → To: میں ای میل لگائیں (کاپی ہو گئی ہے)'
+                : widget.language == 'tr'
+                ? 'Gmail\'i seçin → E-postayı To: alanına yapıştırın (kopyalandı)'
                 : 'Select Gmail → Paste email in To: field (already copied)',
           ),
           duration: const Duration(seconds: 6),
@@ -2934,6 +3010,8 @@ class _CaptchaGuideSheetState extends State<_CaptchaGuideSheet> {
                             ? 'أنشئ سيرتك الذاتية CV أو نزّلها أولا من فضلك'
                             : widget.language == 'ur'
                             ? 'براہ کرم پہلے اپنا CV بنائیں یا ڈاؤن لوڈ کریں'
+                            : widget.language == 'tr'
+                            ? 'Lütfen önce özgeçmişinizi oluşturun veya indirin'
                             : 'Please create or download your CV first',
                         style: TextStyle(
                           color: Colors.red.shade400,
@@ -2988,6 +3066,8 @@ class _CaptchaGuideSheetState extends State<_CaptchaGuideSheet> {
                                 ? 'جار التجهيز...'
                                 : widget.language == 'ur'
                                 ? 'تیار ہو رہا ہے...'
+                                : widget.language == 'tr'
+                                ? 'Hazırlanıyor...'
                                 : 'Preparing...')
                           : _gmailLabel,
                     ),
@@ -3110,6 +3190,8 @@ class _GmailInstructionSheetState extends State<_GmailInstructionSheet> {
                 ? 'أرفق الآن سيرتك الذاتية CV باستخدام زر الإرفاق في Gmail'
                 : widget.language == 'ur'
                 ? 'اب اپنا CV Gmail میں منسلک کرنے والے بٹن سے منسلک کریں'
+                : widget.language == 'tr'
+                ? 'Şimdi özgeçmişinizi Gmail\'deki ek düğmesiyle ekleyin'
                 : 'Now attach your CV using the attachment button in Gmail',
           ),
           duration: const Duration(seconds: 5),
@@ -3224,6 +3306,8 @@ class _GmailInstructionSheetState extends State<_GmailInstructionSheet> {
                                 ? 'تم نسخ بريد الشركة الإلكتروني!'
                                 : widget.language == 'ur'
                                 ? 'کمپنی کی ای میل کاپی ہو گئی!'
+                                : widget.language == 'tr'
+                                ? 'Şirket e-postası kopyalandı!'
                                 : 'Company email copied to clipboard!',
                             style: const TextStyle(
                               color: _navy,
@@ -3269,6 +3353,8 @@ class _GmailInstructionSheetState extends State<_GmailInstructionSheet> {
                     ? 'تم نسخ البريد الإلكتروني تلقائيا ✓'
                     : widget.language == 'ur'
                     ? 'ای میل خود کار طریقے سے کاپی ہو گئی ✓'
+                    : widget.language == 'tr'
+                    ? 'E-posta otomatik olarak kopyalandı ✓'
                     : 'Email copied automatically ✓',
               ),
               _buildStep(
@@ -3281,6 +3367,8 @@ class _GmailInstructionSheetState extends State<_GmailInstructionSheet> {
                     ? 'اضغط على زر «فتح Gmail»'
                     : widget.language == 'ur'
                     ? 'نیچے والا «Gmail کھولیں» بٹن دبائیں'
+                    : widget.language == 'tr'
+                    ? 'Aşağıdaki «Gmail Aç» düğmesine dokunun'
                     : "Tap 'Open Gmail' button below",
               ),
               _buildStep(
@@ -3293,6 +3381,8 @@ class _GmailInstructionSheetState extends State<_GmailInstructionSheet> {
                     ? 'اختر Gmail من صفحة المشاركة'
                     : widget.language == 'ur'
                     ? 'شیئر صفحے سے Gmail منتخب کریں'
+                    : widget.language == 'tr'
+                    ? 'Paylaşım sayfasından Gmail uygulamasını seçin'
                     : 'Select Gmail from share sheet',
               ),
               _buildStep(
@@ -3305,6 +3395,8 @@ class _GmailInstructionSheetState extends State<_GmailInstructionSheet> {
                     ? 'في Gmail الصق البريد الإلكتروني في حقل To: (تم نسخه)'
                     : widget.language == 'ur'
                     ? 'Gmail میں ای میل To: خانے میں لگائیں (کاپی ہو چکی ہے)'
+                    : widget.language == 'tr'
+                    ? 'Gmail üzerinde e-postayı To: alanına yapıştırın (kopyalandı)'
                     : 'In Gmail paste email in To: field (already copied to your clipboard)',
               ),
               _buildStep(
@@ -3317,6 +3409,8 @@ class _GmailInstructionSheetState extends State<_GmailInstructionSheet> {
                     ? 'سيرتك الذاتية CV ورسالة التغطية مرفقة'
                     : widget.language == 'ur'
                     ? 'آپ کا CV اور کور لیٹر منسلک ہیں'
+                    : widget.language == 'tr'
+                    ? 'Özgeçmişiniz ve ön yazınız eklendi'
                     : 'Your CV and cover letter are attached',
               ),
 
@@ -3331,6 +3425,8 @@ class _GmailInstructionSheetState extends State<_GmailInstructionSheet> {
                     ? 'الملفات الجاهزة للإرفاق:'
                     : widget.language == 'ur'
                     ? 'منسلک کرنے کے لیے تیار فائلیں:'
+                    : widget.language == 'tr'
+                    ? 'Eklenecek hazır dosyalar:'
                     : 'Files available to attach:',
                 style: const TextStyle(
                   color: _navy,
@@ -3385,6 +3481,8 @@ class _GmailInstructionSheetState extends State<_GmailInstructionSheet> {
                         ? 'فتح Gmail'
                         : widget.language == 'ur'
                         ? 'Gmail کھولیں'
+                        : widget.language == 'tr'
+                        ? 'Gmail\'i Aç'
                         : 'Open Gmail',
                   ),
                   style: ElevatedButton.styleFrom(
@@ -3413,6 +3511,8 @@ class _GmailInstructionSheetState extends State<_GmailInstructionSheet> {
                     ? 'الصق البريد الإلكتروني في حقل To: في Gmail، ثم أرفق سيرتك الذاتية CV من التنزيلات'
                     : widget.language == 'ur'
                     ? 'ای میل Gmail کے To: خانے میں لگائیں، پھر اپنا CV ڈاؤن لوڈز سے منسلک کریں'
+                    : widget.language == 'tr'
+                    ? 'E-postayı Gmail To: alanına yapıştırın, ardından özgeçmişinizi İndirilenler klasöründen ekleyin'
                     : "Paste the email in Gmail's To: field, then attach your CV from Downloads",
                 style: const TextStyle(
                   color: _muted,
@@ -3442,6 +3542,8 @@ class _GmailInstructionSheetState extends State<_GmailInstructionSheet> {
                         ? 'تم'
                         : widget.language == 'ur'
                         ? 'ہو گیا'
+                        : widget.language == 'tr'
+                        ? 'Tamam'
                         : 'Done',
                     style: const TextStyle(
                       color: _muted,

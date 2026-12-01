@@ -7,7 +7,7 @@
 class DictationStrings {
   const DictationStrings._();
 
-  static String _s(String lang, String en, String de, String ps, String fa, String ar, String ur) {
+  static String _s(String lang, String en, String de, String ps, String fa, String ar, String ur, String tr) {
     switch (lang) {
       case 'en':
         return en;
@@ -19,6 +19,8 @@ class DictationStrings {
         return ar;
       case 'ur':
         return ur;
+      case 'tr':
+        return tr;
       case 'de':
       default:
         return de;
@@ -41,6 +43,8 @@ class DictationStrings {
         'الإملاء الصوتي غير متاح لهذه اللغة على هذا '
             'الهاتف. يرجى الكتابة بدلا من ذلك.',
         'اس فون پر اس زبان کے لیے بول کر لکھنا دستیاب نہیں ہے۔ براہ کرم اس کے بجائے لکھیں۔',
+        'Bu telefonda bu dil için sesle yazma kullanılamıyor. '
+            'Lütfen bunun yerine yazın.',
       );
 
   /// Tooltip / accessibility label for the microphone button.
@@ -52,5 +56,6 @@ class DictationStrings {
         'با صدا بنویسید',
         'الكتابة بالصوت',
         'بول کر لکھیں',
+        'Sesle yazın',
       );
 }

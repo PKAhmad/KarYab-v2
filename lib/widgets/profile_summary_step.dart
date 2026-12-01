@@ -132,6 +132,8 @@ class _ProfileSummaryStepState extends State<ProfileSummaryStep> {
         return 'اختر نقاط قوتك. سيتم إنشاء نص ألماني قصير لسيرتك الذاتية منها. يمكنك تعديل النص لاحقا.';
       case 'ur':
         return 'اپنی خوبیاں منتخب کریں۔ ان سے آپ کے CV کے لیے ایک مختصر جرمن متن بنے گا۔ آپ متن کو بعد میں بدل سکتے ہیں۔';
+      case 'tr':
+        return 'Güçlü yönlerinizi seçin. Bunlardan CV’niz için kısa bir Almanca metin oluşturulur. Metni daha sonra düzenleyebilirsiniz.';
       default:
         return 'Choose your strengths. A short German text for your CV is created from them. You can edit the text afterwards.';
     }
@@ -147,6 +149,8 @@ class _ProfileSummaryStepState extends State<ProfileSummaryStep> {
         return 'في أي مجالات لديك خبرة؟';
       case 'ur':
         return 'کن شعبوں میں آپ کو تجربہ ہے؟';
+      case 'tr':
+        return 'Hangi alanlarda deneyiminiz var?';
       default:
         return 'Where do you have experience?';
     }
@@ -162,6 +166,8 @@ class _ProfileSummaryStepState extends State<ProfileSummaryStep> {
         return 'نقاط قوتك';
       case 'ur':
         return 'آپ کی خوبیاں';
+      case 'tr':
+        return 'Güçlü yönleriniz';
       default:
         return 'Your strengths';
     }
@@ -177,6 +183,8 @@ class _ProfileSummaryStepState extends State<ProfileSummaryStep> {
         return 'نصك (بالألمانية)';
       case 'ur':
         return 'آپ کا متن (جرمن)';
+      case 'tr':
+        return 'Metniniz (Almanca)';
       default:
         return 'Your text (German)';
     }
@@ -192,6 +200,8 @@ class _ProfileSummaryStepState extends State<ProfileSummaryStep> {
         return 'تحديث النص حسب الاختيارات';
       case 'ur':
         return 'میری پسند کے مطابق متن تازہ کریں';
+      case 'tr':
+        return 'Metni seçimime göre güncelleyin';
       default:
         return 'Update text from my selection';
     }
@@ -209,6 +219,8 @@ class _ProfileSummaryStepState extends State<ProfileSummaryStep> {
             return 'المستودع / الخدمات اللوجستية';
           case 'ur':
             return 'گودام / لاجسٹکس';
+          case 'tr':
+            return 'Depo / Lojistik';
           default:
             return 'Warehouse / Logistics';
         }
@@ -222,6 +234,8 @@ class _ProfileSummaryStepState extends State<ProfileSummaryStep> {
             return 'الرعاية / التمريض';
           case 'ur':
             return 'دیکھ بھال / نرسنگ';
+          case 'tr':
+            return 'Bakım / Hemşirelik';
           default:
             return 'Care / Nursing';
         }
@@ -235,6 +249,8 @@ class _ProfileSummaryStepState extends State<ProfileSummaryStep> {
             return 'المطبخ / المطعم';
           case 'ur':
             return 'باورچی خانہ / ریستوران';
+          case 'tr':
+            return 'Mutfak / Restoran';
           default:
             return 'Kitchen / Restaurant';
         }
@@ -248,6 +264,8 @@ class _ProfileSummaryStepState extends State<ProfileSummaryStep> {
             return 'المتاجر / المبيعات';
           case 'ur':
             return 'دکان / فروخت';
+          case 'tr':
+            return 'Perakende / Satış';
           default:
             return 'Retail / Sales';
         }
@@ -261,6 +279,8 @@ class _ProfileSummaryStepState extends State<ProfileSummaryStep> {
             return 'التنظيف';
           case 'ur':
             return 'صفائی';
+          case 'tr':
+            return 'Temizlik';
           default:
             return 'Cleaning';
         }
@@ -274,6 +294,8 @@ class _ProfileSummaryStepState extends State<ProfileSummaryStep> {
             return 'البناء';
           case 'ur':
             return 'تعمیرات';
+          case 'tr':
+            return 'İnşaat';
           default:
             return 'Construction';
         }
@@ -287,6 +309,8 @@ class _ProfileSummaryStepState extends State<ProfileSummaryStep> {
             return 'القيادة / النقل';
           case 'ur':
             return 'ڈرائیونگ / نقل و حمل';
+          case 'tr':
+            return 'Sürüş / Ulaşım';
           default:
             return 'Driving / Transport';
         }
@@ -300,6 +324,8 @@ class _ProfileSummaryStepState extends State<ProfileSummaryStep> {
             return 'المكتب / الحاسوب';
           case 'ur':
             return 'دفتر / کمپیوٹر';
+          case 'tr':
+            return 'Ofis / Bilgisayar';
           default:
             return 'Office / Computer';
         }
@@ -320,6 +346,8 @@ class _ProfileSummaryStepState extends State<ProfileSummaryStep> {
             return 'موثوق به';
           case 'ur':
             return 'قابل اعتماد';
+          case 'tr':
+            return 'Güvenilir';
           default:
             return 'Reliable';
         }
@@ -333,6 +361,8 @@ class _ProfileSummaryStepState extends State<ProfileSummaryStep> {
             return 'دقيق وحريص';
           case 'ur':
             return 'احتیاط سے کام کرنے والا';
+          case 'tr':
+            return 'Dikkatli ve titiz';
           default:
             return 'Careful and exact';
         }
@@ -346,6 +376,8 @@ class _ProfileSummaryStepState extends State<ProfileSummaryStep> {
             return 'العمل ضمن فريق';
           case 'ur':
             return 'ٹیم کے ساتھ کام';
+          case 'tr':
+            return 'Takım çalışmasına yatkın';
           default:
             return 'Team player';
         }
@@ -359,6 +391,8 @@ class _ProfileSummaryStepState extends State<ProfileSummaryStep> {
             return 'العمل بشكل مستقل';
           case 'ur':
             return 'خود مختار کام';
+          case 'tr':
+            return 'Bağımsız çalışır';
           default:
             return 'Works independently';
         }
@@ -372,6 +406,8 @@ class _ProfileSummaryStepState extends State<ProfileSummaryStep> {
             return 'يتعلم بسرعة';
           case 'ur':
             return 'جلد سیکھنے والا';
+          case 'tr':
+            return 'Hızlı öğrenir';
           default:
             return 'Learns quickly';
         }
@@ -385,6 +421,8 @@ class _ProfileSummaryStepState extends State<ProfileSummaryStep> {
             return 'قادر على العمل البدني';
           case 'ur':
             return 'جسمانی کام کر سکتا ہے';
+          case 'tr':
+            return 'Fiziksel çalışmaya uygun';
           default:
             return 'Physically fit';
         }
@@ -398,6 +436,8 @@ class _ProfileSummaryStepState extends State<ProfileSummaryStep> {
             return 'مرن';
           case 'ur':
             return 'لچکدار';
+          case 'tr':
+            return 'Esnek çalışma saatleri';
           default:
             return 'Flexible hours';
         }
@@ -411,6 +451,8 @@ class _ProfileSummaryStepState extends State<ProfileSummaryStep> {
             return 'ودود مع الزبائن';
           case 'ur':
             return 'گاہکوں سے دوستانہ رویہ';
+          case 'tr':
+            return 'Müşterilere karşı güler yüzlü';
           default:
             return 'Friendly with customers';
         }

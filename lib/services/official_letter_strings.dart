@@ -22,6 +22,7 @@ class OfficialLetterStrings {
     String fa,
     String ar,
     String ur,
+    String tr,
   ) {
     switch (lang) {
       case 'en':
@@ -34,6 +35,8 @@ class OfficialLetterStrings {
         return ar;
       case 'ur':
         return ur;
+      case 'tr':
+        return tr;
       case 'de':
       default:
         return de;
@@ -49,6 +52,7 @@ class OfficialLetterStrings {
     'نامه‌های رسمی',
     'رسائل رسمية',
     'سرکاری خطوط',
+    'Resmi mektuplar',
   );
 
   /// Subtitle of the home dashboard card.
@@ -62,6 +66,7 @@ class OfficialLetterStrings {
         'صورت PDF بفرستید',
     'اكتب إلى مكتب وأرفق أوراقك وأرسل الرسالة بصيغة PDF',
     'کسی دفتر کو خط لکھیں، اپنے کاغذات منسلک کریں، خط PDF کے طور پر بھیجیں',
+    'Bir daireye yazın, belgelerinizi ekleyin, mektubu PDF olarak gönderin',
   );
 
   /// What the module does and who sends the letter.
@@ -107,6 +112,12 @@ class OfficialLetterStrings {
         'آپ اپنے کاغذات منسلک کر سکتے ہیں، مثال کے طور پر Agentur '
         'für Arbeit کے فارم۔ آپ خط پڑھتے ہیں اور اسے خود اپنی ای '
         'میل سے بھیجتے ہیں۔',
+    'Bazen bir daireye yazmanız gerekir: çalışma izni için, bir '
+        'randevu için, bir uyum kursu için veya belge göndermek için. '
+        'Burada daireyi ve ihtiyacınızı seçersiniz ve KarYab, '
+        'verilerinizle doğru bir Almanca mektup yazar. Belgelerinizi '
+        'ekleyebilirsiniz, örneğin Agentur für Arbeit formlarını. Mektubu '
+        'siz okursunuz ve kendi e-postanızdan kendiniz gönderirsiniz.',
   );
 
   static String stepOf(String lang, int step, int total) => _s(
@@ -117,16 +128,17 @@ class OfficialLetterStrings {
     'مرحله $step از $total',
     'الخطوة $step من $total',
     'مرحلہ $step از $total',
+    '$total adımdan $step. adım',
   );
 
   static String stepOffice(String lang) =>
-      _s(lang, 'Office', 'Amt', 'دفتر', 'اداره', 'مكتب', 'دفتر');
+      _s(lang, 'Office', 'Amt', 'دفتر', 'اداره', 'مكتب', 'دفتر', 'Daire');
 
   static String stepPurpose(String lang) =>
-      _s(lang, 'Purpose', 'Anliegen', 'موخه', 'هدف', 'الغرض', 'مقصد');
+      _s(lang, 'Purpose', 'Anliegen', 'موخه', 'هدف', 'الغرض', 'مقصد', 'Amaç');
 
   static String stepAttachments(String lang) =>
-      _s(lang, 'Attachments', 'Anlagen', 'ضمیمې', 'پیوست‌ها', 'المرفقات', 'منسلکات');
+      _s(lang, 'Attachments', 'Anlagen', 'ضمیمې', 'پیوست‌ها', 'المرفقات', 'منسلکات', 'Ekler');
 
   static String stepReview(String lang) => _s(
     lang,
@@ -136,18 +148,19 @@ class OfficialLetterStrings {
     'بررسی و ارسال',
     'المراجعة والإرسال',
     'جانچیں اور بھیجیں',
+    'Kontrol edin ve gönderin',
   );
 
   static String back(String lang) =>
-      _s(lang, 'Back', 'Zurück', 'شاته', 'برگشت', 'رجوع', 'واپس');
+      _s(lang, 'Back', 'Zurück', 'شاته', 'برگشت', 'رجوع', 'واپس', 'Geri');
 
   static String continueLabel(String lang) =>
-      _s(lang, 'Continue', 'Weiter', 'مخکې', 'ادامه', 'متابعة', 'آگے بڑھیں');
+      _s(lang, 'Continue', 'Weiter', 'مخکې', 'ادامه', 'متابعة', 'آگے بڑھیں', 'Devam edin');
 
   // ── Office step ──────────────────────────────────────────────────────
 
   static String whichOffice(String lang) =>
-      _s(lang, 'Which office?', 'Welches Amt?', 'کوم دفتر؟', 'کدام اداره؟', 'أي مكتب؟', 'کون سا دفتر؟');
+      _s(lang, 'Which office?', 'Welches Amt?', 'کوم دفتر؟', 'کدام اداره؟', 'أي مكتب؟', 'کون سا دفتر؟', 'Hangi daire?');
 
   static String officeType(String lang, OfficeType type) {
     switch (type) {
@@ -160,6 +173,7 @@ class OfficialLetterStrings {
           'اداره اتباع خارجی (Ausländerbehörde)',
           'مكتب الأجانب (Ausländerbehörde)',
           'Ausländerbehörde (غیر ملکیوں کا دفتر)',
+          'Ausländerbehörde (yabancılar dairesi)',
         );
       case OfficeType.buergerbuero:
         return _s(
@@ -170,6 +184,7 @@ class OfficialLetterStrings {
           'دفتر شهروندان (Bürgerbüro)',
           'مكتب المواطنين (Bürgerbüro)',
           'Bürgerbüro (شہریوں کا دفتر)',
+          'Bürgerbüro (vatandaşlık bürosu)',
         );
       case OfficeType.jobcenter:
         return 'Jobcenter';
@@ -182,6 +197,7 @@ class OfficialLetterStrings {
           'اداره کار (Agentur für Arbeit)',
           'وكالة العمل (Agentur für Arbeit)',
           'Agentur für Arbeit (روزگار کی ایجنسی)',
+          'Agentur für Arbeit (iş ajansı)',
         );
       case OfficeType.other:
         return _s(
@@ -192,6 +208,7 @@ class OfficialLetterStrings {
           'اداره دیگر',
           'مكتب آخر',
           'کوئی دوسرا دفتر',
+          'Başka bir daire',
         );
     }
   }
@@ -204,6 +221,7 @@ class OfficialLetterStrings {
     'نام اداره',
     'اسم المكتب',
     'دفتر کا نام',
+    'Dairenin adı',
   );
 
   static String officeNameHint(String lang) => _s(
@@ -214,6 +232,7 @@ class OfficialLetterStrings {
     'برای مثال: Ausländerbehörde Berlin',
     'مثال: Ausländerbehörde Berlin',
     'مثال: Ausländerbehörde Berlin',
+    'Örneğin: Ausländerbehörde Berlin',
   );
 
   static String officeEmail(String lang) => _s(
@@ -224,6 +243,7 @@ class OfficialLetterStrings {
     'آدرس ایمیل اداره',
     'عنوان البريد الإلكتروني للمكتب',
     'دفتر کا ای میل پتہ',
+    'Dairenin e-posta adresi',
   );
 
   static String officeEmailHint(String lang) => _s(
@@ -234,6 +254,7 @@ class OfficialLetterStrings {
     'برای مثال: poststelle@amt-berlin.de',
     'مثال: poststelle@amt-berlin.de',
     'مثال: poststelle@amt-berlin.de',
+    'Örneğin: poststelle@amt-berlin.de',
   );
 
   static String emailInvalid(String lang) => _s(
@@ -244,6 +265,7 @@ class OfficialLetterStrings {
     'لطفا یک آدرس ایمیل درست وارد کنید.',
     'من فضلك أدخل عنوان بريد إلكتروني صحيح.',
     'براہ کرم درست ای میل پتہ لکھیں۔',
+    'Lütfen doğru bir e-posta adresi girin.',
   );
 
   static String officeStreet(String lang) => _s(
@@ -254,6 +276,7 @@ class OfficialLetterStrings {
     'خیابان و شماره پلاک اداره',
     'شارع المكتب ورقم المبنى',
     'دفتر کی گلی اور گھر کا نمبر',
+    'Dairenin sokağı ve bina numarası',
   );
 
   static String officeCity(String lang) => _s(
@@ -264,6 +287,7 @@ class OfficialLetterStrings {
     'کد پستی و شهر اداره',
     'الرمز البريدي ومدينة المكتب',
     'دفتر کا پوسٹ کوڈ اور شہر',
+    'Dairenin posta kodu ve şehri',
   );
 
   static String officePostalOptional(String lang) => _s(
@@ -279,6 +303,8 @@ class OfficialLetterStrings {
     'العنوان مكتوب في الرسالة. إذا أرسلت الرسالة بالبريد '
         'الإلكتروني فقط، يمكنك تركه فارغا.',
     'پتہ خط میں لکھا جاتا ہے۔ اگر آپ خط صرف ای میل سے بھیجتے ہیں تو اسے خالی چھوڑ سکتے ہیں۔',
+    'Adres mektupta yer alır. Mektubu yalnızca e-posta ile '
+        'gönderiyorsanız boş bırakabilirsiniz.',
   );
 
   static String fillOfficeFirst(String lang) => _s(
@@ -291,6 +317,7 @@ class OfficialLetterStrings {
     'لطفا ابتدا نام اداره و یک آدرس ایمیل درست را وارد کنید.',
     'من فضلك أدخل أولا اسم المكتب وعنوان بريد إلكتروني صحيح.',
     'براہ کرم پہلے دفتر کا نام اور درست ای میل پتہ بھریں۔',
+    'Lütfen önce dairenin adını ve doğru bir e-posta adresini doldurun.',
   );
 
   // ── Purpose step ─────────────────────────────────────────────────────
@@ -303,6 +330,7 @@ class OfficialLetterStrings {
     'چه چیزی نیاز دارید؟',
     'ماذا تحتاج؟',
     'آپ کو کیا چاہیے؟',
+    'Neye ihtiyacınız var?',
   );
 
   static String purposeName(String lang, OfficialPurpose purpose) {
@@ -316,6 +344,7 @@ class OfficialLetterStrings {
           'اجازه کار',
           'تصريح العمل',
           'کام کی اجازت',
+          'Çalışma izni',
         );
       case OfficialPurpose.integrationCourse:
         return _s(
@@ -326,6 +355,7 @@ class OfficialLetterStrings {
           'اجازه دوره ادغام',
           'تصريح دورة الاندماج',
           'انٹیگریشن کورس کی اجازت',
+          'Uyum kursu izni',
         );
       case OfficialPurpose.permitExtension:
         return _s(
@@ -336,6 +366,7 @@ class OfficialLetterStrings {
           'قرار: تمدید اجازه اقامت',
           'موعد: تمديد تصريح الإقامة',
           'ملاقات: رہائشی اجازت نامے میں توسیع',
+          'Randevu: oturma iznini uzatma',
         );
       case OfficialPurpose.appointmentGeneral:
         return _s(
@@ -346,6 +377,7 @@ class OfficialLetterStrings {
           'قرار در یک اداره',
           'موعد في مكتب',
           'کسی دفتر میں ملاقات کا وقت',
+          'Bir dairede randevu',
         );
       case OfficialPurpose.appointmentRegistration:
         return _s(
@@ -356,6 +388,7 @@ class OfficialLetterStrings {
           'قرار: ثبت نشانی خانه',
           'موعد: تسجيل عنوان السكن',
           'ملاقات: اپنے گھر کا اندراج',
+          'Randevu: adres kaydı',
         );
       case OfficialPurpose.appointmentJob:
         return _s(
@@ -366,6 +399,7 @@ class OfficialLetterStrings {
           'قرار: Jobcenter یا اداره کار',
           'موعد: Jobcenter أو وكالة العمل',
           'ملاقات: Jobcenter یا روزگار کی ایجنسی',
+          'Randevu: Jobcenter veya iş ajansı',
         );
       case OfficialPurpose.submitDocuments:
         return _s(
@@ -376,6 +410,7 @@ class OfficialLetterStrings {
           'ارسال مدارک به یک اداره',
           'إرسال مستندات إلى مكتب',
           'کسی دفتر کو دستاویزات بھیجنا',
+          'Bir daireye belge gönderme',
         );
       case OfficialPurpose.question:
         return _s(
@@ -386,6 +421,7 @@ class OfficialLetterStrings {
           'یک سؤال بپرسید یا مشکل دیگری',
           'اطرح سؤالا أو مشكلة أخرى',
           'سوال پوچھیں یا کوئی دوسرا مسئلہ',
+          'Bir soru sorma veya başka bir sorun',
         );
     }
   }
@@ -398,6 +434,7 @@ class OfficialLetterStrings {
     'برگزارکننده دوره (اختیاری، اگر می‌شناسید)',
     'منظم الدورة (اختياري، إذا كنت تعرف واحدا)',
     'کورس کرانے والا (اختیاری، اگر آپ کسی کو جانتے ہیں)',
+    'Kurs sağlayıcısı (isteğe bağlı, birini biliyorsanız)',
   );
 
   static String courseStart(String lang) => _s(
@@ -408,6 +445,7 @@ class OfficialLetterStrings {
     'شروع دلخواه دوره (اختیاری)',
     'بداية الدورة التي تريدها (اختياري)',
     'کورس شروع کرنے کی مطلوبہ تاریخ (اختیاری)',
+    'İstenen kurs başlangıcı (isteğe bağlı)',
   );
 
   static String germanLevel(String lang) => _s(
@@ -418,6 +456,7 @@ class OfficialLetterStrings {
     'سطح زبان آلمانی شما (اختیاری)',
     'مستواك في اللغة الألمانية (اختياري)',
     'آپ کی جرمن زبان کی سطح (اختیاری)',
+    'Almanca seviyeniz (isteğe bağlı)',
   );
 
   static String germanLevelHint(String lang) => _s(
@@ -428,6 +467,7 @@ class OfficialLetterStrings {
     'برای مثال: A1، A2، B1',
     'مثال: A1، A2، B1',
     'مثال: A1، A2، B1',
+    'Örneğin: A1, A2, B1',
   );
 
   static String permitExpiry(String lang) => _s(
@@ -438,6 +478,7 @@ class OfficialLetterStrings {
     'اجازه اقامت شما تا این تاریخ اعتبار دارد',
     'تصريح إقامتك صالح حتى هذا التاريخ',
     'آپ کا رہائشی اجازت نامہ اس تاریخ تک درست ہے',
+    'Oturma izniniz şu tarihe kadar geçerli',
   );
 
   static String terminReason(String lang) => _s(
@@ -448,6 +489,7 @@ class OfficialLetterStrings {
     'موضوع شما در یک خط',
     'موضوعك في سطر واحد',
     'آپ کا موضوع ایک سطر میں',
+    'Konunuz, tek satırda',
   );
 
   static String newAddress(String lang) => _s(
@@ -458,6 +500,7 @@ class OfficialLetterStrings {
     'نشانی جدید شما (خیابان، کد پستی، شهر)',
     'عنوانك الجديد (الشارع، الرمز البريدي، المدينة)',
     'آپ کا نیا پتہ (گلی، پوسٹ کوڈ، شہر)',
+    'Yeni adresiniz (sokak, posta kodu, şehir)',
   );
 
   static String moveInDate(String lang) => _s(
@@ -468,6 +511,7 @@ class OfficialLetterStrings {
     'تاریخ اسباب‌کشی',
     'تاريخ الانتقال إلى السكن',
     'نئے گھر میں جانے کی تاریخ',
+    'Taşınma tarihi',
   );
 
   static String terminTopic(String lang) => _s(
@@ -478,6 +522,7 @@ class OfficialLetterStrings {
     'می‌خواهید درباره چه چیزی صحبت کنید؟',
     'عن ماذا تريد أن تتحدث؟',
     'آپ کس بارے میں بات کرنا چاہتے ہیں؟',
+    'Ne hakkında konuşmak istiyorsunuz?',
   );
 
   static String documentNames(String lang) => _s(
@@ -488,6 +533,7 @@ class OfficialLetterStrings {
     'نام مدارک، در هر خط یکی',
     'أسماء المستندات، واحد في كل سطر',
     'دستاویزات کے نام، ہر سطر میں ایک',
+    'Belgelerin adları, her satıra bir tane',
   );
 
   static String documentNamesHint(String lang) => _s(
@@ -498,6 +544,7 @@ class OfficialLetterStrings {
     'برای مثال:\nگذرنامه\nقرارداد کار',
     'مثال:\nجواز سفر\nعقد عمل',
     'مثال:\nپاسپورٹ\nکام کا معاہدہ',
+    'Örneğin:\nPasaport\nİş sözleşmesi',
   );
 
   static String questionSubject(String lang) => _s(
@@ -508,6 +555,7 @@ class OfficialLetterStrings {
     'عنوان نامه شما',
     'عنوان رسالتك',
     'آپ کے خط کی سرخی',
+    'Mektubunuz için konu satırı',
   );
 
   static String questionText(String lang) => _s(
@@ -519,6 +567,7 @@ class OfficialLetterStrings {
     'سؤال یا مشکل خود را با کلمات خودتان بنویسید',
     'اكتب سؤالك أو مشكلتك بكلماتك الخاصة',
     'اپنا سوال یا مسئلہ اپنے الفاظ میں لکھیں',
+    'Sorunuzu veya sorununuzu kendi kelimelerinizle yazın',
   );
 
   static String fillPurposeFirst(String lang) => _s(
@@ -529,6 +578,7 @@ class OfficialLetterStrings {
     'لطفا ابتدا قسمت‌های خالی را پر کنید.',
     'من فضلك املأ الحقول الناقصة أولا.',
     'براہ کرم پہلے خالی خانے بھریں۔',
+    'Lütfen önce eksik alanları doldurun.',
   );
 
   static String docsNeeded(String lang) => _s(
@@ -544,12 +594,14 @@ class OfficialLetterStrings {
     'من فضلك اكتب اسم مستند واحد على الأقل، أو أضف ملفا في '
         'الخطوة التالية.',
     'براہ کرم کم از کم ایک دستاویز کا نام لکھیں، یا اگلے مرحلے میں فائل شامل کریں۔',
+    'Lütfen en az bir belge adlandırın veya bir sonraki adımda bir '
+        'dosya ekleyin.',
   );
 
   // ── Attachments step ─────────────────────────────────────────────────
 
   static String attachmentsTitle(String lang) =>
-      _s(lang, 'Attachments', 'Anlagen', 'ضمیمې', 'پیوست‌ها', 'المرفقات', 'منسلکات');
+      _s(lang, 'Attachments', 'Anlagen', 'ضمیمې', 'پیوست‌ها', 'المرفقات', 'منسلکات', 'Ekler');
 
   static String attachmentsIntro(String lang) => _s(
     lang,
@@ -583,6 +635,10 @@ class OfficialLetterStrings {
         'مثال کے طور پر آپ کی نوکری کے بارے میں فارم۔ فائلیں آپ '
         'کے خط کی PDF کے آخر میں صفحات بن جاتی ہیں، اور ان کے نام '
         'خط میں لکھے جاتے ہیں۔',
+    'Bu mektup için belgeleri ekleyin. Çalışma izni için, '
+        'işvereninizin doldurduğu Agentur für Arbeit formlarını ekleyin, '
+        'örneğin işiniz hakkındaki belgeyi. Dosyalar, mektup PDF '
+        'dosyanızın sonunda sayfa olur ve adları mektupta yazılır.',
   );
 
   static String attachButton(String lang) => _s(
@@ -593,6 +649,7 @@ class OfficialLetterStrings {
     'افزودن فایل‌ها',
     'إضافة ملفات',
     'فائلیں شامل کریں',
+    'Dosya ekleyin',
   );
 
   static String attachLimitNote(String lang) => _s(
@@ -612,10 +669,13 @@ class OfficialLetterStrings {
     '6 ملفات على الأكثر، وكل ملف 10 MB على الأكثر. ملفات PDF '
         'والصور (JPG، PNG) ممكنة. يمكنك أيضا المتابعة بدون ملفات.',
     'زیادہ سے زیادہ 6 فائلیں، ہر ایک زیادہ سے زیادہ 10 MB۔ PDF فائلیں اور تصاویر (JPG, PNG) ممکن ہیں۔ آپ بغیر فائلوں کے بھی آگے بڑھ سکتے ہیں۔',
+    'En fazla 6 dosya, her biri en fazla 10 MB. PDF dosyaları ve '
+        'fotoğraflar (JPG, PNG) mümkündür. Dosyasız da devam '
+        'edebilirsiniz.',
   );
 
   static String attachRemove(String lang) =>
-      _s(lang, 'Remove', 'Entfernen', 'لرې کړئ', 'حذف', 'حذف', 'ہٹائیں');
+      _s(lang, 'Remove', 'Entfernen', 'لرې کړئ', 'حذف', 'حذف', 'ہٹائیں', 'Kaldırın');
 
   static String attachTooMany(String lang) => _s(
     lang,
@@ -625,6 +685,7 @@ class OfficialLetterStrings {
     'حداکثر می‌توانید ۶ فایل اضافه کنید.',
     'يمكنك إضافة 6 ملفات على الأكثر.',
     'آپ زیادہ سے زیادہ 6 فائلیں شامل کر سکتے ہیں۔',
+    'En fazla 6 dosya ekleyebilirsiniz.',
   );
 
   static String attachTooBig(String lang) => _s(
@@ -638,6 +699,7 @@ class OfficialLetterStrings {
     'هذا الملف كبير جدا. يمكن أن يكون حجم الملف 10 MB على '
         'الأكثر.',
     'یہ فائل بہت بڑی ہے۔ ایک فائل زیادہ سے زیادہ 10 MB ہو سکتی ہے۔',
+    'Bu dosya çok büyük. Bir dosya en fazla 10 MB olabilir.',
   );
 
   static String attachSkippedPdf(String lang) => _s(
@@ -653,6 +715,8 @@ class OfficialLetterStrings {
     'لم يمكن وضع ملف PDF واحد في ملف PDF الخاص بالرسالة. تم '
         'إنشاء الرسالة بدونه رغم ذلك.',
     'ایک PDF فائل خط کی PDF میں نہیں ڈالی جا سکی۔ خط پھر بھی اس کے بغیر بن گیا۔',
+    'Bir PDF dosyası mektup PDF dosyasına konulamadı. Mektup yine de '
+        'o olmadan oluşturuldu.',
   );
 
   // ── Review / send ────────────────────────────────────────────────────
@@ -671,6 +735,8 @@ class OfficialLetterStrings {
     'ملاحظة: هذه الرسالة نموذج وليست مشورة قانونية. المكتب '
         'يقرر بشأن طلبك.',
     'نوٹ: یہ خط ایک نمونہ ہے اور قانونی مشورہ نہیں ہے۔ آپ کی درخواست کے بارے میں دفتر فیصلہ کرتا ہے۔',
+    'Not: Bu mektup bir şablondur ve hukuki tavsiye değildir. '
+        'Talebiniz hakkında daire karar verir.',
   );
 
   static String sendEmail(String lang) => _s(
@@ -681,6 +747,7 @@ class OfficialLetterStrings {
     'ارسال با ایمیل',
     'الإرسال بالبريد الإلكتروني',
     'ای میل سے بھیجیں',
+    'E-posta ile gönderin',
   );
 
   static String sendEmailNote(String lang) => _s(
@@ -699,6 +766,9 @@ class OfficialLetterStrings {
         'PDF. راجع كل شيء هناك واضغط على «إرسال» في تطبيق البريد '
         'الخاص بك.',
     'آپ کی ای میل ایپ خط کے متن اور PDF کے ساتھ کھلتی ہے۔ وہاں سب کچھ دیکھیں اور اپنی ای میل ایپ میں بھیجیں دبائیں۔',
+    'E-posta uygulamanız, mektup metni ve PDF ile açılır. Orada her '
+        'şeyi kontrol edin ve e-posta uygulamanızda Gönder düğmesine '
+        'basın.',
   );
 
   static String fallbackTitle(String lang) => _s(
@@ -709,6 +779,7 @@ class OfficialLetterStrings {
     'ارسال در دو مرحله',
     'الإرسال في خطوتين',
     'دو مرحلوں میں بھیجیں',
+    'İki adımda gönderin',
   );
 
   static String fallbackBody(String lang) => _s(
@@ -744,6 +815,11 @@ class OfficialLetterStrings {
         'والی اسکرین میں کھلتی ہے، وہاں بھی اپنی ای میل ایپ '
         'منتخب کریں، تاکہ PDF اسی ای میل میں آ جائے۔ بھیجنے '
         'سے پہلے دیکھ لیں کہ PDF منسلک ہے۔',
+    'E-posta uygulamanız PDF dosyasını kendiliğinden almaz. Adım 1: '
+        'e-posta uygulamanız mektup metni ile açılır. Adım 2: PDF, '
+        'paylaşım görünümünde açılır, orada da e-posta uygulamanızı '
+        'seçin, böylece PDF aynı e-postaya gelir. Göndermeden önce PDF '
+        'dosyasının ekli olduğunu kontrol edin.',
   );
 
   static String fallbackGo(String lang) => _s(
@@ -754,6 +830,7 @@ class OfficialLetterStrings {
     'شروع مرحله ۱',
     'بدء الخطوة 1',
     'مرحلہ 1 شروع کریں',
+    '1. adımı başlatın',
   );
 
   static String emailOpened(String lang) => _s(
@@ -768,5 +845,6 @@ class OfficialLetterStrings {
     'تطبيق البريد الإلكتروني الخاص بك مفتوح. لا تنس أن تضغط '
         'على «إرسال» هناك.',
     'آپ کی ای میل ایپ کھلی ہے۔ وہاں بھیجیں دبانا نہ بھولیں۔',
+    'E-posta uygulamanız açık. Orada Gönder düğmesine basmayı unutmayın.',
   );
 }

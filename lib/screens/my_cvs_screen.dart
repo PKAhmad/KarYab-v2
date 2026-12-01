@@ -76,6 +76,8 @@ class _MyCvsScreenState extends State<MyCvsScreen> {
             return 'سيرتي الذاتية';
           case 'ur':
             return 'میرے CV';
+          case 'tr':
+            return 'CV’lerim';
           default:
             return 'My CVs';
         }
@@ -89,6 +91,8 @@ class _MyCvsScreenState extends State<MyCvsScreen> {
             return 'سيرة ذاتية للعمل';
           case 'ur':
             return 'نوکری کا CV';
+          case 'tr':
+            return 'İş CV’si';
           default:
             return 'Job CV';
         }
@@ -101,6 +105,8 @@ class _MyCvsScreenState extends State<MyCvsScreen> {
           case 'ar':
             return 'سيرة ذاتية Ausbildung';
           case 'ur':
+            return 'Ausbildung CV';
+          case 'tr':
             return 'Ausbildung CV';
           default:
             return 'Ausbildung CV';
@@ -115,6 +121,8 @@ class _MyCvsScreenState extends State<MyCvsScreen> {
             return 'آخر تحديث';
           case 'ur':
             return 'آخری تبدیلی';
+          case 'tr':
+            return 'Son güncelleme';
           default:
             return 'Updated';
         }
@@ -128,6 +136,8 @@ class _MyCvsScreenState extends State<MyCvsScreen> {
             return 'لم ينته بعد';
           case 'ur':
             return 'ابھی مکمل نہیں ہوا';
+          case 'tr':
+            return 'Henüz tamamlanmadı';
           default:
             return 'Not finished yet';
         }
@@ -141,6 +151,8 @@ class _MyCvsScreenState extends State<MyCvsScreen> {
             return 'تعديل';
           case 'ur':
             return 'ترمیم';
+          case 'tr':
+            return 'Düzenleyin';
           default:
             return 'Edit';
         }
@@ -154,6 +166,8 @@ class _MyCvsScreenState extends State<MyCvsScreen> {
             return 'عرض';
           case 'ur':
             return 'دیکھیں';
+          case 'tr':
+            return 'Görüntüleyin';
           default:
             return 'View';
         }
@@ -167,6 +181,8 @@ class _MyCvsScreenState extends State<MyCvsScreen> {
             return 'عمل نسخة';
           case 'ur':
             return 'نقل بنائیں';
+          case 'tr':
+            return 'Kopya Oluşturun';
           default:
             return 'Make a copy';
         }
@@ -180,6 +196,8 @@ class _MyCvsScreenState extends State<MyCvsScreen> {
             return 'تغيير الاسم';
           case 'ur':
             return 'نام بدلیں';
+          case 'tr':
+            return 'Yeniden Adlandırın';
           default:
             return 'Rename';
         }
@@ -193,6 +211,8 @@ class _MyCvsScreenState extends State<MyCvsScreen> {
             return 'حذف';
           case 'ur':
             return 'حذف کریں';
+          case 'tr':
+            return 'Silin';
           default:
             return 'Delete';
         }
@@ -206,6 +226,8 @@ class _MyCvsScreenState extends State<MyCvsScreen> {
             return 'هل تريد حذف هذه السيرة الذاتية؟ لا يمكن التراجع عن هذا.';
           case 'ur':
             return 'یہ CV حذف کر دیں؟ یہ عمل واپس نہیں ہو سکتا۔';
+          case 'tr':
+            return 'Bu CV silinsin mi? Bu işlem geri alınamaz.';
           default:
             return 'Delete this CV? This cannot be undone.';
         }
@@ -219,6 +241,8 @@ class _MyCvsScreenState extends State<MyCvsScreen> {
             return 'إلغاء';
           case 'ur':
             return 'منسوخ کریں';
+          case 'tr':
+            return 'İptal Edin';
           default:
             return 'Cancel';
         }
@@ -232,6 +256,8 @@ class _MyCvsScreenState extends State<MyCvsScreen> {
             return 'حفظ';
           case 'ur':
             return 'محفوظ کریں';
+          case 'tr':
+            return 'Kaydedin';
           default:
             return 'Save';
         }
@@ -245,6 +271,8 @@ class _MyCvsScreenState extends State<MyCvsScreen> {
             return 'سيرة ذاتية جديدة';
           case 'ur':
             return 'نیا CV';
+          case 'tr':
+            return 'Yeni CV';
           default:
             return 'New CV';
         }
@@ -258,6 +286,8 @@ class _MyCvsScreenState extends State<MyCvsScreen> {
             return 'لا توجد سيرة ذاتية بعد. اصنع أول سيرة ذاتية لك.';
           case 'ur':
             return 'ابھی کوئی CV نہیں ہے۔ اپنا پہلا CV بنائیں۔';
+          case 'tr':
+            return 'Henüz CV yok. İlk CV’nizi oluşturun.';
           default:
             return 'No CVs yet. Create your first CV.';
         }
@@ -271,6 +301,8 @@ class _MyCvsScreenState extends State<MyCvsScreen> {
             return 'أي سيرة ذاتية تريد أن تصنع؟';
           case 'ur':
             return 'آپ کون سا CV بنانا چاہتے ہیں؟';
+          case 'tr':
+            return 'Hangi CV’yi oluşturmak istersiniz?';
           default:
             return 'Which CV do you want to create?';
         }
@@ -284,6 +316,8 @@ class _MyCvsScreenState extends State<MyCvsScreen> {
             return ' نسخة';
           case 'ur':
             return ' نقل';
+          case 'tr':
+            return ' kopya';
           default:
             return ' copy';
         }

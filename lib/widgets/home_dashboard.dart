@@ -32,6 +32,8 @@ String homeDashText(String lang, String key, {int percent = 0}) {
           return 'ملفك الشخصي';
         case 'ur':
           return 'آپ کی پروفائل';
+        case 'tr':
+          return 'Profiliniz';
         case 'de':
           return 'Ihr Profil';
         default:
@@ -47,6 +49,8 @@ String homeDashText(String lang, String key, {int percent = 0}) {
           return '$percent% اكتمل';
         case 'ur':
           return '$percent% مکمل';
+        case 'tr':
+          return '%$percent tamamlandı';
         case 'de':
           return '$percent% ausgefüllt';
         default:
@@ -62,6 +66,8 @@ String homeDashText(String lang, String key, {int percent = 0}) {
           return 'متابعة السيرة الذاتية';
         case 'ur':
           return 'اپنا CV جاری رکھیں';
+        case 'tr':
+          return 'CV’nize Devam Edin';
         case 'de':
           return 'Lebenslauf fortsetzen';
         default:
@@ -77,6 +83,8 @@ String homeDashText(String lang, String key, {int percent = 0}) {
           return 'وظائف Minijob قريبة منك';
         case 'ur':
           return 'آپ کے قریب Minijob ملازمتیں';
+        case 'tr':
+          return 'Size yakın Minijob işleri';
         case 'de':
           return 'Minijobs in Ihrer Nähe';
         default:
@@ -92,6 +100,8 @@ String homeDashText(String lang, String key, {int percent = 0}) {
           return 'ابحث مع تفعيل فلتر Minijob';
         case 'ur':
           return 'Minijob فلٹر کے ساتھ تلاش کریں';
+        case 'tr':
+          return 'Minijob filtresi açıkken arama yapın';
         case 'de':
           return 'Suche mit Minijob-Filter';
         default:
@@ -107,6 +117,8 @@ String homeDashText(String lang, String key, {int percent = 0}) {
           return 'نصيحة اليوم';
         case 'ur':
           return 'آج کا مشورہ';
+        case 'tr':
+          return 'Günün ipucu';
         case 'de':
           return 'Tipp des Tages';
         default:
@@ -119,7 +131,7 @@ String homeDashText(String lang, String key, {int percent = 0}) {
 
 /// Application tips, one per day (rotated by day of year). Authored for
 /// Phase 5 in all four app languages.
-const List<({String en, String de, String ps, String fa, String ar, String ur})> kHomeTips = [
+const List<({String en, String de, String ps, String fa, String ar, String ur, String tr})> kHomeTips = [
   (
     en: 'Send your CV as a PDF, never as a photo of a paper CV.',
     de: 'Senden Sie Ihren Lebenslauf als PDF, nie als Foto eines Papier-Lebenslaufs.',
@@ -127,6 +139,7 @@ const List<({String en, String de, String ps, String fa, String ar, String ur})>
     fa: 'CV خود را به صورت PDF بفرستید، هرگز عکس CV کاغذی نفرستید.',
     ar: 'أرسل سيرتك الذاتية كملف PDF. لا ترسل أبدا صورة لسيرة ذاتية ورقية.',
     ur: 'اپنا CV PDF کے طور پر بھیجیں۔ کاغذی CV کی تصویر کبھی نہ بھیجیں۔',
+    tr: 'CV’nizi PDF olarak gönderin, asla kağıt CV’nin fotoğrafı olarak göndermeyin.',
   ),
   (
     en: 'A German CV is one or two pages. Short and clear wins.',
@@ -135,6 +148,7 @@ const List<({String en, String de, String ps, String fa, String ar, String ur})>
     fa: 'CV آلمانی یک یا دو صفحه است. کوتاه و روشن بهتر است.',
     ar: 'السيرة الذاتية في ألمانيا تكون صفحة واحدة أو صفحتين. القصير والواضح أفضل.',
     ur: 'جرمن CV ایک یا دو صفحات کا ہوتا ہے۔ مختصر اور واضح بہتر ہے۔',
+    tr: 'Alman tarzı bir CV bir veya iki sayfadır. Kısa ve net olan kazanır.',
   ),
   (
     en: 'Name your PDF file with your name, for example Lebenslauf_Ahmad.pdf.',
@@ -143,6 +157,7 @@ const List<({String en, String de, String ps, String fa, String ar, String ur})>
     fa: 'نام فایل PDF را با نام خود بگذارید، مثلاً Lebenslauf_Ahmad.pdf.',
     ar: 'سم ملف PDF باسمك، مثلا Lebenslauf_Ahmad.pdf.',
     ur: 'اپنی PDF فائل کا نام اپنے نام پر رکھیں، مثال کے طور پر Lebenslauf_Ahmad.pdf۔',
+    tr: 'PDF dosyanıza adınızı verin, örneğin Lebenslauf_Ahmad.pdf.',
   ),
   (
     en: 'Minijobs are part-time jobs with simple rules. Many employers look for Minijob workers.',
@@ -151,6 +166,7 @@ const List<({String en, String de, String ps, String fa, String ar, String ur})>
     fa: 'Minijob قوانین ساده دارد و بسیاری از کارفرمایان دنبال آن هستند.',
     ar: 'وظائف Minijob هي وظائف بدوام جزئي ولها قواعد بسيطة. كثير من أصحاب العمل يبحثون عن عمال Minijob.',
     ur: 'Minijob جز وقتی ملازمتیں ہیں جن کے اصول سادہ ہیں۔ بہت سی کمپنیاں Minijob کارکن تلاش کرتی ہیں۔',
+    tr: 'Minijob işleri, kuralları basit yarı zamanlı işlerdir. Birçok işveren Minijob çalışanı arar.',
   ),
   (
     en: 'Write one cover letter for the exact job, not one letter for all jobs.',
@@ -159,6 +175,7 @@ const List<({String en, String de, String ps, String fa, String ar, String ur})>
     fa: 'برای هر شغل یک نامه جداگانه بنویسید، نه یک نامه برای همه.',
     ar: 'اكتب رسالة تغطية خاصة بكل وظيفة. لا تستخدم رسالة واحدة لكل الوظائف.',
     ur: 'ہر ملازمت کے لیے اسی ملازمت کے مطابق خط لکھیں۔ سب کے لیے ایک خط نہ لکھیں۔',
+    tr: 'Ön yazınızı tam olarak başvurduğunuz iş için yazın, tüm işler için tek bir mektup yazmayın.',
   ),
   (
     en: 'Bring your CV and your certificates to every interview.',
@@ -167,6 +184,7 @@ const List<({String en, String de, String ps, String fa, String ar, String ur})>
     fa: 'به هر مصاحبه CV و مدارک خود را ببرید.',
     ar: 'خذ سيرتك الذاتية وشهاداتك معك إلى كل مقابلة.',
     ur: 'ہر انٹرویو میں اپنا CV اور اپنے سرٹیفکیٹ ساتھ لے جائیں۔',
+    tr: 'Her görüşmeye CV’nizi ve sertifikalarınızı götürün.',
   ),
   (
     en: 'Check new jobs in the morning. Good Minijobs go fast.',
@@ -175,6 +193,7 @@ const List<({String en, String de, String ps, String fa, String ar, String ur})>
     fa: 'کارهای جدید را صبح بررسی کنید. Minijobهای خوب زود پر می‌شوند.',
     ar: 'ابحث عن الوظائف الجديدة في الصباح. وظائف Minijob الجيدة تنتهي بسرعة.',
     ur: 'نئی ملازمتیں صبح دیکھیں۔ اچھی Minijob ملازمتیں جلد ختم ہو جاتی ہیں۔',
+    tr: 'Yeni işlere sabah bakın. İyi Minijob işleri hızla dolar.',
   ),
 ];
 
@@ -190,6 +209,8 @@ String homeTipFor(String lang, DateTime day) {
       return tip.ar;
     case 'ur':
       return tip.ur;
+    case 'tr':
+      return tip.tr;
     case 'de':
       return tip.de;
     default:

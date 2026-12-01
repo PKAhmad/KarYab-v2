@@ -13,8 +13,8 @@
 //     user entered or picked ({jobTitle}, {company}, {skill1}, {skill2},
 //     {experience}, {school}, {startDate}, {city}). A variant whose tokens
 //     cannot all be filled is never offered - the app invents nothing.
-//   - Pashto, Dari, Arabic and Urdu translations of the same template
-//     (same tokens),
+//   - Pashto, Dari, Arabic, Urdu and Turkish translations of the same
+//     template (same tokens),
 //     used by the editor's "Understand my letter" mode. They are for
 //     comprehension only and are never printed.
 //
@@ -86,6 +86,9 @@ class LetterPhrase {
   /// Urdu translation of [de] (same tokens), for Understand mode.
   final String ur;
 
+  /// Turkish translation of [de] (same tokens), for Understand mode.
+  final String tr;
+
   const LetterPhrase({
     required this.id,
     required this.section,
@@ -96,6 +99,7 @@ class LetterPhrase {
     required this.fa,
     required this.ar,
     required this.ur,
+    required this.tr,
   });
 
   /// The {tokens} this template needs.
@@ -110,11 +114,15 @@ class LetterPhrase {
   /// can catch them instead of silently printing a broken sentence.
   String fill(Map<String, String> values) => fillLetterTokens(de, values);
 
-  /// Translation template for [lang] ('ps'/'fa'/'ar'/'ur'); falls back
-  /// to German.
+  /// Translation template for [lang] ('ps'/'fa'/'ar'/'ur'/'tr'); falls
+  /// back to German.
   String translationFor(String lang) => lang == 'ps'
       ? ps
-      : (lang == 'fa' ? fa : (lang == 'ar' ? ar : (lang == 'ur' ? ur : de)));
+      : (lang == 'fa'
+          ? fa
+          : (lang == 'ar'
+              ? ar
+              : (lang == 'ur' ? ur : (lang == 'tr' ? tr : de))));
 }
 
 /// All {token} names occurring in [text].
@@ -169,6 +177,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'با علاقه زیادی آگهی شغلی شما را خواندم و بدین‌وسیله برای سمت {jobTitle} درخواست می‌دهم. وظایف دقیقاً با توانایی‌ها و هدف شغلی من مطابقت دارد.',
     ar: 'قرأت إعلان الوظيفة الخاص بكم باهتمام كبير وأتقدم بطلب للحصول على وظيفة {jobTitle}. المهام تناسب تماما قدراتي وهدفي المهني.',
     ur: 'میں نے بڑی دلچسپی کے ساتھ آپ کا ملازمت کا اشتہار پڑھا ہے اور میں {jobTitle} کی ملازمت کے لیے درخواست دیتا ہوں۔ یہ فرائض میری صلاحیتوں اور میرے پیشہ ورانہ مقصد سے بالکل مطابقت رکھتے ہیں۔',
+    tr: 'İş ilanınızı büyük bir ilgiyle okudum ve {jobTitle} pozisyonu için başvuruyorum. Görevler, yeteneklerime ve mesleki hedefime tam olarak uyuyor.',
   ),
   LetterPhrase(
     id: 'einleitung_formal_anzeige',
@@ -180,6 +189,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'با اشاره به آگهی شغلی شما، بدین‌وسیله به‌عنوان {jobTitle} در {company} درخواست می‌دهم. دوست دارم دانش و شیوه کاری خود را به شرکت شما بیاورم.',
     ar: 'بالإشارة إلى إعلان الوظيفة الخاص بكم، أتقدم بطلب للعمل بوظيفة {jobTitle} لدى {company}. أرغب في تقديم معرفتي وطريقة عملي إلى شركتكم.',
     ur: 'آپ کے ملازمت کے اشتہار کے حوالے سے میں {company} میں {jobTitle} کی حیثیت سے درخواست دیتا ہوں۔ میں اپنی معلومات اور اپنا کام کرنے کا طریقہ آپ کی کمپنی میں لانا چاہتا ہوں۔',
+    tr: 'İş ilanınıza istinaden {company} şirketinde {jobTitle} olarak başvuruyorum. Bilgilerimi ve çalışma tarzımı şirketinize katmak isterim.',
   ),
   LetterPhrase(
     id: 'einleitung_friendly_job',
@@ -191,6 +201,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'آگهی شغلی شما فوراً توجه مرا جلب کرد، چون سمت {jobTitle} بسیار خوب با من تناسب دارد. به همین دلیل درخواست می‌دهم و خوشحالم که خودم را به شما معرفی کنم.',
     ar: 'لفت إعلان الوظيفة الخاص بكم انتباهي فورا لأن وظيفة {jobTitle} تناسبني كثيرا. لذلك أتقدم بطلب وأنا سعيد بأن أقدم نفسي لكم.',
     ur: 'آپ کے ملازمت کے اشتہار نے فوراً میری توجہ حاصل کی، کیونکہ {jobTitle} کی ملازمت میرے لیے بہت موزوں ہے۔ اس لیے میں درخواست دیتا ہوں اور آپ سے اپنا تعارف کرانے پر خوش ہوں۔',
+    tr: 'İş ilanınız hemen dikkatimi çekti, çünkü {jobTitle} pozisyonu bana çok uygun. Bu nedenle başvuruyorum ve kendimi size tanıtmaktan mutluluk duyuyorum.',
   ),
   LetterPhrase(
     id: 'einleitung_friendly_company',
@@ -202,6 +213,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'از مدت‌ها پیش کار {company} را با علاقه دنبال می‌کنم. به همین دلیل بسیار خوشحالم که می‌توانم نزد شما به‌عنوان {jobTitle} درخواست بدهم.',
     ar: 'منذ وقت طويل وأنا أتابع عمل {company} باهتمام. لذلك أنا سعيد جدا لأنني أستطيع التقدم للعمل لديكم بوظيفة {jobTitle}.',
     ur: 'میں کافی عرصے سے {company} کے کام کو دلچسپی سے دیکھ رہا ہوں۔ اس لیے مجھے بہت خوشی ہے کہ میں آپ کے ہاں {jobTitle} کی حیثیت سے درخواست دے سکتا ہوں۔',
+    tr: '{company} şirketinin çalışmalarını uzun zamandır ilgiyle takip ediyorum. Bu nedenle size {jobTitle} olarak başvurabildiğim için çok mutluyum.',
   ),
   LetterPhrase(
     id: 'einleitung_confident_job',
@@ -213,6 +225,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'شما به دنبال یک فرد قابل اعتماد به‌عنوان {jobTitle} هستید و من دقیقاً همان انگیزه و دقتی را دارم که این کار نیاز دارد. به همین دلیل نزد شما درخواست می‌دهم.',
     ar: 'أنتم تبحثون عن شخص موثوق به لوظيفة {jobTitle} وأنا لدي الدافع والدقة التي تحتاجها هذه المهمة. لذلك أتقدم بطلب لديكم.',
     ur: 'آپ کو {jobTitle} کی حیثیت سے ایک قابل اعتماد شخص کی تلاش ہے اور میرے پاس بالکل وہی جذبہ اور احتیاط ہے جس کی اس کام کو ضرورت ہے۔ اس لیے میں آپ کے ہاں درخواست دیتا ہوں۔',
+    tr: 'Siz {jobTitle} olarak güvenilir bir kişi arıyorsunuz ve ben, bu görevin gerektirdiği motivasyona ve özene tam olarak sahibim. Bu nedenle size başvuruyorum.',
   ),
   LetterPhrase(
     id: 'einleitung_confident_company',
@@ -224,6 +237,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'می‌خواهم به‌عنوان {jobTitle} در {company} کار کنم، چون در آنجا می‌توانم نقاط قوتم را به بهترین شکل به کار بگیرم. با این درخواست با خوشحالی خودم را به شما معرفی می‌کنم.',
     ar: 'أريد أن أعمل بوظيفة {jobTitle} لدى {company} لأنني هناك أستطيع استخدام نقاط قوتي بأفضل طريقة. بهذا الطلب أقدم نفسي لكم بكل سرور.',
     ur: 'میں {company} میں {jobTitle} کی حیثیت سے کام کرنا چاہتا ہوں، کیونکہ وہاں میں اپنی خوبیوں کو بہترین طریقے سے استعمال کر سکتا ہوں۔ اس درخواست کے ذریعے میں خوشی سے اپنا تعارف کراتا ہوں۔',
+    tr: '{jobTitle} olarak {company} şirketinde çalışmak istiyorum, çünkü güçlü yanlarımı orada en iyi şekilde kullanabilirim. Bu başvuruyla kendimi size şahsen tanıtmaktan mutluluk duyuyorum.',
   ),
 
   // ── Erfahrung ───────────────────────────────────────────────────────────
@@ -237,6 +251,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'از طریق تجربه قبلی‌ام به‌عنوان {experience} توانستم دانش عملی ارزشمندی به دست بیاورم که دوست دارم در کار جدید به کار بگیرم.',
     ar: 'من خلال خبرتي السابقة بصفتي {experience} حصلت على معرفة عملية قيمة أرغب في استخدامها في العمل الجديد.',
     ur: '{experience} کی حیثیت سے اپنے پچھلے تجربے کے ذریعے میں قیمتی عملی معلومات حاصل کر چکا ہوں، جنہیں میں نئے کام میں لانا چاہتا ہوں۔',
+    tr: '{experience} olarak edindiğim deneyim sayesinde, yeni görevde kullanmak istediğim değerli pratik bilgiler kazandım.',
   ),
   LetterPhrase(
     id: 'erfahrung_formal_school',
@@ -248,6 +263,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'تحصیلات مدرسه‌ای من در {school} مرا به‌خوبی برای این شغل آماده کرد. در آنجا یاد گرفتم که با دقت و مسئولیت کار کنم.',
     ar: 'دراستي في المدرسة في {school} أعدتني جيدا لهذه المهنة. هناك تعلمت أن أعمل بعناية ومسؤولية.',
     ur: '{school} میں میری اسکولی تعلیم نے مجھے اس پیشے کے لیے اچھی طرح تیار کیا۔ وہاں میں نے احتیاط اور ذمہ داری سے کام کرنا سیکھا۔',
+    tr: '{school} okulundaki eğitimim beni bu mesleğe iyi hazırladı. Orada özenli ve sorumlu çalışmayı öğrendim.',
   ),
   LetterPhrase(
     id: 'erfahrung_friendly_exp',
@@ -259,6 +275,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'در کار قبلی‌ام به‌عنوان {experience} چیزهای زیادی یاد گرفتم و از این کار لذت بردم. حالا می‌خواهم این تجربه را نزد شما ادامه دهم و گسترش بدهم.',
     ar: 'في عملي السابق بصفتي {experience} تعلمت الكثير ووجدت المتعة في هذا العمل. الآن أريد أن أواصل هذه الخبرة وأطورها لديكم.',
     ur: '{experience} کی حیثیت سے اپنے پچھلے کام میں میں نے بہت کچھ سیکھا اور اس کام میں خوشی محسوس کی۔ اب میں اس تجربے کو آپ کے ہاں جاری رکھنا اور بڑھانا چاہتا ہوں۔',
+    tr: '{experience} olarak yaptığım önceki işimde çok şey öğrendim ve bu işten keyif aldım. Bu deneyimi şimdi sizde sürdürmek ve geliştirmek istiyorum.',
   ),
   LetterPhrase(
     id: 'erfahrung_friendly_none',
@@ -270,6 +287,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'حتی اگر هنوز در آغاز مسیر شغلی‌ام در آلمان باشم، انگیزه زیادی و علاقه به کار عملی دارم. سریع یاد می‌گیرم و با خوشحالی وظایف جدید را یاد می‌گیرم.',
     ar: 'حتى لو كنت ما زلت في بداية طريقي المهني في ألمانيا، فأنا لدي دافع كبير وحب للعمل العملي. أتعلم بسرعة وأحب أن أتعلم مهام جديدة.',
     ur: 'اگرچہ میں جرمنی میں اپنے پیشہ ورانہ راستے کے آغاز پر ہوں، پھر بھی میرے پاس بڑا جذبہ اور عملی کام کی خوشی ہے۔ میں جلدی سیکھتا ہوں اور نئے کام خوشی سے سیکھتا ہوں۔',
+    tr: 'Almanyada mesleki yolumun henüz başında olsam da büyük bir motivasyon ve pratik işten keyif alma getiriyorum. Hızlı öğrenirim ve yeni görevlere seve seve alışırım.',
   ),
   LetterPhrase(
     id: 'erfahrung_confident_exp',
@@ -281,6 +299,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'به‌عنوان {experience} ثابت کرده‌ام که وظایف را مستقل، سر وقت و با کیفیت خوب انجام می‌دهم. در شرکت شما هم می‌توانید به این تجربه اعتماد کنید.',
     ar: 'بصفتي {experience} أثبت أنني أنجز المهام بنفسي وفي الوقت المحدد وبجودة جيدة. يمكنكم الاعتماد على هذه الخبرة أيضا في شركتكم.',
     ur: '{experience} کی حیثیت سے میں نے ثابت کیا ہے کہ میں کام خود مختاری سے، وقت پر اور اچھی کوالٹی کے ساتھ مکمل کرتا ہوں۔ آپ اپنی کمپنی میں بھی اس تجربے پر بھروسا کر سکتے ہیں۔',
+    tr: '{experience} olarak, görevleri bağımsız, zamanında ve iyi kalitede tamamladığımı kanıtladım. Şirketinizde de bu deneyime güvenebilirsiniz.',
   ),
   LetterPhrase(
     id: 'erfahrung_confident_none',
@@ -292,6 +311,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'آنچه را که هنوز در تجربه شغلی در آلمان کم دارم، با آمادگی، قابل اعتماد بودن و یادگیری سریع جبران می‌کنم. به من فرصت بدهید تا این را در عمل نشان دهم.',
     ar: 'ما ينقصني بعد من الخبرة المهنية في ألمانيا أعوضه بالاستعداد والموثوقية والتعلم السريع. امنحوني الفرصة لأثبت ذلك في العمل العملي.',
     ur: 'جرمنی میں پیشہ ورانہ تجربے کی جو کمی مجھ میں ابھی ہے، اسے میں محنت کی تیاری، قابل اعتماد ہونے اور جلدی سیکھنے سے پورا کرتا ہوں۔ مجھے موقع دیں کہ میں اسے عمل میں دکھا سکوں۔',
+    tr: 'Almanyada bana henüz eksik olan mesleki deneyimi, çalışmaya hazır olmam, güvenilirliğim ve hızlı öğrenmemle telafi ediyorum. Bana bunu pratikte gösterme şansı verin.',
   ),
 
   // ── Kenntnisse und Stärken ──────────────────────────────────────────────
@@ -305,6 +325,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'از نقاط قوت من از جمله {skill1} و {skill2} است. من قابل اعتماد و دقیق کار می‌کنم، کار تیمی را دوست دارم و انگیزه لازم برای یادگیری وظایف جدید را دارم.',
     ar: 'من نقاط قوتي {skill1} و {skill2}. أعمل بموثوقية وعناية وأحب العمل في فريق ولدي الدافع اللازم لتعلم مهام جديدة.',
     ur: 'میری خوبیوں میں دوسری چیزوں کے علاوہ {skill1} اور {skill2} شامل ہیں۔ میں قابل اعتماد اور احتیاط سے کام کرتا ہوں، ٹیم میں کام کرنا پسند کرتا ہوں اور نئے کام سیکھنے کے لیے ضروری جذبہ رکھتا ہوں۔',
+    tr: 'Güçlü yanlarım arasında {skill1} ve {skill2} yer alır. Güvenilir, özenli ve ekiple çalışmayı severek çalışırım ve yeni görevlere alışmak için gerekli motivasyona sahibim.',
   ),
   LetterPhrase(
     id: 'kenntnisse_formal_one',
@@ -316,6 +337,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'به‌ویژه در زمینه {skill1} توانستم تجربه خوبی به دست بیاورم. علاوه بر آن، قابل اعتماد بودن، وقت‌شناسی و شیوه کاری دقیق دارم.',
     ar: 'خاصة في مجال {skill1} حصلت على خبرة جيدة. إضافة إلى ذلك لدي الموثوقية والالتزام بالمواعيد وطريقة عمل دقيقة.',
     ur: 'خاص طور پر {skill1} کے شعبے میں میں اچھا تجربہ حاصل کر چکا ہوں۔ اس کے علاوہ قابل اعتماد ہونا، وقت کی پابندی اور احتیاط سے کام کرنے کا طریقہ بھی میرے پاس ہے۔',
+    tr: 'Özellikle {skill1} alanında iyi deneyimler kazandım. Buna güvenilirlik, dakiklik ve özenli bir çalışma tarzı eklenir.',
   ),
   LetterPhrase(
     id: 'kenntnisse_friendly_two',
@@ -327,6 +349,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'با خوشحالی دانشم را در {skill1} و {skill2} به تیم شما می‌آورم. سریع کار را یاد می‌گیرم، در تماس با مشتریان و همکاران دوستانه می‌مانم و همه‌جا کمک می‌کنم.',
     ar: 'بكل سرور أقدم معرفتي في {skill1} و {skill2} إلى فريقكم. أتعلم العمل بسرعة وأبقى ودودا في التعامل مع الزبائن والزملاء وأساعد في كل مكان.',
     ur: 'میں خوشی سے اپنی معلومات {skill1} اور {skill2} میں آپ کی ٹیم میں لاتا ہوں۔ میں کام جلدی سیکھتا ہوں، گاہکوں اور ساتھیوں کے ساتھ دوستانہ رہتا ہوں اور ہر جگہ مدد کرتا ہوں۔',
+    tr: '{skill1} ve {skill2} alanlarındaki bilgilerimi ekibinize katmak isterim. Hızla alışırım, müşteriler ve meslektaşlarla iletişimde dostça kalırım ve her yerde yardım ederim.',
   ),
   LetterPhrase(
     id: 'kenntnisse_friendly_none',
@@ -338,6 +361,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'من قابل اعتماد و دوستانه هستم و کار کردن با مردم را دوست دارم. وظایف جدید را فرصتی برای یادگیری می‌دانم و مشتاقانه منتظر حمایت از تیم شما هستم.',
     ar: 'أنا موثوق به وودود وأحب العمل مع الناس. أرى المهام الجديدة فرصة للتعلم وأتطلع إلى دعم فريقكم.',
     ur: 'میں قابل اعتماد اور دوستانہ ہوں اور لوگوں کے ساتھ کام کرنا پسند کرتا ہوں۔ نئے کاموں کو میں سیکھنے کا موقع سمجھتا ہوں اور آپ کی ٹیم کی مدد کرنے کا منتظر ہوں۔',
+    tr: 'Güvenilir, dost canlısıyım ve insanlarla çalışmayı severim. Yeni görevleri öğrenme fırsatı olarak görürüm ve ekibinizi desteklemeyi dört gözle beklerim.',
   ),
   LetterPhrase(
     id: 'kenntnisse_confident_two',
@@ -349,6 +373,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'نقاط قوتم {skill1} و {skill2} را از روز اول به کار می‌گیرم. مسئولیت می‌پذیرم، به مهلت‌ها پایبندم و کار تمیز تحویل می‌دهم.',
     ar: 'أقدم نقاط قوتي {skill1} و {skill2} منذ اليوم الأول. أتحمل المسؤولية وألتزم بالمواعيد وأسلم عملا نظيفا.',
     ur: 'میں اپنی خوبیاں {skill1} اور {skill2} پہلے دن سے لاتا ہوں۔ میں ذمہ داری لیتا ہوں، مقررہ وقتوں کی پابندی کرتا ہوں اور صاف ستھرا کام پیش کرتا ہوں۔',
+    tr: '{skill1} ve {skill2} güçlü yanlarımı ilk günden getiririm. Sorumluluk üstlenirim, teslim tarihlerine uyarım ve temiz iş çıkarırım.',
   ),
   LetterPhrase(
     id: 'kenntnisse_confident_one',
@@ -360,6 +385,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'کسی که مرا استخدام کند، فردی را به دست می‌آورد که در {skill1} مهارت مطمئن دارد و تحت فشار زمانی هم آرام و دقیق کار می‌کند.',
     ar: 'من يوظفني يحصل على شخص يتقن {skill1} بثقة ويعمل بهدوء ودقة حتى تحت ضغط الوقت.',
     ur: 'جو مجھے ملازمت دے گا، اسے ایک ایسا شخص ملے گا جو {skill1} میں پکی مہارت رکھتا ہے اور وقت کے دباؤ میں بھی سکون اور درستگی سے کام کرتا ہے۔',
+    tr: 'Beni işe alan, {skill1} konusuna güvenle hakim olan ve zaman baskısı altında da sakin ve dikkatli çalışan birini kazanır.',
   ),
   LetterPhrase(
     id: 'kenntnisse_warehouse',
@@ -371,6 +397,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'در انبار در {skill1} تجربه عملی دارم. آماده‌سازی سفارش، مرتب‌سازی و برخورد ایمن با کالا برای من امری بدیهی است.',
     ar: 'في المستودع لدي خبرة عملية في {skill1}. تجهيز الطلبات وفرز البضائع والتعامل الآمن معها أمر طبيعي بالنسبة لي.',
     ur: 'گودام میں میرے پاس {skill1} میں عملی تجربہ ہے۔ آرڈر کے لیے سامان تیار کرنا، اسے چھانٹنا اور سامان کے ساتھ محفوظ برتاؤ میرے لیے معمول کی بات ہے۔',
+    tr: 'Depoda {skill1} alanında pratik deneyim getiriyorum. Sipariş toplama, ayırma ve mallara güvenli şekilde davranma benim için doğaldır.',
   ),
 
   // ── Warum diese Firma ───────────────────────────────────────────────────
@@ -384,6 +411,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'نزد {company} درخواست می‌دهم، چون شرکت شما نماد کیفیت و قابل اعتماد بودن است. دوست دارم با کارم در موفقیت شما سهم داشته باشم.',
     ar: 'أتقدم بطلب لدى {company} لأن شركتكم تمثل الجودة والموثوقية. أرغب في المساهمة في نجاحكم من خلال عملي.',
     ur: 'میں {company} میں درخواست دیتا ہوں، کیونکہ آپ کی کمپنی کوالٹی اور قابل اعتماد ہونے کے لیے مشہور ہے۔ میں خوشی سے اپنے کام کے ذریعے آپ کی کامیابی میں حصہ ڈالنا چاہتا ہوں۔',
+    tr: '{company} şirketine başvuruyorum, çünkü şirketiniz kalite ve güvenilirliği temsil ediyor. Çalışmamla başarınıza katkıda bulunmak isterim.',
   ),
   LetterPhrase(
     id: 'warum_formal_growth',
@@ -395,6 +423,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'به دنبال کاری با آینده هستم که در آن پیشرفت کنم و درازمدت سهم بگیرم. شرکت شما برای این کار امکانات خوبی ارائه می‌دهد.',
     ar: 'أبحث عن عمل له مستقبل يمكنني فيه التطور والمشاركة على المدى الطويل. شركتكم تقدم إمكانيات جيدة لذلك.',
     ur: 'میں ایسے کام کی تلاش میں ہوں جس کا مستقبل ہو، جس میں میں ترقی کر سکوں اور طویل مدت تک حصہ لے سکوں۔ آپ کی کمپنی اس کے لیے اچھے امکانات پیش کرتی ہے۔',
+    tr: 'Kendimi geliştirebileceğim ve uzun vadede katkıda bulunabileceğim, perspektifi olan bir görev arıyorum. Şirketiniz bunun için iyi olanaklar sunuyor.',
   ),
   LetterPhrase(
     id: 'warum_friendly_near',
@@ -406,6 +435,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'از آنجا که در {city} زندگی می‌کنم، شرکت شما برای من بسیار خوب در دسترس است. مسیر کوتاه برای شما هم یک مزیت است، چون من وقت‌شناس و انعطاف‌پذیر هستم.',
     ar: 'بما أنني أعيش في {city}، فإن شركتكم قريبة جدا مني وسهلة الوصول. الطرق القصيرة مفيدة لكم أيضا لأنني ملتزم بالمواعيد ومرن في العمل.',
     ur: 'چونکہ میں {city} میں رہتا ہوں، اس لیے آپ کی کمپنی تک میری رسائی بہت آسان ہے۔ مختصر فاصلے آپ کے لیے بھی فائدہ ہیں، کیونکہ میں وقت کا پابند ہوں اور لچک کے ساتھ کام کر سکتا ہوں۔',
+    tr: '{city} şehrinde yaşadığım için şirketinize benim için çok kolay ulaşılabilir. Kısa mesafeler sizin için de bir avantajdır, çünkü dakikim ve esnek şekilde görevlendirilebilirim.',
   ),
   LetterPhrase(
     id: 'warum_friendly_company',
@@ -417,6 +447,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'از دوستان و آشنایان درباره {company} چیزهای خوب زیادی شنیده‌ام. کار کردن در چنین تیمی برای من بسیار لذت‌بخش خواهد بود.',
     ar: 'سمعت من الأصدقاء والمعارف أشياء جيدة كثيرة عن {company}. العمل في مثل هذا الفريق سيجعلني سعيدا جدا.',
     ur: 'دوستوں اور جان پہچان والوں سے میں نے {company} کے بارے میں بہت اچھی باتیں سنی ہیں۔ ایسی ٹیم میں کام کرنا میرے لیے بڑی خوشی کی بات ہوگی۔',
+    tr: 'Arkadaşlarımdan ve tanıdıklarımdan {company} hakkında çok iyi şeyler duydum. Böyle bir ekipte çalışmak bana büyük keyif verir.',
   ),
   LetterPhrase(
     id: 'warum_confident_fit',
@@ -428,6 +459,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'در {company} بهترین امکانات را می‌بینم تا توانایی‌هایم را به‌طور مفید به کار بگیرم و پیشرفت کنم. به همین دلیل انتخاب من آگاهانه شرکت شما است.',
     ar: 'لدى {company} أرى أفضل الإمكانيات لاستخدام قدراتي بطريقة مفيدة وللتطور. لذلك اختياري هو شركتكم عن قصد.',
     ur: '{company} میں مجھے اپنی صلاحیتوں کو مفید طریقے سے استعمال کرنے اور ترقی کرنے کے بہترین امکانات نظر آتے ہیں۔ اس لیے میرا انتخاب سوچ سمجھ کر آپ کی کمپنی ہے۔',
+    tr: '{company} şirketinde, yeteneklerimi anlamlı şekilde kullanmak ve kendimi geliştirmek için en iyi olanakları görüyorum. Bu nedenle seçimim bilinçli olarak şirketinizden yana.',
   ),
   LetterPhrase(
     id: 'warum_confident_training',
@@ -439,6 +471,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'شرکت شما آموزش می‌دهد و به جوانان فرصت واقعی می‌دهد. این رویکرد مرا قانع می‌کند و می‌خواهم مسیر شغلی‌ام را نزد شما شروع کنم.',
     ar: 'شركتكم تقدم التدريب المهني وتمنح الشباب فرصة حقيقية. هذا الموقف يقنعني وأريد أن أبدأ طريقي المهني لديكم.',
     ur: 'آپ کی کمپنی Ausbildung دیتی ہے اور نوجوانوں کو ایک حقیقی موقع دیتی ہے۔ یہ رویہ مجھے قائل کرتا ہے اور میں اپنا پیشہ ورانہ راستہ آپ کے ہاں شروع کرنا چاہتا ہوں۔',
+    tr: 'Şirketiniz eğitim veriyor ve gençlere gerçek bir şans tanıyor. Bu tutum beni ikna ediyor ve mesleki yoluma sizde başlamak istiyorum.',
   ),
 
   // ── Verfügbarkeit ───────────────────────────────────────────────────────
@@ -452,6 +485,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'شروع کار برای من از همین حالا ممکن است. کار در شیفت‌ها و همچنین در آخر هفته‌ها و تعطیلات برای من امری بدیهی است.',
     ar: 'يمكنني أن أبدأ العمل فورا. العمل في الورديات وفي عطلات نهاية الأسبوع والأعياد أمر طبيعي بالنسبة لي أيضا.',
     ur: 'میرے لیے فوراً شروع کرنا ممکن ہے۔ شفٹوں میں کام اور ہفتے کے آخر اور چھٹیوں پر کام بھی میرے لیے معمول کی بات ہے۔',
+    tr: 'İşe başlamam hemen mümkündür. Vardiyalı çalışmak ve hafta sonları ile resmi tatillerde çalışmak da benim için doğaldır.',
   ),
   LetterPhrase(
     id: 'verfuegbarkeit_formal_date',
@@ -463,6 +497,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'با خوشحالی از {startDate} در خدمت شما هستم. از دعوت به یک گفت‌وگوی حضوری بسیار خوشحال می‌شوم.',
     ar: 'بكل سرور أنا في خدمتكم اعتبارا من {startDate}. سأكون سعيدا جدا بدعوة إلى مقابلة شخصية.',
     ur: 'میں خوشی سے {startDate} سے آپ کی خدمت میں حاضر ہوں۔ ذاتی ملاقات کی دعوت پر مجھے بہت خوشی ہوگی۔',
+    tr: '{startDate} tarihinden itibaren hizmetinizde olmaktan mutluluk duyarım. Kişisel bir görüşmeye davet edilmekten çok mutlu olurum.',
   ),
   LetterPhrase(
     id: 'verfuegbarkeit_friendly_now',
@@ -474,6 +509,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'می‌توانم از همین حالا نزد شما شروع کنم و از نظر زمانی انعطاف‌پذیر هستم. یک کار آزمایشی کوتاه هم با خوشحالی برای من ممکن است.',
     ar: 'يمكنني أن أبدأ العمل لديكم فورا وأنا مرن من حيث الوقت. العمل التجريبي القصير ممكن أيضا بكل سرور.',
     ur: 'میں فوراً آپ کے ہاں شروع کر سکتا ہوں اور وقت کے لحاظ سے لچکدار ہوں۔ مختصر آزمائشی کام بھی میرے لیے خوشی سے ممکن ہے۔',
+    tr: 'Hemen sizde başlayabilirim ve zaman açısından esneğim. Kısa bir deneme çalışması da benim için memnuniyetle mümkündür.',
   ),
   LetterPhrase(
     id: 'verfuegbarkeit_friendly_date',
@@ -485,6 +521,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'از {startDate} می‌توانم نزد شما شروع کنم. تا آن زمان خوب آماده می‌شوم تا از ابتدا درست کمک کنم.',
     ar: 'اعتبارا من {startDate} يمكنني أن أبدأ العمل لديكم. حتى ذلك الوقت سأستعد جيدا حتى أستطيع المساعدة بشكل صحيح منذ البداية.',
     ur: '{startDate} سے میں آپ کے ہاں شروع کر سکتا ہوں۔ اس وقت تک میں اچھی تیاری کرتا ہوں، تاکہ شروع سے ہی درست مدد کر سکوں۔',
+    tr: '{startDate} tarihinden itibaren sizde başlayabilirim. O zamana kadar kendimi iyi hazırlarım, böylece baştan itibaren doğru şekilde yardım edebilirim.',
   ),
   LetterPhrase(
     id: 'verfuegbarkeit_confident_now',
@@ -496,6 +533,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'من از همین حالا آماده‌ام و در کوتاه‌مدت هم می‌توانم جای خالی را پر کنم، اگر کسی از شما غایب باشد. وقتی کار فوری است، می‌توان روی من حساب کرد.',
     ar: 'أنا متاح فورا ويمكنني أيضا أن أحل محل شخص آخر في وقت قصير إذا غاب أحد لديكم. يمكن الاعتماد علي عندما يجب أن يكون العمل سريعا.',
     ur: 'میں فوراً دستیاب ہوں اور مختصر وقت میں بھی آ سکتا ہوں، اگر آپ کے ہاں کوئی غیر حاضر ہو۔ جب کام جلدی کرنا ہو تو مجھ پر بھروسا کیا جا سکتا ہے۔',
+    tr: 'Hemen müsaitim ve sizde biri işe gelemezse kısa sürede yerine geçebilirim. Hızlı olması gerektiğinde bana güvenebilirsiniz.',
   ),
   LetterPhrase(
     id: 'verfuegbarkeit_confident_trial',
@@ -507,6 +545,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'با خوشحالی خودتان از شیوه کار من مطمئن شوید و مرا به یک کار آزمایشی دعوت کنید. آماده‌ام فوراً شروع کنم.',
     ar: 'تأكدوا بأنفسكم من طريقة عملي وادعوني إلى عمل تجريبي. أنا مستعد للبدء فورا.',
     ur: 'میرے کام کرنے کے طریقے کو خود دیکھ کر یقین کریں اور مجھے آزمائشی کام کے لیے بلائیں۔ میں فوراً شروع کرنے کے لیے تیار ہوں۔',
+    tr: 'Çalışma tarzımı kendiniz görün ve beni bir deneme çalışmasına davet edin. Hemen başlamaya hazırım.',
   ),
 
   // ── Schluss ─────────────────────────────────────────────────────────────
@@ -520,6 +559,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'از دعوت به یک مصاحبه حضوری بسیار خوشحال می‌شوم. برای پرسش‌ها هر زمان با خوشحالی در خدمت شما هستم.',
     ar: 'سأكون سعيدا جدا بدعوة إلى مقابلة تعارف شخصية. أنا في خدمتكم في أي وقت بكل سرور للرد على الأسئلة.',
     ur: 'ذاتی تعارفی ملاقات کی دعوت پر مجھے بہت خوشی ہوگی۔ سوالات کے لیے میں ہر وقت خوشی سے آپ کی خدمت میں حاضر ہوں۔',
+    tr: 'Kişisel bir tanışma görüşmesine davet edilmekten çok mutluluk duyarım. Sorularınız için her zaman hizmetinizdeyim.',
   ),
   LetterPhrase(
     id: 'schluss_formal_documents',
@@ -531,6 +571,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'مدارک کامل مرا در پیوست پیدا می‌کنید. با خوشحالی در یک گفت‌وگوی حضوری خودم را بیشتر معرفی می‌کنم.',
     ar: 'تجدون مستنداتي الكاملة في المرفقات. بكل سرور أقدم نفسي لكم أكثر في مقابلة شخصية.',
     ur: 'میری مکمل دستاویزات آپ کو منسلک فائلوں میں ملیں گی۔ میں خوشی سے ذاتی ملاقات میں اپنا مزید تعارف کراؤں گا۔',
+    tr: 'Eksiksiz belgelerimi ekte bulabilirsiniz. Kendimi kişisel bir görüşmede size daha yakından tanıtmaktan mutluluk duyarım.',
   ),
   LetterPhrase(
     id: 'schluss_friendly_interview',
@@ -542,6 +583,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'بسیار خوشحال می‌شوم که در یک گفت‌وگوی حضوری با شما آشنا شوم و درباره کار بیشتر بدانم.',
     ar: 'سأكون سعيدا جدا بأن أتعرف عليكم في مقابلة شخصية وأن أعرف المزيد عن المهمة.',
     ur: 'مجھے بہت خوشی ہوگی اگر میں ذاتی ملاقات میں آپ سے مل سکوں اور کام کے بارے میں مزید جان سکوں۔',
+    tr: 'Sizi kişisel bir görüşmede tanımaktan ve görev hakkında daha fazla bilgi edinmekten çok mutluluk duyarım.',
   ),
   LetterPhrase(
     id: 'schluss_friendly_thanks',
@@ -553,6 +595,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'بسیار سپاسگزارم که برای درخواست من وقت می‌گذارید. منتظر پاسخ شما و آشنایی احتمالی هستم.',
     ar: 'شكرا جزيلا لأنكم تأخذون وقتا لطلبي. أتطلع إلى ردكم وإلى لقاء تعارف محتمل.',
     ur: 'بہت شکریہ کہ آپ میری درخواست کے لیے وقت نکالتے ہیں۔ میں آپ کے جواب اور ممکنہ ملاقات کا منتظر ہوں۔',
+    tr: 'Başvuruma zaman ayırdığınız için çok teşekkür ederim. Yanıtınızı ve olası bir tanışmayı dört gözle bekliyorum.',
   ),
   LetterPhrase(
     id: 'schluss_confident_interview',
@@ -564,6 +607,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'مطمئن هستم که به‌خوبی با تیم شما تناسب دارم و منتظرم این را در یک گفت‌وگوی حضوری نشان دهم.',
     ar: 'أنا متأكد من أنني مناسب جيدا لفريقكم وأتطلع إلى إثبات ذلك في مقابلة شخصية.',
     ur: 'مجھے یقین ہے کہ میں آپ کی ٹیم کے لیے اچھی طرح موزوں ہوں اور میں منتظر ہوں کہ اسے ذاتی ملاقات میں دکھا سکوں۔',
+    tr: 'Ekibinize iyi uyacağımdan eminim ve bunu kişisel bir görüşmede göstermekten mutluluk duyarım.',
   ),
   LetterPhrase(
     id: 'schluss_confident_ready',
@@ -575,6 +619,7 @@ const List<LetterPhrase> kLetterPhrases = [
     fa: 'به من فرصت بدهید تا در گفت‌وگو و کار آزمایشی شما را متقاعد کنم. منتظر پاسخ شما هستم.',
     ar: 'امنحوني الفرصة لإقناعكم في مقابلة وفي العمل التجريبي. أتطلع إلى ردكم.',
     ur: 'مجھے موقع دیں کہ ملاقات اور آزمائشی کام میں آپ کو قائل کر سکوں۔ میں آپ کے جواب کا منتظر ہوں۔',
+    tr: 'Bana, bir görüşmede ve deneme çalışmasında sizi kendime ikna etme fırsatı verin. Yanıtınızı dört gözle bekliyorum.',
   ),
 ];
 

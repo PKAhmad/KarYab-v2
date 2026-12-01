@@ -44,6 +44,9 @@ class TtsService {
     // Urdu (Phase 15): ur-PK Asad, a male voice, matching the male
     // guidance voices used for ps/fa/ar.
     'ur': 'ur-PK-AsadNeural',
+    // Turkish (Phase 18): tr-TR Emel, used through the Azure fallback
+    // only; Turkish has no pre-recorded voice pack.
+    'tr': 'tr-TR-EmelNeural',
     'en': 'de-DE-KatjaNeural',
     'de': 'de-DE-KatjaNeural',
   };
@@ -53,6 +56,7 @@ class TtsService {
     'fa': 'fa-IR',
     'ar': 'ar-SA',
     'ur': 'ur-PK',
+    'tr': 'tr-TR',
     'en': 'de-DE',
     'de': 'de-DE',
   };

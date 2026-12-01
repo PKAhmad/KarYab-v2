@@ -96,12 +96,12 @@ class _AusbildungCvQuestionnaireScreenState
   // proficiency-map key convention (German name) as questionnaire_screen.dart
   // so data saved here is directly compatible with the main CV flow.
   static const List<List<String>> _kLangs = [
-    ['pashto',  'Paschtu',    'پښتو',      'پشتو', 'البشتو', 'پشتو'],
-    ['dari',    'Dari/Farsi', 'دري/فارسي', 'دری/فارسی', 'الدارية', 'دری'],
-    ['urdu',    'Urdu',       'اردو',      'اردو', 'الأردية', 'اردو'],
-    ['arabic',  'Arabisch',   'عربي',      'عربی', 'العربية', 'عربی'],
-    ['english', 'Englisch',   'انګليسي',   'انگلیسی', 'الإنجليزية', 'انگریزی'],
-    ['german',  'Deutsch',    'جرمني',     'آلمانی', 'الألمانية', 'جرمن'],
+    ['pashto',  'Paschtu',    'پښتو',      'پشتو', 'البشتو', 'پشتو', 'Peştuca'],
+    ['dari',    'Dari/Farsi', 'دري/فارسي', 'دری/فارسی', 'الدارية', 'دری', 'Darice/Farsça'],
+    ['urdu',    'Urdu',       'اردو',      'اردو', 'الأردية', 'اردو', 'Urduca'],
+    ['arabic',  'Arabisch',   'عربي',      'عربی', 'العربية', 'عربی', 'Arapça'],
+    ['english', 'Englisch',   'انګليسي',   'انگلیسی', 'الإنجليزية', 'انگریزی', 'İngilizce'],
+    ['german',  'Deutsch',    'جرمني',     'آلمانی', 'الألمانية', 'جرمن', 'Almanca'],
   ];
 
   late String _lang;
@@ -734,6 +734,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'رزومه کارآموزی';
       case 'ar': return 'سيرة Ausbildung الذاتية';
       case 'ur': return 'Ausbildung کی سوانح حیات';
+      case 'tr': return 'Ausbildung Özgeçmişi';
       default:   return 'Ausbildungs-Lebenslauf';
     }
   }
@@ -745,6 +746,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'سوابق کاری یا کارآموزی خود را اضافه کنید (حداکثر ۵)';
       case 'ar': return 'أضف وظائفك السابقة أو تدريباتك (حتى 5)';
       case 'ur': return 'اپنی پچھلی ملازمتیں یا انٹرن شپ شامل کریں (زیادہ سے زیادہ 5)';
+      case 'tr': return 'Önceki işlerinizi veya stajlarınızı ekleyin (en fazla 5)';
       default:   return 'Add your previous jobs or internships (up to 5)';
     }
   }
@@ -755,6 +757,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'این از رزومه دیگر شما بارگذاری شده، می‌توانید ویرایش کنید';
       case 'ar': return 'جاءت هذه المعلومات من CV آخر لك. يمكنك تغييرها';
       case 'ur': return 'یہ معلومات آپ کی دوسری CV سے آئی ہیں۔ آپ انہیں بدل سکتے ہیں';
+      case 'tr': return 'Bu bilgiler diğer özgeçmişinizden geldi. Bunları değiştirebilirsiniz';
       default:   return 'Loaded from your other CV, edit if needed';
     }
   }
@@ -765,6 +768,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'این از رزومه دیگر شما بارگذاری شده، می‌توانید ویرایش کنید';
       case 'ar': return 'جاءت هذه المعلومات من CV آخر لك. يمكنك تغييرها';
       case 'ur': return 'یہ معلومات آپ کی دوسری CV سے آئی ہیں۔ آپ انہیں بدل سکتے ہیں';
+      case 'tr': return 'Bu bilgiler diğer özgeçmişinizden geldi. Bunları değiştirebilirsiniz';
       default:   return 'Loaded from your other CV, edit if needed';
     }
   }
@@ -778,6 +782,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'این از پاسخ‌های قبلی شما بارگذاری شده، می‌توانید ویرایش کنید';
       case 'ar': return 'جاءت هذه المعلومات من إجاباتك السابقة. يمكنك تغييرها';
       case 'ur': return 'یہ معلومات آپ کے پچھلے جوابات سے آئی ہیں۔ آپ انہیں بدل سکتے ہیں';
+      case 'tr': return 'Bu bilgiler önceki cevaplarınızdan geldi. Bunları değiştirebilirsiniz';
       default:   return 'Loaded from your previous answers, edit if needed';
     }
   }
@@ -788,6 +793,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'نام شرکت';
       case 'ar': return 'اسم الشركة';
       case 'ur': return 'کمپنی کا نام';
+      case 'tr': return 'Şirket adı';
       default:   return 'Company name';
     }
   }
@@ -798,6 +804,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'سمت / موقعیت شغلی';
       case 'ar': return 'الوظيفة / المنصب';
       case 'ur': return 'عہدہ / مقام';
+      case 'tr': return 'Görev / pozisyon';
       default:   return 'Role / position';
     }
   }
@@ -810,6 +817,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'محل (شهر)';
       case 'ar': return 'المكان (المدينة)';
       case 'ur': return 'مقام (شہر)';
+      case 'tr': return 'Yer (şehir)';
       default:   return 'Ort (place/location)';
     }
   }
@@ -820,6 +828,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return '+ افزودن شغل دیگر';
       case 'ar': return '+ أضف وظيفة أخرى';
       case 'ur': return '+ ایک اور ملازمت شامل کریں';
+      case 'tr': return '+ Başka bir iş ekleyin';
       default:   return '+ Add another position';
     }
   }
@@ -831,6 +840,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'سوابق تحصیلی خود را اضافه کنید (حداکثر ۵)';
       case 'ar': return 'أضف تعليمك (حتى 5)';
       case 'ur': return 'اپنی تعلیم شامل کریں (زیادہ سے زیادہ 5)';
+      case 'tr': return 'Eğitiminizi ekleyin (en fazla 5)';
       default:   return 'Add your education history (up to 5)';
     }
   }
@@ -841,6 +851,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'نام موسسه';
       case 'ar': return 'اسم المؤسسة';
       case 'ur': return 'ادارے کا نام';
+      case 'tr': return 'Kurum adı';
       default:   return 'Institution name';
     }
   }
@@ -851,6 +862,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'نوع مدرسه را انتخاب کنید';
       case 'ar': return 'اختر نوع المدرسة أو التعليم';
       case 'ur': return 'اسکول یا تعلیم کی قسم منتخب کریں';
+      case 'tr': return 'Okul veya eğitim türünü seçin';
       default:   return 'Select school/education type';
     }
   }
@@ -861,6 +873,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'نوع مدرک (Abschluss)';
       case 'ar': return 'نوع الشهادة (مثل Abschluss)';
       case 'ur': return 'سند کی قسم (جیسے Abschluss)';
+      case 'tr': return 'Diploma türü (ör. Abschluss)';
       default:   return 'Qualification / Abschluss type';
     }
   }
@@ -871,6 +884,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return '+ افزودن مدرک دیگر';
       case 'ar': return '+ أضف شهادة أخرى';
       case 'ur': return '+ ایک اور سند شامل کریں';
+      case 'tr': return '+ Başka bir diploma ekleyin';
       default:   return '+ Add another qualification';
     }
   }
@@ -881,6 +895,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'Noten hinzufügen (افزودن نمرات)';
       case 'ar': return 'Noten hinzufügen (إضافة الدرجات)';
       case 'ur': return 'Noten hinzufügen (نمبر شامل کریں)';
+      case 'tr': return 'Noten hinzufügen (notları ekleyin)';
       default:   return 'Noten hinzufügen (add grades)';
     }
   }
@@ -891,6 +906,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'نمرات خود را اینجا بنویسید';
       case 'ar': return 'اكتب درجاتك هنا';
       case 'ur': return 'اپنے نمبر یہاں لکھیں';
+      case 'tr': return 'Notlarınızı buraya yazın';
       default:   return 'Enter your grades';
     }
   }
@@ -902,6 +918,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'زبان‌ها و سطح خود را برای هر زبان انتخاب کنید';
       case 'ar': return 'اختر لغاتك ومستواك في كل لغة';
       case 'ur': return 'اپنی زبانیں اور ہر زبان میں اپنا درجہ منتخب کریں';
+      case 'tr': return 'Dillerinizi ve her dildeki seviyenizi seçin';
       default:   return 'Select the languages you speak and your level for each';
     }
   }
@@ -912,6 +929,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'این اطلاعات از پروفایل شما بارگذاری شده، می‌توانید ویرایش کنید';
       case 'ar': return 'جاءت هذه المعلومات من ملفك. يمكنك تغييرها';
       case 'ur': return 'یہ معلومات آپ کے پروفائل سے آئی ہیں۔ آپ انہیں بدل سکتے ہیں';
+      case 'tr': return 'Bu bilgiler profilinizden geldi. Bunları değiştirebilirsiniz';
       default:   return 'Loaded from your saved profile, edit if needed';
     }
   }
@@ -922,6 +940,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'زبان مادری';
       case 'ar': return 'اللغة الأم';
       case 'ur': return 'مادری زبان';
+      case 'tr': return 'Ana dil';
       default:   return 'Muttersprache';
     }
   }
@@ -932,6 +951,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'دیگر (خودتان بنویسید)';
       case 'ar': return 'أخرى (اكتب بنفسك)';
       case 'ur': return 'دیگر (خود لکھیں)';
+      case 'tr': return 'Diğer (kendiniz yazın)';
       default:   return 'Other / type your own';
     }
   }
@@ -943,6 +963,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'مهارت‌هایی که دارید را انتخاب کنید';
       case 'ar': return 'اختر المهارات التي عندك';
       case 'ur': return 'وہ مہارتیں منتخب کریں جو آپ کے پاس ہیں';
+      case 'tr': return 'Sahip olduğunuz becerileri seçin';
       default:   return 'Select the skills you have';
     }
   }
@@ -953,6 +974,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'مهارت‌های IT دیگر، با کاما جدا کنید';
       case 'ar': return 'مهارات IT أخرى، افصل بينها بفاصلة';
       case 'ur': return 'دیگر IT مہارتیں، کوما سے الگ کریں';
+      case 'tr': return 'Diğer IT becerileri, virgülle ayırın';
       default:   return 'Other IT skills, separated by commas';
     }
   }
@@ -964,6 +986,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'شغل هدف خود را بنویسید و جستجو کنید';
       case 'ar': return 'اكتب وظيفتك المطلوبة وابحث عنها';
       case 'ur': return 'اپنی مطلوبہ ملازمت لکھیں اور تلاش کریں';
+      case 'tr': return 'İstediğiniz işi yazın ve arayın';
       default:   return 'Type your target job (Beruf) and search';
     }
   }
@@ -974,6 +997,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'مثلاً Elektroniker, Verkäufer...';
       case 'ar': return 'مثل Elektroniker, Verkäufer...';
       case 'ur': return 'جیسے Elektroniker, Verkäufer...';
+      case 'tr': return 'ör. Elektroniker, Verkäufer...';
       default:   return 'e.g. Elektroniker, Verkäufer...';
     }
   }
@@ -984,6 +1008,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'نتیجه‌ای یافت نشد';
       case 'ar': return 'لم يتم العثور على نتائج';
       case 'ur': return 'کوئی نتیجہ نہیں ملا';
+      case 'tr': return 'Sonuç bulunamadı';
       default:   return 'No results found';
     }
   }
@@ -998,6 +1023,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'مهارت خود را بنویسید و اضافه کنید';
       case 'ar': return 'اكتب مهارتك وأضفها';
       case 'ur': return 'اپنی مہارت لکھیں اور شامل کریں';
+      case 'tr': return 'Becerinizi yazın ve ekleyin';
       default:   return 'Type a custom skill and add it';
     }
   }
@@ -1009,6 +1035,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'شما نمی‌توانید بیشتر از ۵ مورد اضافه کنید';
       case 'ar': return 'لا يمكنك إضافة أكثر من 5';
       case 'ur': return 'آپ 5 سے زیادہ شامل نہیں کر سکتے';
+      case 'tr': return '5\'ten fazla ekleyemezsiniz';
       default:   return "You can't add more than 5";
     }
   }
@@ -1021,6 +1048,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return '۵ انتخاب شد - حداکثر';
       case 'ar': return 'تم اختيار 5، الحد الأقصى';
       case 'ur': return '5 منتخب ہو گئے، زیادہ سے زیادہ حد';
+      case 'tr': return '5 seçildi, en fazla sınıra ulaşıldı';
       default:   return '5 selected - maximum reached';
     }
   }
@@ -1059,6 +1087,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'اکنون';
       case 'ar': return 'حاليا';
       case 'ur': return 'اس وقت';
+      case 'tr': return 'Şu anda';
       default:   return 'Present';
     }
   }
@@ -1069,6 +1098,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'از سال';
       case 'ar': return 'من سنة';
       case 'ur': return 'سال سے';
+      case 'tr': return 'Başlangıç yılı';
       default:   return 'From year';
     }
   }
@@ -1079,6 +1109,7 @@ class _AusbildungCvQuestionnaireScreenState
       case 'fa': return 'تا سال';
       case 'ar': return 'حتى سنة';
       case 'ur': return 'سال تک';
+      case 'tr': return 'Bitiş yılı';
       default:   return 'Until year';
     }
   }
@@ -1562,7 +1593,7 @@ class _AusbildungCvQuestionnaireScreenState
             children: _kLangs.map((l) {
               final key = l[0];
               final germanName = l[1];
-              final lbl = _lang == 'ps' ? l[2] : _lang == 'fa' ? l[3] : _lang == 'ar' ? l[4] : _lang == 'ur' ? l[5] : l[1];
+              final lbl = _lang == 'ps' ? l[2] : _lang == 'fa' ? l[3] : _lang == 'ar' ? l[4] : _lang == 'ur' ? l[5] : _lang == 'tr' ? l[6] : l[1];
               final sel = _languages.contains(key);
               return GestureDetector(
                 onTap: () => setState(() {
@@ -1625,7 +1656,7 @@ class _AusbildungCvQuestionnaireScreenState
             const SizedBox(height: 12),
             for (final l in _kLangs)
               if (_languages.contains(l[0]))
-                levelRow(l[0], l[1], _lang == 'ps' ? l[2] : _lang == 'fa' ? l[3] : _lang == 'ar' ? l[4] : _lang == 'ur' ? l[5] : l[1]),
+                levelRow(l[0], l[1], _lang == 'ps' ? l[2] : _lang == 'fa' ? l[3] : _lang == 'ar' ? l[4] : _lang == 'ur' ? l[5] : _lang == 'tr' ? l[6] : l[1]),
             for (final custom in _languages
                 .where((l) => !_kLangs.any((preset) => preset[0] == l)))
               levelRow(custom, custom, custom),

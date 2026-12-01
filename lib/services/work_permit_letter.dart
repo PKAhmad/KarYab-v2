@@ -186,6 +186,15 @@ String workPermitExplanation(String lang, WorkPermitData d) {
           'کہ دفتر آپ سے مزید دستاویزات مانگ سکتا ہے، اور سوالات کے لیے '
           'آپ کا فون نمبر اور ای میل پتہ دیتا ہے۔ فیصلہ دفتر کرتا ہے۔ '
           'یہ خط اجازت کی ضمانت نہیں دیتا۔';
+    case 'tr':
+      return 'Bu mektup, ${d.authorityName} dairesine kim olduğunuzu, '
+          '${d.company} şirketinin sizi ${d.startDate} tarihinden '
+          'itibaren ${d.jobTitle} olarak işe almak istediğini '
+          'söyler ve daireden, işe başlamanıza izin vermesini ister. '
+          'Mektup ayrıca dairenin sizden daha fazla belge '
+          'isteyebileceğini söyler ve sorular için telefon '
+          'numaranızı ve e-posta adresinizi verir. Kararı daire '
+          'verir. Bu mektup, izni garanti etmez.';
     case 'en':
       return 'This letter tells ${d.authorityName} who you are, that '
           'the company ${d.company} wants to employ you as '

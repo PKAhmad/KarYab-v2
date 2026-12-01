@@ -73,6 +73,8 @@ class _InAppBrowserScreenState extends State<InAppBrowserScreen> {
                       ? 'صفحة الوظيفة'
                       : lang == 'ur'
                           ? 'نوکری کا صفحہ'
+                      : lang == 'tr'
+                          ? 'İş Sayfası'
                           : widget.title,
           style: TextStyle(
             fontFamily: karyabFontFamily(lang),
@@ -97,6 +99,8 @@ class _InAppBrowserScreenState extends State<InAppBrowserScreen> {
                           ? 'أدخل الرمز → انقر على Absenden → انسخ البريد الإلكتروني → ارجع'
                           : lang == 'ur'
                               ? 'کوڈ لکھیں → Absenden پر کلک کریں → ای میل کاپی کریں → واپس جائیں'
+                          : lang == 'tr'
+                              ? 'Kodu girin → Absenden’e tıklayın → E-postayı kopyalayın → Geri dönün'
                               : 'Enter code → Click Absenden → Copy email → Go back',
               style: TextStyle(
                 fontFamily: karyabFontFamily(lang),
@@ -148,6 +152,8 @@ class _InAppBrowserScreenState extends State<InAppBrowserScreen> {
                             ? 'وجدت البريد الإلكتروني؟ انسخه ثم انقر على زر الرجوع'
                             : lang == 'ur'
                                 ? 'ای میل مل گئی؟ اسے کاپی کریں، پھر واپس کا بٹن دبائیں'
+                            : lang == 'tr'
+                                ? 'E-postayı buldunuz mu? Kopyalayın ve ardından geri düğmesine dokunun'
                                 : 'Found the email? Copy it then tap the back button',
                 style: TextStyle(
                   fontFamily: karyabFontFamily(lang),

@@ -98,14 +98,16 @@ class _Cat {
   final String fa;
   final String ar;
   final String ur;
+  final String tr;
 
-  const _Cat(this.key, this.searchTerm, this.icon, this.en, this.ps, this.fa, this.ar, this.ur);
+  const _Cat(this.key, this.searchTerm, this.icon, this.en, this.ps, this.fa, this.ar, this.ur, this.tr);
 
   String label(String lang) {
     if (lang == 'ps') return ps;
     if (lang == 'fa') return fa;
     if (lang == 'ar') return ar;
     if (lang == 'ur') return ur;
+    if (lang == 'tr') return tr;
     return en;
   }
 }
@@ -134,7 +136,7 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
   static const _kRadii = [5, 10, 25, 50, 100];
 
   static const _kCats = <_Cat>[
-    _Cat('All', '', Icons.apps_rounded, 'All', 'ټول', 'همه', 'الكل', 'تمام'),
+    _Cat('All', '', Icons.apps_rounded, 'All', 'ټول', 'همه', 'الكل', 'تمام', 'Tümü'),
     _Cat(
       'IT',
       'Fachinformatiker',
@@ -144,6 +146,7 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
       'IT / فناوری',
       'IT / تقنية',
       'IT / ٹیک',
+      'IT / Teknoloji',
     ),
     _Cat(
       'Handwerk',
@@ -154,6 +157,7 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
       'صنعت',
       'حرف',
       'دستکاری',
+      'Zanaat',
     ),
     _Cat(
       'Einzelhandel',
@@ -164,6 +168,7 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
       'خرده‌فروشی',
       'بيع',
       'خوردہ فروشی',
+      'Perakende',
     ),
     _Cat(
       'Gesundheit',
@@ -174,6 +179,7 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
       'بهداشت',
       'صحة',
       'صحت',
+      'Sağlık',
     ),
     _Cat(
       'Buero',
@@ -184,6 +190,7 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
       'اداری',
       'مكتب',
       'دفتر',
+      'Ofis',
     ),
     _Cat(
       'Gastro',
@@ -194,6 +201,7 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
       'هتل‌داری',
       'مطاعم',
       'ہوٹل',
+      'Gastronomi',
     ),
     _Cat(
       'Bau',
@@ -204,6 +212,7 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
       'ساختمان',
       'بناء',
       'تعمیرات',
+      'İnşaat',
     ),
     _Cat(
       'Logistik',
@@ -214,6 +223,7 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
       'لجستیک',
       'نقل وتخزين',
       'لاجسٹکس',
+      'Lojistik',
     ),
   ];
 
@@ -503,6 +513,8 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
         return 'ابحث عن Ausbildung';
       case 'ur':
         return 'Ausbildung تلاش کریں';
+      case 'tr':
+        return 'Ausbildung Bulun';
       default:
         return 'Find Ausbildung';
     }
@@ -518,6 +530,8 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
         return 'اكتب اسم المدينة هنا';
       case 'ur':
         return 'یہاں شہر کا نام لکھیں';
+      case 'tr':
+        return 'Şehir adını girin';
       default:
         return 'Enter city name';
     }
@@ -533,6 +547,8 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
         return 'يتم البحث عن Ausbildung...';
       case 'ur':
         return 'Ausbildung تلاش کی جا رہی ہے...';
+      case 'tr':
+        return 'Çıraklık eğitimleri aranıyor...';
       default:
         return 'Searching apprenticeships...';
     }
@@ -545,6 +561,7 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
     required String fa,
     required String ar,
     required String ur,
+    required String tr,
   }) {
     switch (_lang) {
       case 'ps':
@@ -555,6 +572,8 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
         return ar;
       case 'ur':
         return ur;
+      case 'tr':
+        return tr;
       case 'de':
         return de;
       default:
@@ -586,6 +605,7 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
           fa: 'اتصال اینترنت وجود ندارد. اتصال خود را بررسی کنید و دوباره تلاش کنید.',
           ar: 'لا يوجد اتصال بالإنترنت. تحقق من اتصالك وحاول مرة أخرى.',
           ur: 'انٹرنیٹ نہیں ہے۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔',
+          tr: 'İnternet bağlantısı yok. Lütfen bağlantınızı kontrol edin ve tekrar deneyin.',
         );
       case _JobsErrorKind.timeout:
         return _msg(
@@ -595,6 +615,7 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
           fa: 'سرور خیلی کند پاسخ می‌دهد. دوباره تلاش کنید.',
           ar: 'الخادم يرد ببطء شديد. يرجى المحاولة مرة أخرى.',
           ur: 'سرور بہت آہستہ جواب دے رہا ہے۔ براہ کرم دوبارہ کوشش کریں۔',
+          tr: 'Sunucu çok yavaş yanıt veriyor. Lütfen tekrar deneyin.',
         );
       case _JobsErrorKind.unavailable:
         return _msg(
@@ -604,6 +625,7 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
           fa: 'سرویس کاریابی موقتا در دسترس نیست. بعدا دوباره تلاش کنید.',
           ar: 'خدمة الوظائف غير متاحة مؤقتا. يرجى المحاولة لاحقا.',
           ur: 'ملازمتوں کی سروس عارضی طور پر دستیاب نہیں ہے۔ براہ کرم بعد میں دوبارہ کوشش کریں۔',
+          tr: 'İş hizmeti geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin.',
         );
     }
   }
@@ -618,6 +640,8 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
         return 'لم يتم العثور على Ausbildung';
       case 'ur':
         return 'کوئی Ausbildung نہیں ملی';
+      case 'tr':
+        return 'Çıraklık eğitimi bulunamadı';
       default:
         return 'No apprenticeships found';
     }
@@ -630,6 +654,7 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
     fa: 'فاصله یا نوع کار دیگری را امتحان کنید',
     ar: 'جرب مسافة أخرى أو نوع عمل آخر',
     ur: 'کوئی اور فاصلہ یا ملازمت کی قسم آزمائیں',
+    tr: 'Başka bir mesafe veya iş türü deneyin',
   );
 
   String get _retryLbl {
@@ -642,6 +667,8 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
         return 'حاول مرة أخرى';
       case 'ur':
         return 'دوبارہ کوشش کریں';
+      case 'tr':
+        return 'Tekrar Deneyin';
       default:
         return 'Retry';
     }
@@ -657,6 +684,8 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
         return 'تقديم طلب';
       case 'ur':
         return 'درخواست دیں';
+      case 'tr':
+        return 'Başvurun';
       default:
         return 'Apply';
     }
@@ -672,6 +701,8 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
         return 'ابحث عن Ausbildung...';
       case 'ur':
         return 'Ausbildung تلاش کریں...';
+      case 'tr':
+        return 'Çıraklık eğitimleri arayın...';
       default:
         return 'Search apprenticeships...';
     }
@@ -687,6 +718,8 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
         return 'خدمة الموقع متوقفة. يرجى تشغيلها.';
       case 'ur':
         return 'مقام کی سروس بند ہے۔ براہ کرم اسے آن کریں۔';
+      case 'tr':
+        return 'Konum hizmetleri kapalı. Lütfen bunları açın.';
       default:
         return 'Location services are disabled. Please enable them.';
     }
@@ -702,6 +735,8 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
         return 'لم يتم إعطاء إذن الموقع. يرجى كتابة المدينة بنفسك.';
       case 'ur':
         return 'مقام کی اجازت نہیں ملی۔ براہ کرم اپنا شہر خود لکھیں۔';
+      case 'tr':
+        return 'Konum izni verilmedi. Lütfen şehrinizi kendiniz yazın.';
       default:
         return 'Location permission denied. Please enter your city manually.';
     }
@@ -717,6 +752,8 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
         return 'لم يتم العثور على مدينتك. يرجى كتابتها بنفسك.';
       case 'ur':
         return 'آپ کا شہر نہیں مل سکا۔ براہ کرم اسے خود لکھیں۔';
+      case 'tr':
+        return 'Şehriniz bulunamadı. Lütfen kendiniz yazın.';
       default:
         return 'Could not detect your city. Please enter it manually.';
     }
@@ -732,6 +769,8 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
         return 'للعثور على Ausbildung، اكتب مدينتك أو استخدم موقعك';
       case 'ur':
         return 'Ausbildung تلاش کرنے کے لیے اپنا شہر لکھیں یا اپنا مقام استعمال کریں';
+      case 'tr':
+        return 'Yakınınızdaki çıraklık eğitimlerini bulmak için şehrinizi girin veya konumunuzu kullanın';
       default:
         return 'Enter your city or use your location to find apprenticeships near you';
     }
@@ -747,6 +786,8 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
         return 'استخدم موقعي';
       case 'ur':
         return 'میرا مقام استعمال کریں';
+      case 'tr':
+        return 'Konumumu Kullanın';
       default:
         return 'Use my location';
     }

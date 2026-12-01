@@ -103,6 +103,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
       case 'fa': return 'مجوزهای برنامه';
       case 'ar': return 'أذونات التطبيق';
       case 'ur': return 'ایپ کی اجازتیں';
+      case 'tr': return 'Uygulama İzinleri';
       default:   return 'App Permissions';
     }
   }
@@ -113,6 +114,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
       case 'fa': return 'KarYab برای کار درست به چند مجوز نیاز دارد';
       case 'ar': return 'يحتاج KarYab إلى بعض الأذونات ليعمل بشكل صحيح';
       case 'ur': return 'KarYab کو درست کام کرنے کے لیے چند اجازتوں کی ضرورت ہے';
+      case 'tr': return 'KarYab’ın düzgün çalışması için birkaç izne ihtiyacı var';
       default:   return 'KarYab needs a few permissions to work properly';
     }
   }
@@ -123,6 +125,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
       case 'fa': return 'دسترسی به دوربین';
       case 'ar': return 'الوصول إلى الكاميرا';
       case 'ur': return 'کیمرے تک رسائی';
+      case 'tr': return 'Kamera Erişimi';
       default:   return 'Camera Access';
     }
   }
@@ -133,6 +136,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
       case 'fa': return 'برای گرفتن عکس برای CV شما';
       case 'ar': return 'لالتقاط صورة لسيرتك الذاتية';
       case 'ur': return 'آپ کی CV کے لیے تصویر لینے کے لیے';
+      case 'tr': return 'CV’niz için fotoğraf çekmek için';
       default:   return 'To take a photo for your CV';
     }
   }
@@ -143,6 +147,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
       case 'fa': return 'دسترسی به موقعیت مکانی';
       case 'ar': return 'الوصول إلى الموقع';
       case 'ur': return 'مقام تک رسائی';
+      case 'tr': return 'Konum Erişimi';
       default:   return 'Location Access';
     }
   }
@@ -153,6 +158,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
       case 'fa': return 'برای یافتن کارها و دوره‌های نزدیک شما';
       case 'ar': return 'للعثور على وظائف ودورات قريبة منك';
       case 'ur': return 'آپ کے قریب نوکریاں اور کورسز تلاش کرنے کے لیے';
+      case 'tr': return 'Size yakın işleri ve kursları bulmak için';
       default:   return 'To find jobs and courses near you';
     }
   }
@@ -163,6 +169,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
       case 'fa': return 'ادامه';
       case 'ar': return 'متابعة';
       case 'ur': return 'جاری رکھیں';
+      case 'tr': return 'Devam Edin';
       default:   return 'Continue';
     }
   }
@@ -173,6 +180,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
       case 'fa': return 'اجازه';
       case 'ar': return 'سماح';
       case 'ur': return 'اجازت دیں';
+      case 'tr': return 'İzin Verin';
       default:   return 'Allow';
     }
   }

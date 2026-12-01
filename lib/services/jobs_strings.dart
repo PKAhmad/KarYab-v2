@@ -9,7 +9,7 @@
 class JobsStrings {
   const JobsStrings._();
 
-  static String _s(String lang, String en, String de, String ps, String fa, String ar, String ur) {
+  static String _s(String lang, String en, String de, String ps, String fa, String ar, String ur, String tr) {
     switch (lang) {
       case 'en':
         return en;
@@ -21,6 +21,8 @@ class JobsStrings {
         return ar;
       case 'ur':
         return ur;
+      case 'tr':
+        return tr;
       case 'de':
       default:
         return de;
@@ -31,25 +33,25 @@ class JobsStrings {
   static String savedJobs(String lang) => _s(lang, 'Saved jobs',
       'Gespeicherte Jobs', 'خوندي شوي کارونه', 'کارهای ذخیره شده',
       'الوظائف المحفوظة',
-      'محفوظ شدہ نوکریاں');
+      'محفوظ شدہ نوکریاں', 'Kaydedilen işler');
   static String savedSearches(String lang) => _s(lang, 'Saved searches',
       'Gespeicherte Suchen', 'خوندي شوې لټونې', 'جستجوهای ذخیره شده',
       'عمليات البحث المحفوظة',
-      'محفوظ شدہ تلاشیں');
+      'محفوظ شدہ تلاشیں', 'Kaydedilen aramalar');
   static String myApplications(String lang) => _s(lang, 'My applications',
       'Meine Bewerbungen', 'زما غوښتنلیکونه', 'درخواست‌های من',
       'طلباتي',
-      'میری درخواستیں');
+      'میری درخواستیں', 'Başvurularım');
   static String sendFeedback(String lang) => _s(
-      lang, 'Send feedback', 'Feedback senden', 'نظر واستوئ', 'ارسال بازخورد', 'إرسال الملاحظات', 'رائے بھیجیں');
+      lang, 'Send feedback', 'Feedback senden', 'نظر واستوئ', 'ارسال بازخورد', 'إرسال الملاحظات', 'رائے بھیجیں', 'Geri bildirim gönderin');
 
   // Saved jobs
   static String saveJob(String lang) =>
-      _s(lang, 'Save job', 'Job speichern', 'کار خوندي کړئ', 'ذخیره کار', 'حفظ الوظيفة', 'نوکری محفوظ کریں');
+      _s(lang, 'Save job', 'Job speichern', 'کار خوندي کړئ', 'ذخیره کار', 'حفظ الوظيفة', 'نوکری محفوظ کریں', 'İşi kaydedin');
   static String savedLabel(String lang) =>
-      _s(lang, 'Saved', 'Gespeichert', 'خوندي شو', 'ذخیره شد', 'تم الحفظ', 'محفوظ ہو گئی');
+      _s(lang, 'Saved', 'Gespeichert', 'خوندي شو', 'ذخیره شد', 'تم الحفظ', 'محفوظ ہو گئی', 'Kaydedildi');
   static String remove(String lang) =>
-      _s(lang, 'Remove', 'Entfernen', 'لرې کړئ', 'حذف', 'إزالة', 'ہٹائیں');
+      _s(lang, 'Remove', 'Entfernen', 'لرې کړئ', 'حذف', 'إزالة', 'ہٹائیں', 'Kaldırın');
   static String emptySavedJobs(String lang) => _s(
       lang,
       'No saved jobs yet. Tap the bookmark on a job to save it here.',
@@ -57,7 +59,7 @@ class JobsStrings {
       'تر اوسه هیڅ کار نه دی خوندي شوی. په کار کې د نښې په ټکولو سره یې دلته خوندي کړئ.',
       'هنوز کاری ذخیره نشده است. با زدن نشانه روی یک کار، آن را اینجا ذخیره کنید.',
       'لا توجد وظائف محفوظة بعد. اضغط على الإشارة المرجعية في وظيفة لحفظها هنا.',
-      'ابھی کوئی نوکری محفوظ نہیں ہے۔ کسی نوکری پر بک مارک دبائیں تاکہ وہ یہاں محفوظ ہو جائے۔');
+      'ابھی کوئی نوکری محفوظ نہیں ہے۔ کسی نوکری پر بک مارک دبائیں تاکہ وہ یہاں محفوظ ہو جائے۔', 'Henüz kaydedilen iş yok. Bir işi buraya kaydetmek için işin üzerindeki yer işaretine dokunun.');
   static String emptySavedSearches(String lang) => _s(
       lang,
       'No saved searches yet.',
@@ -65,39 +67,39 @@ class JobsStrings {
       'تر اوسه هیڅ لټون نه دی خوندي شوی.',
       'هنوز جستجویی ذخیره نشده است.',
       'لا توجد عمليات بحث محفوظة بعد.',
-      'ابھی کوئی تلاش محفوظ نہیں ہے۔');
+      'ابھی کوئی تلاش محفوظ نہیں ہے۔', 'Henüz kaydedilen arama yok.');
   static String saveSearch(String lang) => _s(
-      lang, 'Save search', 'Suche speichern', 'لټون خوندي کړئ', 'ذخیره جستجو', 'حفظ البحث', 'تلاش محفوظ کریں');
+      lang, 'Save search', 'Suche speichern', 'لټون خوندي کړئ', 'ذخیره جستجو', 'حفظ البحث', 'تلاش محفوظ کریں', 'Aramayı kaydedin');
   static String searchSaved(String lang) => _s(
       lang, 'Search saved', 'Suche gespeichert', 'لټون خوندي شو',
       'جستجو ذخیره شد',
       'تم حفظ البحث',
-      'تلاش محفوظ ہو گئی');
+      'تلاش محفوظ ہو گئی', 'Arama kaydedildi');
   static String newCount(String lang, int n) =>
-      _s(lang, '$n new', '$n neu', '$n نوي', '$n جدید', '$n جديد', '$n نئی');
+      _s(lang, '$n new', '$n neu', '$n نوي', '$n جدید', '$n جديد', '$n نئی', '$n yeni');
   static String showResults(String lang) => _s(lang, 'Show results',
       'Ergebnisse zeigen', 'پایلې وګورئ', 'نمایش نتایج',
       'عرض النتائج',
-      'نتائج دیکھیں');
+      'نتائج دیکھیں', 'Sonuçları gösterin');
   static String results(String lang) =>
-      _s(lang, 'Results', 'Ergebnisse', 'پایلې', 'نتایج', 'النتائج', 'نتائج');
+      _s(lang, 'Results', 'Ergebnisse', 'پایلې', 'نتایج', 'النتائج', 'نتائج', 'Sonuçlar');
   static String resultsCount(String lang, int n) => _s(lang, '$n results',
       '$n Ergebnisse', '$n پایلې', '$n نتیجه',
       '$n نتيجة',
-      '$n نتائج');
+      '$n نتائج', '$n sonuç');
   static String apply(String lang) =>
-      _s(lang, 'Apply', 'Bewerben', 'غوښتنلیک', 'ثبت نام', 'تقديم', 'درخواست دیں');
+      _s(lang, 'Apply', 'Bewerben', 'غوښتنلیک', 'ثبت نام', 'تقديم', 'درخواست دیں', 'Başvurun');
   static String delete(String lang) =>
-      _s(lang, 'Delete', 'Löschen', 'ړنګ کړئ', 'حذف کنید', 'حذف', 'حذف کریں');
+      _s(lang, 'Delete', 'Löschen', 'ړنګ کړئ', 'حذف کنید', 'حذف', 'حذف کریں', 'Silin');
   static String cancel(String lang) =>
-      _s(lang, 'Cancel', 'Abbrechen', 'لغوه', 'لغو', 'إلغاء', 'منسوخ کریں');
-  static String ok(String lang) => _s(lang, 'OK', 'OK', 'سم دی', 'باشد', 'حسنا', 'ٹھیک ہے');
+      _s(lang, 'Cancel', 'Abbrechen', 'لغوه', 'لغو', 'إلغاء', 'منسوخ کریں', 'İptal');
+  static String ok(String lang) => _s(lang, 'OK', 'OK', 'سم دی', 'باشد', 'حسنا', 'ٹھیک ہے', 'Tamam');
 
   // Application tracker
   static String trackApplication(String lang) => _s(lang, 'Track application',
       'Bewerbung verfolgen', 'غوښتنلیک تعقیب کړئ', 'پیگیری درخواست',
       'متابعة الطلب',
-      'درخواست کو ٹریک کریں');
+      'درخواست کو ٹریک کریں', 'Başvuruyu takip edin');
   static String addedToTracker(String lang) => _s(
       lang,
       'Added to your applications',
@@ -105,7 +107,7 @@ class JobsStrings {
       'ستاسو غوښتنلیکونو ته اضافه شو',
       'به درخواست‌های شما اضافه شد',
       'تمت الإضافة إلى طلباتك',
-      'آپ کی درخواستوں میں شامل ہو گئی');
+      'آپ کی درخواستوں میں شامل ہو گئی', 'Başvurularınıza eklendi');
   static String alreadyTracked(String lang) => _s(
       lang,
       'Already in your applications',
@@ -113,9 +115,9 @@ class JobsStrings {
       'پخوا ستاسو په غوښتنلیکونو کې شته',
       'قبلا در درخواست‌های شما وجود دارد',
       'موجود في طلباتك من قبل',
-      'پہلے سے آپ کی درخواستوں میں موجود ہے');
+      'پہلے سے آپ کی درخواستوں میں موجود ہے', 'Zaten başvurularınızda var');
   static String open(String lang) =>
-      _s(lang, 'Open', 'Öffnen', 'پرانیستل', 'باز کردن', 'فتح', 'کھولیں');
+      _s(lang, 'Open', 'Öffnen', 'پرانیستل', 'باز کردن', 'فتح', 'کھولیں', 'Açın');
   static String emptyApplications(String lang) => _s(
       lang,
       'No applications yet. Open a job and tap Track application.',
@@ -123,7 +125,7 @@ class JobsStrings {
       'تر اوسه هیڅ غوښتنلیک نشته. یو کار پرانیزئ او غوښتنلیک تعقیب کړئ ټک کړئ.',
       'هنوز درخواستی وجود ندارد. یک کار را باز کنید و پیگیری درخواست را بزنید.',
       'لا توجد طلبات بعد. افتح وظيفة واضغط على متابعة الطلب.',
-      'ابھی کوئی درخواست نہیں ہے۔ کوئی نوکری کھولیں اور درخواست کو ٹریک کریں دبائیں۔');
+      'ابھی کوئی درخواست نہیں ہے۔ کوئی نوکری کھولیں اور درخواست کو ٹریک کریں دبائیں۔', 'Henüz başvuru yok. Bir işi açın ve Başvuruyu takip edin seçeneğine dokunun.');
   static String statusName(String lang, String status) {
     return _s(
       lang,
@@ -163,6 +165,12 @@ class JobsStrings {
         'answered' => 'جواب مل گیا',
         _ => 'محفوظ شدہ',
       },
+      switch (status) {
+        'applied' => 'Başvuruldu',
+        'invited' => 'Davet edildi',
+        'answered' => 'Yanıt alındı',
+        _ => 'Kaydedildi',
+      },
     );
   }
 
@@ -199,6 +207,11 @@ class JobsStrings {
         'invited' => 'دعوت ملی کے طور پر نشان لگائیں',
         _ => 'جواب مل گیا کے طور پر نشان لگائیں',
       },
+      switch (nextStatus) {
+        'applied' => 'Başvuruldu olarak işaretleyin',
+        'invited' => 'Davet edildi olarak işaretleyin',
+        _ => 'Yanıt alındı olarak işaretleyin',
+      },
     );
   }
 
@@ -209,7 +222,7 @@ class JobsStrings {
       'CV / لیک ونښلوئ',
       'پیوند CV / نامه',
       'ربط CV / الرسالة',
-      'CV / خط منسلک کریں');
+      'CV / خط منسلک کریں', 'CV / mektup bağlayın');
   static String noLinkedDocs(String lang) => _s(
       lang,
       'No CV or letter linked',
@@ -217,15 +230,15 @@ class JobsStrings {
       'هیڅ CV یا لیک نه دی نښلول شوی',
       'هیچ CV یا نامه‌ای پیوند نشده است',
       'لم يتم ربط أي CV أو رسالة',
-      'کوئی CV یا خط منسلک نہیں ہے');
+      'کوئی CV یا خط منسلک نہیں ہے', 'Bağlı CV veya mektup yok');
   static String yourCvs(String lang) =>
-      _s(lang, 'Your CVs', 'Deine Lebensläufe', 'ستاسو CV ګانې', 'CV های شما', 'ملفات CV الخاصة بك', 'آپ کے CV');
+      _s(lang, 'Your CVs', 'Deine Lebensläufe', 'ستاسو CV ګانې', 'CV های شما', 'ملفات CV الخاصة بك', 'آپ کے CV', 'CVleriniz');
   static String yourLetters(String lang) => _s(lang, 'Your letters',
       'Deine Anschreiben', 'ستاسو لیکونه', 'نامه‌های شما',
       'رسائلك',
-      'آپ کے خطوط');
+      'آپ کے خطوط', 'Mektuplarınız');
   static String noneOption(String lang) =>
-      _s(lang, 'None', 'Keine', 'هیڅ یو نه', 'هیچکدام', 'لا شيء', 'کوئی نہیں');
+      _s(lang, 'None', 'Keine', 'هیڅ یو نه', 'هیچکدام', 'لا شيء', 'کوئی نہیں', 'Hiçbiri');
 
   static String searchError(String lang) => _s(
       lang,
@@ -234,11 +247,11 @@ class JobsStrings {
       'لټون پورته نه شو. خپل اتصال وګورئ او بیا هڅه وکړئ.',
       'جستجو بارگیری نشد. اتصال خود را بررسی کنید و دوباره تلاش کنید.',
       'تعذر تحميل البحث. تحقق من اتصالك وحاول مرة أخرى.',
-      'تلاش لوڈ نہیں ہو سکی۔ اپنا کنکشن دیکھیں اور دوبارہ کوشش کریں۔');
+      'تلاش لوڈ نہیں ہو سکی۔ اپنا کنکشن دیکھیں اور دوبارہ کوشش کریں۔', 'Arama yüklenemedi. Bağlantınızı kontrol edin ve tekrar deneyin.');
   static String retry(String lang) => _s(lang, 'Try again',
       'Erneut versuchen', 'بیا هڅه وکړئ', 'دوباره تلاش کنید',
       'حاول مرة أخرى',
-      'دوبارہ کوشش کریں');
+      'دوبارہ کوشش کریں', 'Tekrar deneyin');
 
   // Letter editor hook (Phase 4 -> tracker)
   static String letterAppliedBody(String lang) => _s(
@@ -248,10 +261,10 @@ class JobsStrings {
       'دا لیک د یوې دندې لپاره دی. دا دنده په تعقیب کې د استول شوې په توګه نښه کړئ؟',
       'این نامه برای یک آگهی شغلی است. این شغل را در پیگیری خود به عنوان درخواست فرستاده شده علامت بزنید؟',
       'هذه الرسالة لوظيفة معلنة. هل تريد تحديد هذه الوظيفة كطلب مقدم في متابعتك؟',
-      'یہ خط ایک نوکری کی پوسٹنگ کے لیے ہے۔ کیا اس نوکری کو اپنے ٹریکر میں بھیجی گئی کے طور پر نشان لگائیں؟');
-  static String yes(String lang) => _s(lang, 'Yes', 'Ja', 'هو', 'بله', 'نعم', 'ہاں');
+      'یہ خط ایک نوکری کی پوسٹنگ کے لیے ہے۔ کیا اس نوکری کو اپنے ٹریکر میں بھیجی گئی کے طور پر نشان لگائیں؟', 'Bu mektup bir iş ilanı içindir. Bu işi başvurularınızda başvuruldu olarak işaretlemek ister misiniz?');
+  static String yes(String lang) => _s(lang, 'Yes', 'Ja', 'هو', 'بله', 'نعم', 'ہاں', 'Evet');
   static String notNow(String lang) =>
-      _s(lang, 'Not now', 'Nicht jetzt', 'اوس نه', 'حالا نه', 'ليس الآن', 'ابھی نہیں');
+      _s(lang, 'Not now', 'Nicht jetzt', 'اوس نه', 'حالا نه', 'ليس الآن', 'ابھی نہیں', 'Şimdi değil');
 
   /// "dd.MM.yyyy HH:mm" for the offline banner (kept dependency-free
   /// on purpose: package:intl is only a transitive dependency here).
@@ -268,16 +281,16 @@ class JobsStrings {
       'افلاین. د $time خوندي شوې پایلې ښودل کیږي.',
       'آفلاین. نتایج ذخیره شده از $time نمایش داده می‌شود.',
       'غير متصل. يتم عرض النتائج المحفوظة من $time.',
-      'آف لائن۔ $time کے محفوظ شدہ نتائج دکھائے جا رہے ہیں۔');
+      'آف لائن۔ $time کے محفوظ شدہ نتائج دکھائے جا رہے ہیں۔', 'Çevrimdışı. $time zamanına ait kaydedilen sonuçlar gösteriliyor.');
 
   // Feedback
   static String feedbackHint(String lang) => _s(lang, 'What can we do better?',
       'Was können wir besser machen?', 'موږ څه ښه کولی شو؟',
       'چه کاری را می‌توانیم بهتر انجام دهیم؟',
       'ماذا يمكننا أن نفعل بشكل أفضل؟',
-      'ہم کیا بہتر کر سکتے ہیں؟');
+      'ہم کیا بہتر کر سکتے ہیں؟', 'Neyi daha iyi yapabiliriz?');
   static String send(String lang) =>
-      _s(lang, 'Send', 'Senden', 'استول', 'ارسال', 'إرسال', 'بھیجیں');
+      _s(lang, 'Send', 'Senden', 'استول', 'ارسال', 'إرسال', 'بھیجیں', 'Gönderin');
   static String feedbackThanks(String lang) => _s(
       lang,
       'Thank you for your feedback.',
@@ -285,7 +298,7 @@ class JobsStrings {
       'ستاسو له نظر څخه مننه.',
       'از بازخورد شما سپاسگزاریم.',
       'شكرا لك على ملاحظاتك.',
-      'آپ کی رائے کا شکریہ۔');
+      'آپ کی رائے کا شکریہ۔', 'Geri bildiriminiz için teşekkür ederiz.');
   static String feedbackUnavailable(String lang) => _s(
       lang,
       'Feedback is not available yet.',
@@ -293,11 +306,11 @@ class JobsStrings {
       'نظر استول لا شتون نه لري.',
       'ارسال بازخورد هنوز در دسترس نیست.',
       'إرسال الملاحظات غير متاح بعد.',
-      'رائے بھیجنا ابھی دستیاب نہیں ہے۔');
+      'رائے بھیجنا ابھی دستیاب نہیں ہے۔', 'Geri bildirim henüz kullanılamıyor.');
   static String feedbackShareInstead(String lang) => _s(lang, 'Share instead',
       'Stattdessen teilen', 'پرځای یې شریک کړئ', 'به جای آن اشتراک‌گذاری کنید',
       'شارك بدلا من ذلك',
-      'اس کے بجائے شیئر کریں');
+      'اس کے بجائے شیئر کریں', 'Bunun yerine paylaşın');
   static String feedbackFailed(String lang) => _s(
       lang,
       'Sending did not work. Please try again or share your text instead.',
@@ -305,7 +318,7 @@ class JobsStrings {
       'استول ونه شول. بیا هڅه وکړئ یا خپل متن پرځای شریک کړئ.',
       'ارسال انجام نشد. لطفا دوباره تلاش کنید یا متن خود را به جای آن به اشتراک بگذارید.',
       'لم ينجح الإرسال. يرجى المحاولة مرة أخرى أو مشاركة نصك بدلا من ذلك.',
-      'بھیجنا نہیں ہو سکا۔ براہ کرم دوبارہ کوشش کریں یا اس کے بجائے اپنا متن شیئر کریں۔');
+      'بھیجنا نہیں ہو سکا۔ براہ کرم دوبارہ کوشش کریں یا اس کے بجائے اپنا متن شیئر کریں۔', 'Gönderme işe yaramadı. Lütfen tekrar deneyin veya bunun yerine metninizi paylaşın.');
   static String feedbackEmpty(String lang) => _s(
       lang,
       'Please write something first.',
@@ -313,5 +326,5 @@ class JobsStrings {
       'مهرباني وکړئ لومړی څه ولیکئ.',
       'لطفا ابتدا چیزی بنویسید.',
       'يرجى كتابة شيء أولا.',
-      'براہ کرم پہلے کچھ لکھیں۔');
+      'براہ کرم پہلے کچھ لکھیں۔', 'Lütfen önce bir şeyler yazın.');
 }

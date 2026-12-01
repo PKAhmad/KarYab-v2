@@ -423,6 +423,7 @@ class _CvPreviewScreenState extends State<CvPreviewScreen> {
       case 'fa': return 'ویرایش پاسخ‌ها';
       case 'ar': return 'تعديل الإجابات';
       case 'ur': return 'جوابات کی ترمیم کریں';
+      case 'tr': return 'Yanıtları Düzenleyin';
       default:   return 'Edit answers';
     }
   }
@@ -562,6 +563,7 @@ class _CvPreviewScreenState extends State<CvPreviewScreen> {
         : lang == 'fa' ? 'CV شما'
         : lang == 'ar' ? 'سيرتك الذاتية'
         : lang == 'ur' ? 'آپ کا CV'
+        : lang == 'tr' ? 'CV’niz'
         : 'Your CV';
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
@@ -676,11 +678,13 @@ class _CvPreviewScreenState extends State<CvPreviewScreen> {
         : lang == 'fa' ? 'دانلود CV'
         : lang == 'ar' ? 'تنزيل CV'
         : lang == 'ur' ? 'CV ڈاؤن لوڈ کریں'
+        : lang == 'tr' ? 'CV’yi İndirin (PDF)'
         : 'Download CV (PDF)';
     final jobsLabel = lang == 'ps' ? 'نژدی کارونه وګورئ'
         : lang == 'fa' ? 'کارها را پیدا کنید'
         : lang == 'ar' ? 'ابحث عن وظائف قريبة'
         : lang == 'ur' ? 'قریبی نوکریاں تلاش کریں'
+        : lang == 'tr' ? 'Yakınınızdaki işleri bulun'
         : 'Find Jobs Now';
 
     return Container(

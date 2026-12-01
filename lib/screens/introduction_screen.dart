@@ -304,6 +304,8 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
         return 'يمكنك عمل الأشياء التالية هنا';
       case 'ur':
         return 'آپ یہاں درج ذیل کام کر سکتے ہیں';
+      case 'tr':
+        return 'Başlamak için aşağıdaki seçeneklerden birine tıklayın';
       default:
         return 'Click on one of the options below to get started';
     }
@@ -319,6 +321,8 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
         return 'اختر خيارا واحدا للبدء';
       case 'ur':
         return 'شروع کرنے کے لیے ایک آپشن منتخب کریں';
+      case 'tr':
+        return 'Başlamak için bir seçenek belirleyin';
       default:
         return 'Choose an option to get started';
     }
@@ -337,6 +341,8 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
         return 'إنشاء CV ورسالة التغطية';
       case 'ur':
         return 'CV اور کور لیٹر بنائیں';
+      case 'tr':
+        return 'CV ve Ön Yazı Oluşturun';
       case 'de':
         return 'Lebenslauf / Anschreiben erstellen';
       default:
@@ -354,6 +360,8 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
         return 'ابحث عن وظائف قريبة مني';
       case 'ur':
         return 'میرے قریب نوکریاں تلاش کریں';
+      case 'tr':
+        return 'Yakınımdaki İşleri Bulun';
       default:
         return 'Find Jobs Near Me';
     }
@@ -369,6 +377,8 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
         return 'أهلا بعودتك،';
       case 'ur':
         return 'خوش آمدید،';
+      case 'tr':
+        return 'Tekrar hoş geldiniz,';
       default:
         return 'Welcome back,';
     }
@@ -384,6 +394,8 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
         return 'ابحث عن وظائف قريبة';
       case 'ur':
         return 'قریبی نوکریاں تلاش کریں';
+      case 'tr':
+        return 'Yakınımdaki İşleri Bulun';
       default:
         return 'Find Jobs Near Me';
     }
@@ -399,6 +411,8 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
         return 'شاهد CV الخاص بي';
       case 'ur':
         return 'میری CV دیکھیں';
+      case 'tr':
+        return 'CV\'mi Görüntüleyin / İndirin';
       default:
         return 'View / Download My CV';
     }
@@ -418,6 +432,8 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
         return 'تم إنشاء CV الخاص بك ✓';
       case 'ur':
         return 'آپ کی CV بن گئی ہے ✓';
+      case 'tr':
+        return 'CV\'niz oluşturuldu ✓';
       default:
         return 'CV Created ✓';
     }
@@ -433,6 +449,8 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
         return 'حمّل CV الخاص بك';
       case 'ur':
         return 'اپنی CV اپلوڈ کریں';
+      case 'tr':
+        return 'Kendi CV\'nizi Yükleyin';
       default:
         return 'Upload Your own CV';
     }
@@ -448,6 +466,8 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
         return 'عندي CV من قبل';
       case 'ur':
         return 'میرے پاس پہلے سے CV ہے';
+      case 'tr':
+        return 'Zaten bir CV\'m var';
       default:
         return 'I Already Have a CV';
     }
@@ -463,6 +483,8 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
         return 'تعلم اللغة الألمانية';
       case 'ur':
         return 'جرمن زبان سیکھیں';
+      case 'tr':
+        return 'Almanca Öğrenin';
       default:
         return 'Learn German';
     }
@@ -523,6 +545,8 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
                         ? 'تم تحميل CV'
                         : _lang == 'ur'
                         ? 'CV اپلوڈ ہو گئی'
+                        : _lang == 'tr'
+                        ? 'CV başarıyla yüklendi'
                         : 'CV uploaded successfully',
                   ),
                   backgroundColor: KColors.green,
@@ -558,6 +582,8 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
                       ? 'لم يتم العثور على ملف CV'
                       : _lang == 'ur'
                       ? 'CV فائل نہیں ملی'
+                      : _lang == 'tr'
+                      ? 'CV dosyası bulunamadı'
                       : 'CV file not found',
                 ),
               ),
@@ -581,6 +607,8 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
                       ? 'لا يمكن فتح ملف CV'
                       : _lang == 'ur'
                       ? 'CV فائل نہیں کھل سکی'
+                      : _lang == 'tr'
+                      ? 'CV dosyası açılamadı'
                       : 'Could not open CV file',
                 ),
               ),
@@ -708,6 +736,8 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
         return 'الرئيسية';
       case 'ur':
         return 'ہوم';
+      case 'tr':
+        return 'Ana Sayfa';
       default:
         return 'Home';
     }
@@ -723,6 +753,8 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
         return 'الوظائف';
       case 'ur':
         return 'نوکریاں';
+      case 'tr':
+        return 'İşler';
       default:
         return 'Jobs';
     }
@@ -738,6 +770,8 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
         return 'سيري الذاتية';
       case 'ur':
         return 'میری CVs';
+      case 'tr':
+        return 'CV\'lerim';
       default:
         return 'My CVs';
     }
@@ -753,6 +787,8 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
         return 'المزيد';
       case 'ur':
         return 'مزید';
+      case 'tr':
+        return 'Daha Fazla';
       default:
         return 'More';
     }
@@ -768,6 +804,8 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
         return 'رسائلي';
       case 'ur':
         return 'میرے خطوط';
+      case 'tr':
+        return 'Ön Yazılarım';
       default:
         return 'My Cover Letters';
     }
@@ -903,6 +941,8 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
         return 'لم يتم العثور على CV. يرجى إنشاء CV جديد أولا.';
       case 'ur':
         return 'CV نہیں ملی۔ براہ کرم پہلے نئی CV بنائیں۔';
+      case 'tr':
+        return 'CV bulunamadı. Lütfen önce yeni bir CV oluşturun.';
       default:
         return 'No CV found. Please create one first.';
     }
@@ -1025,13 +1065,15 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
                             final provider =
                                 context.read<LanguageProvider>();
                             final currentVoiceMode = provider.voiceMode;
-                            // Switching TO English always forces the
-                            // educated interface; switching between
+                            // Switching TO English or Turkish always
+                            // forces the educated interface (both are
+                            // text-only, without voice); switching between
                             // Pashto/Dari leaves voiceMode untouched -
                             // that was set explicitly on the education
                             // screen.
-                            final voiceMode =
-                                newLang == 'en' ? false : currentVoiceMode;
+                            final voiceMode = newLang == 'en' || newLang == 'tr'
+                                ? false
+                                : currentVoiceMode;
                             final prefs =
                                 await SharedPreferences.getInstance();
                             await prefs.setBool('voice_mode', voiceMode);
@@ -1854,6 +1896,8 @@ class _MyCvScreenState extends State<_MyCvScreen> {
         return 'CV الخاص بي';
       case 'ur':
         return 'میری CV';
+      case 'tr':
+        return 'CV\'m';
       default:
         return 'My CV';
     }
@@ -1869,6 +1913,8 @@ class _MyCvScreenState extends State<_MyCvScreen> {
         return 'CV العمل';
       case 'ur':
         return 'نوکری کی CV';
+      case 'tr':
+        return 'İş CV\'si';
       default:
         return 'Job CV';
     }
@@ -1884,6 +1930,8 @@ class _MyCvScreenState extends State<_MyCvScreen> {
         return 'CV Ausbildung';
       case 'ur':
         return 'CV Ausbildung';
+      case 'tr':
+        return 'Ausbildung CV';
       default:
         return 'Ausbildung CV';
     }

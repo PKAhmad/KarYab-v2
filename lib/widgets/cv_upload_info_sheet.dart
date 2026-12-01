@@ -63,6 +63,8 @@ class _CvUploadInfoSheetState extends State<CvUploadInfoSheet> {
         return 'بعض التفاصيل لرسالة التغطية';
       case 'ur':
         return 'درخواست کے خط کے لیے چند تفصیلات';
+      case 'tr':
+        return 'Ön yazınız için birkaç bilgi';
       default:
         return 'A few details for your cover letter';
     }
@@ -78,6 +80,8 @@ class _CvUploadInfoSheetState extends State<CvUploadInfoSheet> {
         return 'الاسم الكامل';
       case 'ur':
         return 'پورا نام';
+      case 'tr':
+        return 'Tam Adınız';
       default:
         return 'Full Name';
     }
@@ -93,6 +97,8 @@ class _CvUploadInfoSheetState extends State<CvUploadInfoSheet> {
         return 'الهاتف';
       case 'ur':
         return 'فون';
+      case 'tr':
+        return 'Telefon';
       default:
         return 'Phone';
     }
@@ -108,6 +114,8 @@ class _CvUploadInfoSheetState extends State<CvUploadInfoSheet> {
         return 'البريد الإلكتروني';
       case 'ur':
         return 'ای میل';
+      case 'tr':
+        return 'E-posta';
       default:
         return 'Email';
     }
@@ -123,6 +131,8 @@ class _CvUploadInfoSheetState extends State<CvUploadInfoSheet> {
         return 'حفظ ومتابعة';
       case 'ur':
         return 'محفوظ کریں اور آگے بڑھیں';
+      case 'tr':
+        return 'Kaydedin ve Devam Edin';
       default:
         return 'Save & Continue';
     }
@@ -138,6 +148,8 @@ class _CvUploadInfoSheetState extends State<CvUploadInfoSheet> {
         return 'إلغاء';
       case 'ur':
         return 'منسوخ کریں';
+      case 'tr':
+        return 'İptal Edin';
       default:
         return 'Cancel';
     }
@@ -158,6 +170,8 @@ class _CvUploadInfoSheetState extends State<CvUploadInfoSheet> {
                       ? 'يرجى إدخال الاسم ورقم الهاتف'
                       : widget.language == 'ur'
                           ? 'براہ کرم اپنا نام اور فون نمبر درج کریں'
+                      : widget.language == 'tr'
+                          ? 'Lütfen adınızı ve telefon numaranızı girin'
                           : 'Please enter your name and phone number',
         ),
         backgroundColor: _navy,

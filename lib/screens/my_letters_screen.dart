@@ -71,6 +71,8 @@ class _MyLettersScreenState extends State<MyLettersScreen> {
             return 'رسائلي';
           case 'ur':
             return 'میرے خطوط';
+          case 'tr':
+            return 'Mektuplarım';
           default:
             return 'My Letters';
         }
@@ -84,6 +86,8 @@ class _MyLettersScreenState extends State<MyLettersScreen> {
             return 'آخر تحديث';
           case 'ur':
             return 'آخری تبدیلی';
+          case 'tr':
+            return 'Son güncelleme';
           default:
             return 'Updated';
         }
@@ -97,6 +101,8 @@ class _MyLettersScreenState extends State<MyLettersScreen> {
             return 'فتح';
           case 'ur':
             return 'کھولیں';
+          case 'tr':
+            return 'Açın';
           default:
             return 'Open';
         }
@@ -110,6 +116,8 @@ class _MyLettersScreenState extends State<MyLettersScreen> {
             return 'عمل نسخة';
           case 'ur':
             return 'نقل بنائیں';
+          case 'tr':
+            return 'Kopya Oluşturun';
           default:
             return 'Make a copy';
         }
@@ -123,6 +131,8 @@ class _MyLettersScreenState extends State<MyLettersScreen> {
             return 'تغيير الاسم';
           case 'ur':
             return 'نام بدلیں';
+          case 'tr':
+            return 'Yeniden Adlandırın';
           default:
             return 'Rename';
         }
@@ -136,6 +146,8 @@ class _MyLettersScreenState extends State<MyLettersScreen> {
             return 'حذف';
           case 'ur':
             return 'حذف کریں';
+          case 'tr':
+            return 'Silin';
           default:
             return 'Delete';
         }
@@ -149,6 +161,8 @@ class _MyLettersScreenState extends State<MyLettersScreen> {
             return 'هل تريد حذف هذه الرسالة؟ لا يمكن التراجع عن هذا.';
           case 'ur':
             return 'یہ خط حذف کر دیں؟ یہ عمل واپس نہیں ہو سکتا۔';
+          case 'tr':
+            return 'Bu mektup silinsin mi? Bu işlem geri alınamaz.';
           default:
             return 'Delete this letter? This cannot be undone.';
         }
@@ -162,6 +176,8 @@ class _MyLettersScreenState extends State<MyLettersScreen> {
             return 'إلغاء';
           case 'ur':
             return 'منسوخ کریں';
+          case 'tr':
+            return 'İptal Edin';
           default:
             return 'Cancel';
         }
@@ -175,6 +191,8 @@ class _MyLettersScreenState extends State<MyLettersScreen> {
             return 'حفظ';
           case 'ur':
             return 'محفوظ کریں';
+          case 'tr':
+            return 'Kaydedin';
           default:
             return 'Save';
         }
@@ -188,6 +206,8 @@ class _MyLettersScreenState extends State<MyLettersScreen> {
             return 'رسالة جديدة';
           case 'ur':
             return 'نیا خط';
+          case 'tr':
+            return 'Yeni Mektup';
           default:
             return 'New letter';
         }
@@ -201,6 +221,8 @@ class _MyLettersScreenState extends State<MyLettersScreen> {
             return 'لا توجد رسالة بعد. اصنع أول رسالة لك.';
           case 'ur':
             return 'ابھی کوئی خط نہیں ہے۔ اپنا پہلا کور لیٹر بنائیں۔';
+          case 'tr':
+            return 'Henüz mektup yok. İlk ön yazınızı oluşturun.';
           default:
             return 'No letters yet. Create your first cover letter.';
         }
@@ -214,6 +236,8 @@ class _MyLettersScreenState extends State<MyLettersScreen> {
             return 'نسخة قديمة';
           case 'ur':
             return 'پرانا ورژن';
+          case 'tr':
+            return 'Eski sürüm';
           default:
             return 'Old version';
         }
@@ -227,6 +251,8 @@ class _MyLettersScreenState extends State<MyLettersScreen> {
             return 'تم صنع هذه الرسالة في النسخة القديمة. لا يمكن فتح نصها هنا.';
           case 'ur':
             return 'یہ خط پرانے ورژن میں بنایا گیا تھا۔ اس کا متن یہاں نہیں کھل سکتا۔';
+          case 'tr':
+            return 'Bu mektup eski sürümde oluşturuldu. Metni burada açılamaz.';
           default:
             return 'This letter was created in the old version. Its text cannot be opened here.';
         }
@@ -240,6 +266,8 @@ class _MyLettersScreenState extends State<MyLettersScreen> {
             return 'اصنع رسالة جديدة بدلا منها';
           case 'ur':
             return 'اس کی جگہ نیا خط بنائیں';
+          case 'tr':
+            return 'Bunun yerine yeni bir mektup oluşturun';
           default:
             return 'Create a new letter instead';
         }
@@ -253,6 +281,8 @@ class _MyLettersScreenState extends State<MyLettersScreen> {
             return ' نسخة';
           case 'ur':
             return ' نقل';
+          case 'tr':
+            return ' kopya';
           default:
             return ' copy';
         }
@@ -266,6 +296,8 @@ class _MyLettersScreenState extends State<MyLettersScreen> {
             return 'لا توجد شركة بعد';
           case 'ur':
             return 'ابھی کوئی کمپنی نہیں';
+          case 'tr':
+            return 'Henüz şirket yok';
           default:
             return 'No company yet';
         }

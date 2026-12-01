@@ -9,7 +9,7 @@
 class WorkPermitStrings {
   const WorkPermitStrings._();
 
-  static String _s(String lang, String en, String de, String ps, String fa, String ar, String ur) {
+  static String _s(String lang, String en, String de, String ps, String fa, String ar, String ur, String tr) {
     switch (lang) {
       case 'en':
         return en;
@@ -21,6 +21,8 @@ class WorkPermitStrings {
         return ar;
       case 'ur':
         return ur;
+      case 'tr':
+        return tr;
       case 'de':
       default:
         return de;
@@ -36,6 +38,7 @@ class WorkPermitStrings {
         'نامه اجازه کار',
         'رسالة تصريح العمل',
         'کام کی اجازت کا خط',
+        'Çalışma izni mektubu',
       );
 
   /// What this letter is and who decides. Shown at the top of the flow.
@@ -74,6 +77,12 @@ class WorkPermitStrings {
             'چاہیے۔ یہ خط دفتر سے اسی اجازت کی درخواست کرتا ہے۔ KarYab '
             'یہ خط آپ کے لیے نہیں بھیجتا۔ آپ اسے پڑھتے ہیں، اپنا ڈیٹا '
             'دیکھتے ہیں اور خود بھیجتے ہیں۔',
+        'Bir iş veya Ausbildung teklifiniz varsa, ancak oturma izniniz '
+            'henüz çalışmanıza izin vermiyorsa, önce Ausländerbehörde '
+            '(yabancılar dairesi) onay vermelidir. Bu mektup, daireden bu '
+            'izni ister. KarYab mektubu sizin yerinize göndermez. Mektubu siz '
+            'okursunuz, verilerinizi kontrol edersiniz ve kendiniz '
+            'gönderirsiniz.',
       );
 
   static String yourDataTitle(String lang) => _s(
@@ -84,6 +93,7 @@ class WorkPermitStrings {
         'اطلاعات شما (از پروفایل شما)',
         'بياناتك (من ملفك)',
         'آپ کا ڈیٹا (آپ کے پروفائل سے)',
+        'Verileriniz (profilinizden)',
       );
 
   static String needProfile(String lang) => _s(
@@ -99,6 +109,8 @@ class WorkPermitStrings {
         'يرجى حفظ اسمك وعنوانك وتاريخ ميلادك في ملفك '
             'أولا. الرسالة تحتاج إلى هذه البيانات.',
         'براہ کرم پہلے اپنا نام، پتہ اور تاریخ پیدائش اپنے پروفائل میں محفوظ کریں۔ خط کو ان کی ضرورت ہے۔',
+        'Lütfen önce adınızı, adresinizi ve doğum tarihinizi profilinize '
+            'kaydedin. Mektubun bunlara ihtiyacı var.',
       );
 
   static String authorityName(String lang) => _s(
@@ -109,6 +121,7 @@ class WorkPermitStrings {
         'نام اداره',
         'اسم المكتب',
         'دفتر کا نام',
+        'Dairenin adı',
       );
 
   static String authorityNameHint(String lang) => _s(
@@ -119,6 +132,7 @@ class WorkPermitStrings {
         'برای مثال: Ausländerbehörde Berlin',
         'على سبيل المثال: Ausländerbehörde Berlin',
         'مثال: Ausländerbehörde Berlin',
+        'Örneğin: Ausländerbehörde Berlin',
       );
 
   static String authorityCity(String lang) => _s(
@@ -129,6 +143,7 @@ class WorkPermitStrings {
         'شهر اداره',
         'مدينة المكتب',
         'دفتر کا شہر',
+        'Dairenin şehri',
       );
 
   static String savedOffer(String lang) => _s(
@@ -139,6 +154,7 @@ class WorkPermitStrings {
         'استفاده از کار یا درخواست ذخیره شده (اختیاری)',
         'استخدام وظيفة أو طلب محفوظ (اختياري)',
         'محفوظ شدہ نوکری یا درخواست استعمال کریں (اختیاری)',
+        'Kaydedilen bir işi veya başvuruyu kullanın (isteğe bağlı)',
       );
 
   static String enterManually(String lang) => _s(
@@ -149,6 +165,7 @@ class WorkPermitStrings {
         'خودم وارد می‌کنم',
         'سأدخله بنفسي',
         'میں خود لکھوں گا',
+        'Kendim girerim',
       );
 
   static String jobTitle(String lang) => _s(
@@ -159,6 +176,7 @@ class WorkPermitStrings {
         'عنوان شغل یا حرفه آموزشی',
         'المسمى الوظيفي أو مهنة Ausbildung',
         'نوکری کا عنوان یا Ausbildung کا پیشہ',
+        'İş unvanı veya Ausbildung mesleği',
       );
 
   static String company(String lang) => _s(
@@ -169,6 +187,7 @@ class WorkPermitStrings {
         'شرکت',
         'الشركة',
         'کمپنی',
+        'Şirket',
       );
 
   static String isAusbildung(String lang) => _s(
@@ -179,6 +198,7 @@ class WorkPermitStrings {
         'این یک جای آموزشی (Ausbildung) است',
         'هذا مكان Ausbildung',
         'یہ ایک Ausbildung کی جگہ ہے',
+        'Bu bir Ausbildung yeridir',
       );
 
   static String startDate(String lang) => _s(
@@ -189,6 +209,7 @@ class WorkPermitStrings {
         'تاریخ شروع مورد نظر',
         'تاريخ البدء المطلوب',
         'شروع کرنے کی مطلوبہ تاریخ',
+        'Planlanan başlangıç tarihi',
       );
 
   static String pickDate(String lang) => _s(
@@ -199,6 +220,7 @@ class WorkPermitStrings {
         'انتخاب تاریخ',
         'اختيار التاريخ',
         'تاریخ منتخب کریں',
+        'Tarih seçin',
       );
 
   static String letterTitle(String lang) => _s(
@@ -209,6 +231,7 @@ class WorkPermitStrings {
         'نامه شما (به آلمانی)',
         'رسالتك (بالألمانية)',
         'آپ کا خط (جرمن میں)',
+        'Mektubunuz (Almanca)',
       );
 
   static String explanationTitle(String lang) => _s(
@@ -219,6 +242,7 @@ class WorkPermitStrings {
         'در این نامه چه نوشته شده است',
         'ما هو مكتوب في هذه الرسالة',
         'اس خط میں کیا لکھا ہے',
+        'Bu mektupta ne yazıyor',
       );
 
   static String listen(String lang) => _s(
@@ -229,6 +253,7 @@ class WorkPermitStrings {
         'گوش دادن',
         'الاستماع',
         'سنیں',
+        'Dinleyin',
       );
 
   static String confirmRead(String lang) => _s(
@@ -242,6 +267,8 @@ class WorkPermitStrings {
         'لقد قرأت الرسالة والشرح وتحققت من أن '
             'بياناتي صحيحة.',
         'میں نے خط اور وضاحت پڑھ لی ہے اور دیکھ لیا ہے کہ میرا ڈیٹا درست ہے۔',
+        'Mektubu ve açıklamayı okudum ve verilerimin doğru olduğunu '
+            'kontrol ettim.',
       );
 
   static String sendShare(String lang) => _s(
@@ -252,6 +279,7 @@ class WorkPermitStrings {
         'نامه را بفرستید یا به اشتراک بگذارید',
         'إرسال الرسالة أو مشاركتها',
         'خط بھیجیں یا شیئر کریں',
+        'Mektubu gönderin veya paylaşın',
       );
 
   static String openInEmail(String lang) => _s(
@@ -262,6 +290,7 @@ class WorkPermitStrings {
         'باز کردن در برنامه ایمیل',
         'الفتح في تطبيق البريد الإلكتروني',
         'ای میل ایپ میں کھولیں',
+        'E-posta uygulamasında açın',
       );
 
   static String savePdf(String lang) => _s(
@@ -272,6 +301,7 @@ class WorkPermitStrings {
         'ذخیره به صورت PDF',
         'الحفظ كملف PDF',
         'PDF کے طور پر محفوظ کریں',
+        'PDF olarak kaydedin',
       );
 
   static String savedNote(String lang) => _s(
@@ -282,6 +312,7 @@ class WorkPermitStrings {
         'یک نسخه نزد نامه‌های شما ذخیره شد.',
         'تم حفظ نسخة مع رسائلك.',
         'ایک کاپی آپ کے خطوط کے ساتھ محفوظ ہو گئی ہے۔',
+        'Bir kopyası mektuplarınızın yanında kaydedildi.',
       );
 
   static String pdfSaved(String lang) => _s(
@@ -292,6 +323,7 @@ class WorkPermitStrings {
         'PDF در دانلودها ذخیره شد.',
         'تم حفظ PDF في التنزيلات.',
         'PDF ڈاؤن لوڈز میں محفوظ ہو گئی۔',
+        'PDF, İndirilenler klasörüne kaydedildi.',
       );
 
   static String fillFirst(String lang) => _s(
@@ -305,5 +337,6 @@ class WorkPermitStrings {
         'يرجى ملء المكتب والشركة والوظيفة وتاريخ '
             'البدء أولا.',
         'براہ کرم پہلے دفتر، کمپنی، نوکری اور شروع کی تاریخ بھریں۔',
+        'Lütfen önce daireyi, şirketi, işi ve başlangıç tarihini doldurun.',
       );
 }

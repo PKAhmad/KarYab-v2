@@ -452,6 +452,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       case 'fa': return 'لطفاً همه فیلدهای ضروری را پر کنید';
       case 'ar': return 'يرجى ملء جميع الحقول المطلوبة';
       case 'ur': return 'براہ کرم تمام ضروری خانے بھریں';
+      case 'tr': return 'Lütfen gerekli tüm alanları doldurun';
       default:   return 'Please fill in all required fields';
     }
   }
@@ -464,6 +465,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       case 'fa': return 'شما نمی‌توانید بیشتر از ۵ مورد اضافه کنید';
       case 'ar': return 'لا يمكنك إضافة أكثر من 5 عناصر';
       case 'ur': return 'آپ 5 سے زیادہ شامل نہیں کر سکتے';
+      case 'tr': return '5\'ten fazla ekleyemezsiniz';
       default:   return "You can't add more than 5";
     }
   }
@@ -716,6 +718,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
                   : _lang == 'fa' ? 'کار و مهارت‌ها'
                   : _lang == 'ar' ? 'العمل والمهارات'
                   : _lang == 'ur' ? 'کام اور مہارتیں'
+                  : _lang == 'tr' ? 'İş ve Beceriler'
                   : 'Work & Skills',
               textAlign: TextAlign.center,
               style: const TextStyle(
@@ -809,11 +812,13 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
         : _lang == 'fa' ? 'کار و مهارت‌ها'
         : _lang == 'ar' ? 'عملك ومهاراتك'
         : _lang == 'ur' ? 'آپ کا کام اور آپ کی مہارتیں'
+        : _lang == 'tr' ? 'İşiniz ve Becerileriniz'
         : 'Work & Skills';
     final subtitle = _lang == 'ps' ? 'لاندې خپل معلومات ډک کړئ'
         : _lang == 'fa' ? 'جزئیات خود را در زیر پر کنید'
         : _lang == 'ar' ? 'املأ بياناتك في الأسفل'
         : _lang == 'ur' ? 'نیچے اپنی تفصیلات بھریں'
+        : _lang == 'tr' ? 'Bilgilerinizi aşağıya doldurun'
         : 'Fill in your details below';
 
     // Phase 3 wizard: progress header + Preview on every step, one
@@ -909,6 +914,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
               : _lang == 'fa' ? '۸. چه مهارت‌هایی دارید؟'
               : _lang == 'ar' ? '8. ما هي المهارات التي لديك؟'
               : _lang == 'ur' ? '8. آپ کے پاس کون سی مہارتیں ہیں؟'
+              : _lang == 'tr' ? '8. Hangi becerilere sahipsiniz?'
               : '8. What skills do you have?',
           isRtl: _isRtl, showSpeaker: _showSpeaker,
           onSpeak: () => _snackSpeak(
@@ -925,6 +931,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
               : _lang == 'fa' ? '۹. آیا قبلاً کار کرده‌اید؟'
               : _lang == 'ar' ? '9. هل عملت من قبل؟'
               : _lang == 'ur' ? '9. کیا آپ نے پہلے کام کیا ہے؟'
+              : _lang == 'tr' ? '9. Daha önce çalıştınız mı?'
               : '9. Have you worked before?',
           isRtl: _isRtl, showSpeaker: _showSpeaker,
           onSpeak: () => _snackSpeak(
@@ -947,6 +954,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
                 : _lang == 'fa' ? 'چه نوع کاری قبلاً کرده‌اید؟'
                 : _lang == 'ar' ? 'ما نوع العمل الذي عملته من قبل؟'
                 : _lang == 'ur' ? 'آپ نے پہلے کس قسم کا کام کیا ہے؟'
+                : _lang == 'tr' ? 'Daha önce ne tür bir iş yaptınız?'
                 : 'What type of work?',
             isRtl: _isRtl, showSpeaker: _showSpeaker,
             onSpeak: () => _snackSpeak(
@@ -967,6 +975,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
                 : _lang == 'fa' ? 'قبلاً کجا کار کرده‌اید؟'
                 : _lang == 'ar' ? 'أين عملت من قبل؟'
                 : _lang == 'ur' ? 'آپ نے پہلے کہاں کام کیا ہے؟'
+                : _lang == 'tr' ? 'Daha önce nerede çalıştınız?'
                 : 'Where have you worked before?',
             isRtl: _isRtl, showSpeaker: _showSpeaker,
             onSpeak: () => _snackSpeak(
@@ -984,6 +993,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
               : _lang == 'fa' ? '۱۰. آیا می‌توانید با ابزار کار کنید؟'
               : _lang == 'ar' ? '10. هل تستطيع العمل بالأدوات أو الآلات؟'
               : _lang == 'ur' ? '10. کیا آپ اوزار یا مشینوں سے کام کر سکتے ہیں؟'
+              : _lang == 'tr' ? '10. Alet veya makinelerle çalışabilir misiniz?'
               : '10. Can you use tools or machines?',
           isRtl: _isRtl, showSpeaker: _showSpeaker,
           onSpeak: () => _snackSpeak(
@@ -1008,6 +1018,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
               : _lang == 'fa' ? '۱۱. آیا گواهینامه رانندگی دارید؟'
               : _lang == 'ar' ? '11. هل لديك رخصة قيادة؟'
               : _lang == 'ur' ? '11. کیا آپ کے پاس ڈرائیونگ لائسنس ہے؟'
+              : _lang == 'tr' ? '11. Ehliyetiniz var mı?'
               : '11. Do you have a driving license?',
           isRtl: _isRtl, showSpeaker: _showSpeaker,
           onSpeak: () => _snackSpeak(
@@ -1025,6 +1036,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
               : _lang == 'fa' ? '۱۲. چه زبان‌هایی صحبت می‌کنید؟'
               : _lang == 'ar' ? '12. ما هي اللغات التي تتحدثها؟'
               : _lang == 'ur' ? '12. آپ کون سی زبانیں بولتے ہیں؟'
+              : _lang == 'tr' ? '12. Hangi dilleri konuşuyorsunuz?'
               : '12. Which languages do you speak?',
           isRtl: _isRtl, showSpeaker: _showSpeaker,
           onSpeak: () => _snackSpeak(
@@ -1041,6 +1053,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
               : _lang == 'fa' ? '۱۳. چه زمانی می‌توانید کار کنید؟'
               : _lang == 'ar' ? '13. متى تستطيع أن تعمل؟'
               : _lang == 'ur' ? '13. آپ کب کام کر سکتے ہیں؟'
+              : _lang == 'tr' ? '13. Ne zaman çalışabilirsiniz?'
               : '13. When can you work?',
           isRtl: _isRtl, showSpeaker: _showSpeaker,
           onSpeak: () => _snackSpeak(
@@ -1059,6 +1072,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
               : _lang == 'fa' ? '۱۴. چه زمانی می‌توانید شروع کنید؟'
               : _lang == 'ar' ? '14. متى تستطيع أن تبدأ؟'
               : _lang == 'ur' ? '14. آپ کب شروع کر سکتے ہیں؟'
+              : _lang == 'tr' ? '14. Ne zaman başlayabilirsiniz?'
               : '14. When can you start?',
           isRtl: _isRtl, showSpeaker: _showSpeaker,
           onSpeak: () => _snackSpeak(
@@ -1086,6 +1100,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
               : _lang == 'fa' ? 'بالاترین سطح تحصیلات شما'
               : _lang == 'ar' ? 'أعلى مستوى تعليمي لديك'
               : _lang == 'ur' ? 'آپ کی سب سے اعلی تعلیمی سطح'
+              : _lang == 'tr' ? 'En yüksek eğitim seviyeniz'
               : 'Your highest education level',
           isRtl: _isRtl, showSpeaker: false, onSpeak: () {},
           child: _educationPicker(),
@@ -1142,6 +1157,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
               : _lang == 'fa' ? '۹. مهارت‌های شما'
               : _lang == 'ar' ? '9. مهاراتك'
               : _lang == 'ur' ? '9. آپ کی مہارتیں'
+              : _lang == 'tr' ? '9. Becerileriniz'
               : '9. Your skills',
           isRtl: _isRtl, showSpeaker: false, onSpeak: () {},
           child: _skillsEducated(),
@@ -1156,6 +1172,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
               : _lang == 'fa' ? '۱۰. تجربه کاری'
               : _lang == 'ar' ? '10. الخبرة العملية'
               : _lang == 'ur' ? '10. کام کا تجربہ'
+              : _lang == 'tr' ? '10. İş deneyimi'
               : '10. Work experience',
           isRtl: _isRtl, showSpeaker: false, onSpeak: () {},
           child: Column(
@@ -1189,6 +1206,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
                 : _lang == 'fa' ? 'نوع کار قبلاً انجام شده'
                 : _lang == 'ar' ? 'نوع العمل الذي عملته من قبل'
                 : _lang == 'ur' ? 'پہلے کیے گئے کام کی قسم'
+                : _lang == 'tr' ? 'Daha önce yapılan işin türü'
                 : 'Type of work',
             isRtl: _isRtl, showSpeaker: false, onSpeak: () {},
             child: Column(
@@ -1220,6 +1238,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
                 : _lang == 'fa' ? 'قبلاً کجا کار کرده‌اید؟'
                 : _lang == 'ar' ? 'أين عملت من قبل؟'
                 : _lang == 'ur' ? 'آپ نے پہلے کہاں کام کیا ہے؟'
+                : _lang == 'tr' ? 'Daha önce nerede çalıştınız?'
                 : 'Where have you worked before?',
             isRtl: _isRtl, showSpeaker: false, onSpeak: () {},
             child: _jobEntriesEducated(),
@@ -1234,6 +1253,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
               : _lang == 'fa' ? '۱۱. کار با ابزار'
               : _lang == 'ar' ? '11. العمل بالأدوات'
               : _lang == 'ur' ? '11. اوزار سے کام'
+              : _lang == 'tr' ? '11. Alet deneyimi'
               : '11. Tool experience',
           isRtl: _isRtl, showSpeaker: false, onSpeak: () {},
           child: Column(
@@ -1271,6 +1291,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
               : _lang == 'fa' ? '۱۲. گواهینامه رانندگی'
               : _lang == 'ar' ? '12. رخصة القيادة'
               : _lang == 'ur' ? '12. ڈرائیونگ لائسنس'
+              : _lang == 'tr' ? '12. Ehliyet'
               : '12. Driving license',
           isRtl: _isRtl, showSpeaker: false, onSpeak: () {},
           child: _chipChoices(_licenseOptions(), _drivingLicense,
@@ -1285,6 +1306,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
               : _lang == 'fa' ? '۱۳. زبان‌ها'
               : _lang == 'ar' ? '13. اللغات'
               : _lang == 'ur' ? '13. زبانیں'
+              : _lang == 'tr' ? '13. Diller'
               : '13. Languages',
           isRtl: _isRtl, showSpeaker: false, onSpeak: () {},
           child: _languageProficiencyEducated(),
@@ -1298,6 +1320,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
               : _lang == 'fa' ? '۱۴. چی رقم کار می‌خواهید؟'
               : _lang == 'ar' ? '14. ما نوع العمل الذي تريده؟'
               : _lang == 'ur' ? '14. آپ کس قسم کا کام چاہتے ہیں؟'
+              : _lang == 'tr' ? '14. Ne tür bir iş istiyorsunuz?'
               : '14. Availability',
           isRtl: _isRtl, showSpeaker: false, onSpeak: () {},
           child: _chipChoices(_availOptions(), _availability,
@@ -1310,6 +1333,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
               : _lang == 'fa' ? '۱۵. چه وقت کار نو می‌خواهید شروع کنید؟'
               : _lang == 'ar' ? '15. متى تريد أن تبدأ العمل الجديد؟'
               : _lang == 'ur' ? '15. آپ نیا کام کب شروع کرنا چاہتے ہیں؟'
+              : _lang == 'tr' ? '15. Yeni işe ne zaman başlamak istiyorsunuz?'
               : '15. Start date',
           isRtl: _isRtl, showSpeaker: false, onSpeak: () {},
           child: _chipChoices(_startOptions(), _startDate,
@@ -1322,6 +1346,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
               : _lang == 'fa' ? '۱۵. آیا کسی هست که کار شما را تأیید کند؟'
               : _lang == 'ar' ? '15. هل يوجد شخص يستطيع تأكيد عملك السابق؟'
               : _lang == 'ur' ? '15. کیا کوئی شخص ہے جو آپ کے پچھلے کام کی تصدیق کر سکے؟'
+              : _lang == 'tr' ? '15. Önceki işinizi doğrulayabilecek biri var mı?'
               : '16. Reference contact From Previous Job',
           isRtl: _isRtl, showSpeaker: false, onSpeak: () {},
           child: _referenceSection(),
@@ -1337,61 +1362,61 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
 
   List<_Opt> _workExpOptions() => [
     _Opt('more2', Icons.workspace_premium_rounded,
-        _lang == 'ps' ? 'هو، ۲+ کاله'        : _lang == 'fa' ? 'بله، ۲+ سال' : _lang == 'ar' ? 'نعم، 2+ سنة' : _lang == 'ur' ? 'جی ہاں، 2+ سال' : 'Yes, 2+ years',
+        _lang == 'ps' ? 'هو، ۲+ کاله'        : _lang == 'fa' ? 'بله، ۲+ سال' : _lang == 'ar' ? 'نعم، 2+ سنة' : _lang == 'ur' ? 'جی ہاں، 2+ سال' : _lang == 'tr' ? 'Evet, 2+ yıl' : 'Yes, 2+ years',
         'هو، دوه کاله یا زیات کاری تجربه', 'نعم، خبرة عملية سنتين أو أكثر', 'جی ہاں، دو سال یا زیادہ کام کا تجربہ'),
     _Opt('less2', Icons.work_rounded,
-        _lang == 'ps' ? 'هو، لږ له ۲ کاله'   : _lang == 'fa' ? 'بله، کمتر از ۲ سال' : _lang == 'ar' ? 'نعم، أقل من 2 سنة' : _lang == 'ur' ? 'جی ہاں، 2 سال سے کم' : 'Yes, less than 2 years',
+        _lang == 'ps' ? 'هو، لږ له ۲ کاله'   : _lang == 'fa' ? 'بله، کمتر از ۲ سال' : _lang == 'ar' ? 'نعم، أقل من 2 سنة' : _lang == 'ur' ? 'جی ہاں، 2 سال سے کم' : _lang == 'tr' ? 'Evet, 2 yıldan az' : 'Yes, less than 2 years',
         'هو، یو کال یا زیات کاری تجربه', 'نعم، خبرة عملية سنة واحدة أو أكثر', 'جی ہاں، ایک سال یا زیادہ کام کا تجربہ'),
     _Opt('small', Icons.handyman_rounded,
-        _lang == 'ps' ? 'یوازې وړوکي کارونه' : _lang == 'fa' ? 'فقط کارهای کوچک' : _lang == 'ar' ? 'أعمال صغيرة فقط' : _lang == 'ur' ? 'صرف چھوٹے کام' : 'Small jobs only',
+        _lang == 'ps' ? 'یوازې وړوکي کارونه' : _lang == 'fa' ? 'فقط کارهای کوچک' : _lang == 'ar' ? 'أعمال صغيرة فقط' : _lang == 'ur' ? 'صرف چھوٹے کام' : _lang == 'tr' ? 'Sadece küçük işler' : 'Small jobs only',
         'یوازې وړې دندې', 'أعمال صغيرة فقط', 'صرف چھوٹے کام'),
     _Opt('never', Icons.block_rounded,
-        _lang == 'ps' ? 'هیڅکله نه دی'       : _lang == 'fa' ? 'هرگز کار نکرده‌ام' : _lang == 'ar' ? 'لم أعمل أبدا' : _lang == 'ur' ? 'کبھی کام نہیں کیا' : 'Never worked',
+        _lang == 'ps' ? 'هیڅکله نه دی'       : _lang == 'fa' ? 'هرگز کار نکرده‌ام' : _lang == 'ar' ? 'لم أعمل أبدا' : _lang == 'ur' ? 'کبھی کام نہیں کیا' : _lang == 'tr' ? 'Hiç çalışmadım' : 'Never worked',
         'هیڅکله کار نه دی کړی', 'لم أعمل أبدا', 'کبھی کام نہیں کیا'),
   ];
 
   List<_Opt> _workTypeOptions() => [
     _Opt('construction', Icons.construction_rounded,
-        _lang == 'ps' ? 'جوړونه'    : _lang == 'fa' ? 'ساخت‌وساز' : _lang == 'ar' ? 'البناء' : _lang == 'ur' ? 'تعمیرات' : 'Construction',
+        _lang == 'ps' ? 'جوړونه'    : _lang == 'fa' ? 'ساخت‌وساز' : _lang == 'ar' ? 'البناء' : _lang == 'ur' ? 'تعمیرات' : _lang == 'tr' ? 'İnşaat' : 'Construction',
         'ساختمانی کار', 'عمل البناء', 'تعمیراتی کام'),
     _Opt('cleaning',     Icons.cleaning_services_rounded,
-        _lang == 'ps' ? 'پاکوالی'   : _lang == 'fa' ? 'نظافت' : _lang == 'ar' ? 'التنظيف' : _lang == 'ur' ? 'صفائی' : 'Cleaning',
+        _lang == 'ps' ? 'پاکوالی'   : _lang == 'fa' ? 'نظافت' : _lang == 'ar' ? 'التنظيف' : _lang == 'ur' ? 'صفائی' : _lang == 'tr' ? 'Temizlik' : 'Cleaning',
         'پاک کاری', 'عمل التنظيف', 'صفائی کا کام'),
     _Opt('kitchen',      Icons.restaurant_rounded,
-        _lang == 'ps' ? 'آشپزخانه'  : _lang == 'fa' ? 'آشپزخانه' : _lang == 'ar' ? 'المطبخ' : _lang == 'ur' ? 'باورچی خانہ' : 'Kitchen',
+        _lang == 'ps' ? 'آشپزخانه'  : _lang == 'fa' ? 'آشپزخانه' : _lang == 'ar' ? 'المطبخ' : _lang == 'ur' ? 'باورچی خانہ' : _lang == 'tr' ? 'Mutfak' : 'Kitchen',
         'پخلی یا اشپزی', 'الطبخ', 'کھانا پکانا'),
     _Opt('driving',      Icons.drive_eta_rounded,
-        _lang == 'ps' ? 'چلولو'     : _lang == 'fa' ? 'رانندگی' : _lang == 'ar' ? 'القيادة' : _lang == 'ur' ? 'ڈرائیونگ' : 'Driving',
+        _lang == 'ps' ? 'چلولو'     : _lang == 'fa' ? 'رانندگی' : _lang == 'ar' ? 'القيادة' : _lang == 'ur' ? 'ڈرائیونگ' : _lang == 'tr' ? 'Araç kullanma' : 'Driving',
         'موټر چلول', 'قيادة السيارة', 'گاڑی چلانا'),
   ];
 
   List<_Opt> _toolsOptions() => [
     _Opt('power_tools',   Icons.electrical_services_rounded,
-        _lang == 'ps' ? 'بریښنایي وسایل'     : _lang == 'fa' ? 'ابزار برقی' : _lang == 'ar' ? 'أدوات كهربائية' : _lang == 'ur' ? 'بجلی کے اوزار' : 'Power tools',
+        _lang == 'ps' ? 'بریښنایي وسایل'     : _lang == 'fa' ? 'ابزار برقی' : _lang == 'ar' ? 'أدوات كهربائية' : _lang == 'ur' ? 'بجلی کے اوزار' : _lang == 'tr' ? 'Elektrikli aletler' : 'Power tools',
         'بریښنایي یا برقي سامان آلات', 'أدوات كهربائية', 'بجلی کے اوزار'),
     _Opt('kitchen_equip', Icons.blender_rounded,
-        _lang == 'ps' ? 'د آشپزخانې وسایل'   : _lang == 'fa' ? 'لوازم آشپزخانه' : _lang == 'ar' ? 'أدوات المطبخ' : _lang == 'ur' ? 'باورچی خانے کے اوزار' : 'Kitchen equipment',
+        _lang == 'ps' ? 'د آشپزخانې وسایل'   : _lang == 'fa' ? 'لوازم آشپزخانه' : _lang == 'ar' ? 'أدوات المطبخ' : _lang == 'ur' ? 'باورچی خانے کے اوزار' : _lang == 'tr' ? 'Mutfak ekipmanları' : 'Kitchen equipment',
         'د اشپزخانی سامان آلات', 'أدوات المطبخ', 'باورچی خانے کے اوزار'),
     _Opt('tractor',       Icons.agriculture_rounded,
-        _lang == 'ps' ? 'ټراکټر / وسایط'     : _lang == 'fa' ? 'تراکتور / وسیله‌نقلیه' : _lang == 'ar' ? 'جرار / مركبات' : _lang == 'ur' ? 'ٹریکٹر / گاڑیاں' : 'Tractor/vehicles',
+        _lang == 'ps' ? 'ټراکټر / وسایط'     : _lang == 'fa' ? 'تراکتور / وسیله‌نقلیه' : _lang == 'ar' ? 'جرار / مركبات' : _lang == 'ur' ? 'ٹریکٹر / گاڑیاں' : _lang == 'tr' ? 'Traktör / araçlar' : 'Tractor/vehicles',
         'موټر یا ماشین', 'سيارة أو آلة', 'گاڑی یا مشین'),
     _Opt('no_tools',      Icons.do_not_disturb_rounded,
-        _lang == 'ps' ? 'هیڅ وسیله نه'       : _lang == 'fa' ? 'بدون ابزار' : _lang == 'ar' ? 'بدون أدوات' : _lang == 'ur' ? 'کوئی اوزار نہیں' : 'No tools',
+        _lang == 'ps' ? 'هیڅ وسیله نه'       : _lang == 'fa' ? 'بدون ابزار' : _lang == 'ar' ? 'بدون أدوات' : _lang == 'ur' ? 'کوئی اوزار نہیں' : _lang == 'tr' ? 'Alet yok' : 'No tools',
         'نه، وسیلې نه کاروم', 'لا، لا أستخدم أدوات', 'نہیں، میں اوزار استعمال نہیں کرتا'),
   ];
 
   List<_Opt> _licenseOptions() => [
     _Opt('german_license',  Icons.directions_car_rounded,
-        _lang == 'ps' ? 'جرمني جواز'         : _lang == 'fa' ? 'گواهینامه آلمان' : _lang == 'ar' ? 'رخصة ألمانية' : _lang == 'ur' ? 'جرمن لائسنس' : 'German license',
+        _lang == 'ps' ? 'جرمني جواز'         : _lang == 'fa' ? 'گواهینامه آلمان' : _lang == 'ar' ? 'رخصة ألمانية' : _lang == 'ur' ? 'جرمن لائسنس' : _lang == 'tr' ? 'Alman ehliyeti' : 'German license',
         'د جرمني لیسنس', 'رخصة القيادة الألمانية', 'جرمن ڈرائیونگ لائسنس'),
     _Opt('foreign_license', Icons.drive_eta_rounded,
-        _lang == 'ps' ? 'بهرني جواز'         : _lang == 'fa' ? 'گواهینامه خارجی' : _lang == 'ar' ? 'رخصة أجنبية' : _lang == 'ur' ? 'غیر ملکی لائسنس' : 'Foreign license',
+        _lang == 'ps' ? 'بهرني جواز'         : _lang == 'fa' ? 'گواهینامه خارجی' : _lang == 'ar' ? 'رخصة أجنبية' : _lang == 'ur' ? 'غیر ملکی لائسنس' : _lang == 'tr' ? 'Yabancı ehliyet' : 'Foreign license',
         'بهرنی لیسنس', 'رخصة قيادة أجنبية', 'غیر ملکی ڈرائیونگ لائسنس'),
     _Opt('want_license',    Icons.school_rounded,
-        _lang == 'ps' ? 'نه، خو غواړم زده کړم': _lang == 'fa' ? 'نه، می‌خواهم یاد بگیرم' : _lang == 'ar' ? 'لا، أريد أن أتعلم' : _lang == 'ur' ? 'نہیں، میں سیکھنا چاہتا ہوں' : 'No, want to learn',
+        _lang == 'ps' ? 'نه، خو غواړم زده کړم': _lang == 'fa' ? 'نه، می‌خواهم یاد بگیرم' : _lang == 'ar' ? 'لا، أريد أن أتعلم' : _lang == 'ur' ? 'نہیں، میں سیکھنا چاہتا ہوں' : _lang == 'tr' ? 'Hayır, öğrenmek istiyorum' : 'No, want to learn',
         'نه، خو زده کول غواړم', 'لا، لكن أريد أن أتعلم', 'نہیں، لیکن میں سیکھنا چاہتا ہوں'),
     _Opt('no_license',      Icons.block_rounded,
-        _lang == 'ps' ? 'نه لرم'             : _lang == 'fa' ? 'ندارم' : _lang == 'ar' ? 'ليس لدي' : _lang == 'ur' ? 'میرے پاس نہیں ہے' : 'No license',
+        _lang == 'ps' ? 'نه لرم'             : _lang == 'fa' ? 'ندارم' : _lang == 'ar' ? 'ليس لدي' : _lang == 'ur' ? 'میرے پاس نہیں ہے' : _lang == 'tr' ? 'Ehliyetim yok' : 'No license',
         'نه', 'لا', 'نہیں'),
   ];
 
@@ -1410,6 +1435,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
             : _lang == 'fa' ? 'فول تایم یعنی ۴۰ ساعت در ماه'
             : _lang == 'ar' ? 'دوام كامل يعني 40 ساعة'
             : _lang == 'ur' ? 'فل ٹائم یعنی 40 گھنٹے'
+            : _lang == 'tr' ? 'Tam zamanlı, yani 40 saat'
             : 'Full time',
         _lang == 'ps' ? 'فول سایټ یعنی څلوېښت ساعته' : null,
         _lang == 'ar' ? 'دوام كامل يعني 40 ساعة' : null,
@@ -1419,6 +1445,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
             : _lang == 'fa' ? 'تایل تایم یعنی کمتر از ۴۰ ساعت'
             : _lang == 'ar' ? 'دوام جزئي يعني أقل من 40 ساعة'
             : _lang == 'ur' ? 'پارٹ ٹائم یعنی 40 گھنٹے سے کم'
+            : _lang == 'tr' ? 'Yarı zamanlı, yani 40 saatten az'
             : 'Part time',
         _lang == 'ps' ? 'تایل سایټ یعنی له څلوېښت ساعتونو کم' : null,
         _lang == 'ar' ? 'دوام جزئي يعني أقل من 40 ساعة' : null,
@@ -1428,6 +1455,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
             : _lang == 'fa' ? 'مینی جاب یعنی کار با ساعت کم'
             : _lang == 'ar' ? 'Minijob يعني عمل بساعات قليلة'
             : _lang == 'ur' ? 'Minijob یعنی چند گھنٹوں کا کام'
+            : _lang == 'tr' ? 'Minijob, yani birkaç saatlik iş'
             : 'Minijob',
         _lang == 'ps' ? 'مینی جوب یعنی لږ ساعته کار' : null,
         _lang == 'ar' ? 'Minijob يعني عمل بساعات قليلة' : null,
@@ -1437,6 +1465,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
             : _lang == 'fa' ? 'زمستاگ او زونتاگ یعنی آخر هفته (شنبه و یکشنبه)'
             : _lang == 'ar' ? 'Samstag و Sonntag يعني نهاية الأسبوع (السبت والأحد)'
             : _lang == 'ur' ? 'Samstag اور Sonntag یعنی ہفتے کا اختتام (ہفتہ اور اتوار)'
+            : _lang == 'tr' ? 'Samstag ve Sonntag, yani hafta sonu (Cumartesi ve Pazar)'
             : 'Weekends',
         _lang == 'ps' ? 'زمستاګ او زونتاګ یعنی د اونۍ پای (شنبه او یکشنبه)' : null,
         _lang == 'ar' ? 'Samstag و Sonntag يعني نهاية الأسبوع (السبت والأحد)' : null,
@@ -1445,31 +1474,31 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
 
   List<_Opt> _startOptions() => [
     _Opt('immediately', Icons.bolt_rounded,
-        _lang == 'ps' ? 'سمدلاسه'    : _lang == 'fa' ? 'فوری' : _lang == 'ar' ? 'فورا' : _lang == 'ur' ? 'فورا' : 'Immediately',
+        _lang == 'ps' ? 'سمدلاسه'    : _lang == 'fa' ? 'فوری' : _lang == 'ar' ? 'فورا' : _lang == 'ur' ? 'فورا' : _lang == 'tr' ? 'Hemen' : 'Immediately',
         'کولی شم کار شروع کړم سمدستي', 'أستطيع أن أبدأ العمل فورا', 'میں فورا کام شروع کر سکتا ہوں'),
     _Opt('two_weeks',   Icons.event_rounded,
-        _lang == 'ps' ? '۲ اونۍ کې'  : _lang == 'fa' ? 'در ۲ هفته' : _lang == 'ar' ? 'خلال أسبوعين' : _lang == 'ur' ? '2 ہفتوں میں' : 'In 2 weeks',
+        _lang == 'ps' ? '۲ اونۍ کې'  : _lang == 'fa' ? 'در ۲ هفته' : _lang == 'ar' ? 'خلال أسبوعين' : _lang == 'ur' ? '2 ہفتوں میں' : _lang == 'tr' ? '2 hafta içinde' : 'In 2 weeks',
         'دوه اونۍ وروسته کولی شم کار شروع کړم', 'أستطيع أن أبدأ العمل بعد أسبوعين', 'میں دو ہفتوں کے بعد کام شروع کر سکتا ہوں'),
     _Opt('one_month',   Icons.calendar_month_rounded,
-        _lang == 'ps' ? '۱ میاشت کې' : _lang == 'fa' ? 'در ۱ ماه' : _lang == 'ar' ? 'خلال شهر واحد' : _lang == 'ur' ? '1 مہینے میں' : 'In 1 month',
+        _lang == 'ps' ? '۱ میاشت کې' : _lang == 'fa' ? 'در ۱ ماه' : _lang == 'ar' ? 'خلال شهر واحد' : _lang == 'ur' ? '1 مہینے میں' : _lang == 'tr' ? '1 ay içinde' : 'In 1 month',
         'یو میاشت وروسته کولی شم کار شروع کړم', 'أستطيع أن أبدأ العمل بعد شهر واحد', 'میں ایک مہینے کے بعد کام شروع کر سکتا ہوں'),
     _Opt('unsure',      Icons.help_outline_rounded,
-        _lang == 'ps' ? 'ټاکلي نه دی': _lang == 'fa' ? 'مطمئن نیستم' : _lang == 'ar' ? 'لست متأكدا بعد' : _lang == 'ur' ? 'ابھی یقین نہیں ہے' : 'Not sure yet',
+        _lang == 'ps' ? 'ټاکلي نه دی': _lang == 'fa' ? 'مطمئن نیستم' : _lang == 'ar' ? 'لست متأكدا بعد' : _lang == 'ur' ? 'ابھی یقین نہیں ہے' : _lang == 'tr' ? 'Henüz emin değilim' : 'Not sure yet',
         'ډاډه نه یم', 'لست متأكدا', 'مجھے یقین نہیں ہے'),
   ];
 
   List<_Opt> _refOptions() => [
     _Opt('employer', Icons.business_rounded,
-        _lang == 'ps' ? 'پخواني کارفرما' : _lang == 'fa' ? 'کارفرمای سابق' : _lang == 'ar' ? 'صاحب العمل السابق' : _lang == 'ur' ? 'پچھلا آجر' : 'Former employer',
+        _lang == 'ps' ? 'پخواني کارفرما' : _lang == 'fa' ? 'کارفرمای سابق' : _lang == 'ar' ? 'صاحب العمل السابق' : _lang == 'ur' ? 'پچھلا آجر' : _lang == 'tr' ? 'Eski işveren' : 'Former employer',
         'پخوانی کار مشر نوم', 'اسم مدير عملي السابق', 'میرے پچھلے کام کے منتظم کا نام'),
     _Opt('leader',   Icons.record_voice_over_rounded,
-        _lang == 'ps' ? 'ملا / مشر'      : _lang == 'fa' ? 'رهبر / امام' : _lang == 'ar' ? 'قائد المجتمع / إمام' : _lang == 'ur' ? 'برادری کے رہنما / امام' : 'Community leader/Imam',
+        _lang == 'ps' ? 'ملا / مشر'      : _lang == 'fa' ? 'رهبر / امام' : _lang == 'ar' ? 'قائد المجتمع / إمام' : _lang == 'ur' ? 'برادری کے رہنما / امام' : _lang == 'tr' ? 'Topluluk lideri / İmam' : 'Community leader/Imam',
         'نوم ټولنیز مشر', 'اسم قائد المجتمع', 'برادری کے رہنما کا نام'),
     _Opt('neighbor', Icons.people_rounded,
-        _lang == 'ps' ? 'ګاونډی / دوست' : _lang == 'fa' ? 'همسایه / دوست' : _lang == 'ar' ? 'جار / صديق' : _lang == 'ur' ? 'پڑوسی / دوست' : 'Neighbor/friend',
+        _lang == 'ps' ? 'ګاونډی / دوست' : _lang == 'fa' ? 'همسایه / دوست' : _lang == 'ar' ? 'جار / صديق' : _lang == 'ur' ? 'پڑوسی / دوست' : _lang == 'tr' ? 'Komşu / arkadaş' : 'Neighbor/friend',
         'ګاونډی یا ملګری', 'جار أو صديق', 'پڑوسی یا دوست'),
     _Opt('no_ref',   Icons.person_off_rounded,
-        _lang == 'ps' ? 'مرجع نه لرم'   : _lang == 'fa' ? 'مرجعی ندارم' : _lang == 'ar' ? 'ليس لدي مرجع' : _lang == 'ur' ? 'میرے پاس کوئی حوالہ نہیں ہے' : 'No reference',
+        _lang == 'ps' ? 'مرجع نه لرم'   : _lang == 'fa' ? 'مرجعی ندارم' : _lang == 'ar' ? 'ليس لدي مرجع' : _lang == 'ur' ? 'میرے پاس کوئی حوالہ نہیں ہے' : _lang == 'tr' ? 'Referansım yok' : 'No reference',
         'په تیر کار کی هیڅوک نه پیژنم', 'لا أعرف أحدا من عملي السابق', 'میں اپنے پچھلے کام سے کسی کو نہیں جانتا'),
   ];
 
@@ -1490,6 +1519,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       case 'fa': return 'دیگر (خودتان بنویسید)';
       case 'ar': return 'أخرى (اكتب بنفسك)';
       case 'ur': return 'دیگر (خود لکھیں)';
+      case 'tr': return 'Diğer (kendiniz yazın)';
       default:   return 'Other / type your own';
     }
   }
@@ -1500,6 +1530,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       case 'fa': return 'اینجا بنویسید...';
       case 'ar': return 'اكتب هنا...';
       case 'ur': return 'یہاں لکھیں...';
+      case 'tr': return 'Buraya yazın...';
       default:   return 'Type your answer...';
     }
   }
@@ -1592,6 +1623,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       case 'fa': return 'محل مدرسه (شهر)';
       case 'ar': return 'مكان المدرسة (المدينة)';
       case 'ur': return 'اسکول کا مقام (شہر)';
+      case 'tr': return 'Okulun yeri (şehir)';
       default:   return 'School location (Ort der Schule)';
     }
   }
@@ -1602,6 +1634,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       case 'fa': return 'نام شهر را بنویسید';
       case 'ar': return 'اكتب اسم المدينة';
       case 'ur': return 'شہر کا نام لکھیں';
+      case 'tr': return 'Şehir adını yazın';
       default:   return 'Enter city name';
     }
   }
@@ -1612,18 +1645,19 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       case 'fa': return 'دوره تحصیل (از - تا)';
       case 'ar': return 'مدة الدراسة (من - إلى)';
       case 'ur': return 'تعلیم کی مدت (سے - تک)';
+      case 'tr': return 'Eğitim dönemi (başlangıç - bitiş)';
       default:   return 'Years attended (Zeitraum)';
     }
   }
 
   Widget _educationPicker() {
     const opts = [
-      ['primary',    'Primary school',         'ابتدایي',      'ابتدایی', 'الابتدائية', 'پرائمری اسکول'],
-      ['secondary',  'Secondary school',       'منځنۍ یا متوسط',        'راهنمایی', 'المتوسطة', 'مڈل اسکول'],
-      ['highschool', 'High school (Abitur)',   'لیسه',         'دبیرستان', 'الثانوية', 'ہائی اسکول (Abitur)'],
-      ['vocational', 'Vocational training',    'مسلکي روزنه یا اوسبلدونګ',  'آموزش حرفه‌ای', 'التدريب المهني أو Ausbildung', 'پیشہ ورانہ تربیت یا Ausbildung'],
-      ['university', 'University degree',      'پوهنتون',      'دانشگاه', 'الجامعة', 'یونیورسٹی'],
-      ['masters',    'Master / PhD',           'ماستري',       'کارشناسی ارشد', 'الماجستير', 'ماسٹر / PhD'],
+      ['primary',    'Primary school',         'ابتدایي',      'ابتدایی', 'الابتدائية', 'پرائمری اسکول', 'İlkokul'],
+      ['secondary',  'Secondary school',       'منځنۍ یا متوسط',        'راهنمایی', 'المتوسطة', 'مڈل اسکول', 'Ortaokul'],
+      ['highschool', 'High school (Abitur)',   'لیسه',         'دبیرستان', 'الثانوية', 'ہائی اسکول (Abitur)', 'Lise (Abitur)'],
+      ['vocational', 'Vocational training',    'مسلکي روزنه یا اوسبلدونګ',  'آموزش حرفه‌ای', 'التدريب المهني أو Ausbildung', 'پیشہ ورانہ تربیت یا Ausbildung', 'Mesleki eğitim veya Ausbildung'],
+      ['university', 'University degree',      'پوهنتون',      'دانشگاه', 'الجامعة', 'یونیورسٹی', 'Üniversite diploması'],
+      ['masters',    'Master / PhD',           'ماستري',       'کارشناسی ارشد', 'الماجستير', 'ماسٹر / PhD', 'Yüksek lisans / Doktora'],
     ];
     final presetCodes = opts.map((o) => o[0]).toSet();
     final isCustom = _educationLevel != null && !presetCodes.contains(_educationLevel);
@@ -1634,7 +1668,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       spacing: 8,
       runSpacing: 8,
       children: opts.map((o) {
-        final lbl = _lang == 'ps' ? o[2] : _lang == 'fa' ? o[3] : _lang == 'ar' ? o[4] : _lang == 'ur' ? o[5] : o[1];
+        final lbl = _lang == 'ps' ? o[2] : _lang == 'fa' ? o[3] : _lang == 'ar' ? o[4] : _lang == 'ur' ? o[5] : _lang == 'tr' ? o[6] : o[1];
         final sel = _educationLevel == o[0];
         return GestureDetector(
           onTap: () => setState(() {
@@ -1704,6 +1738,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       case 'fa': return 'این از اطلاعات قبلی شما بارگذاری شده، می‌توانید ویرایش کنید';
       case 'ar': return 'تم تحميل هذا من معلوماتك السابقة، يمكنك تعديله';
       case 'ur': return 'یہ آپ کی پچھلی معلومات سے لیا گیا ہے، آپ اسے بدل سکتے ہیں';
+      case 'tr': return 'Diğer özgeçmişinizden yüklendi, gerekirse değiştirebilirsiniz';
       default:   return 'Loaded from your other CV, edit if needed';
     }
   }
@@ -1714,6 +1749,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       case 'fa': return 'مهارت‌های IT دیگر، با کاما جدا کنید';
       case 'ar': return 'مهارات IT أخرى، افصل بينها بفاصلة';
       case 'ur': return 'دیگر IT مہارتیں، کوما سے الگ کریں';
+      case 'tr': return 'Diğer IT becerileri, virgülle ayırın';
       default:   return 'Other IT skills, separated by commas';
     }
   }
@@ -1807,21 +1843,21 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
 
   Widget _skillGrid() {
     const skills = [
-      ('lifting',        Icons.fitness_center,         ['Heavy lifting',   'درانه شیان',       'حمل بار', 'حمل الأشياء الثقيلة', 'بھاری چیزیں اٹھانا'],     'درانه شیان'),
-      ('cooking',        Icons.restaurant,             ['Cooking',         'پخلي',              'آشپزی', 'الطبخ', 'کھانا پکانا'],       'پخلی یا اشپزی'),
-      ('driving',        Icons.drive_eta,              ['Driving',         'چلولو',             'رانندگی', 'القيادة', 'ڈرائیونگ'],     'موټر چلول'),
-      ('cleaning',       Icons.cleaning_services,      ['Cleaning',        'پاکوالی',           'نظافت', 'التنظيف', 'صفائی'],       'پاک کاری'),
-      ('fixing',         Icons.build,                  ['Repair',          'سمون',              'تعمیر', 'الإصلاح', 'مرمت'],       'سمون'),
-      ('packing',        Icons.inventory_2,            ['Packing',         'بسته کول',          'بسته‌بندی', 'التغليف', 'پیکنگ'],   'بسته بندي یا پیکینګ'),
-      ('security',       Icons.security,               ['Security',        'امنیت',             'امنیت', 'الأمن', 'سیکیورٹی'],       'سیکیورټی یا امنیت'),
-      ('forklift',       Icons.forklift,               ['Forklift',        'فورکلیفت',          'لیفتراک', 'الرافعة الشوكية', 'فورک لفٹ'],     'فورکلیفت'),
-      ('farming',        Icons.grass,                  ['Farming',         'کرنه',              'کشاورزی', 'الزراعة', 'کھیتی باڑی'],     'باغوانی'),
-      ('sales',          Icons.store,                  ['Sales',           'پلور',              'فروش', 'المبيعات', 'فروخت'],        'پلور'),
-      ('sewing',         Icons.content_cut,            ['Sewing',          'ګنډل',              'خیاطی', 'الخياطة', 'سلائی'],       'ګنډل'),
-      ('construction',   Icons.construction,           ['Construction',    'جوړونه',            'ساخت‌وساز', 'البناء', 'تعمیرات'],   'ساختمانی کار'),
-      ('mobile_repair',  Icons.phone_android,          ['Mobile repair',   'موبایل سمول',       'تعمیر موبایل', 'إصلاح الهاتف', 'موبائل کی مرمت'],'موبایل سمول'),
-      ('amazon_packing', Icons.local_shipping,         ['Warehouse/Amazon','ګدام',              'انبارداری', 'المستودع', 'گودام'],   'ګودام کار یا لاګه لوجستیک'),
-      ('dhl',            Icons.delivery_dining,        ['Delivery/DHL',    'ډلیوري',            'تحویل بسته', 'توصيل الطرود', 'ڈیلیوری'], 'ډلیوري'),
+      ('lifting',        Icons.fitness_center,         ['Heavy lifting',   'درانه شیان',       'حمل بار', 'حمل الأشياء الثقيلة', 'بھاری چیزیں اٹھانا', 'Ağır kaldırma'],     'درانه شیان'),
+      ('cooking',        Icons.restaurant,             ['Cooking',         'پخلي',              'آشپزی', 'الطبخ', 'کھانا پکانا', 'Yemek pişirme'],       'پخلی یا اشپزی'),
+      ('driving',        Icons.drive_eta,              ['Driving',         'چلولو',             'رانندگی', 'القيادة', 'ڈرائیونگ', 'Araç kullanma'],     'موټر چلول'),
+      ('cleaning',       Icons.cleaning_services,      ['Cleaning',        'پاکوالی',           'نظافت', 'التنظيف', 'صفائی', 'Temizlik'],       'پاک کاری'),
+      ('fixing',         Icons.build,                  ['Repair',          'سمون',              'تعمیر', 'الإصلاح', 'مرمت', 'Tamir'],       'سمون'),
+      ('packing',        Icons.inventory_2,            ['Packing',         'بسته کول',          'بسته‌بندی', 'التغليف', 'پیکنگ', 'Paketleme'],   'بسته بندي یا پیکینګ'),
+      ('security',       Icons.security,               ['Security',        'امنیت',             'امنیت', 'الأمن', 'سیکیورٹی', 'Güvenlik'],       'سیکیورټی یا امنیت'),
+      ('forklift',       Icons.forklift,               ['Forklift',        'فورکلیفت',          'لیفتراک', 'الرافعة الشوكية', 'فورک لفٹ', 'Forklift'],     'فورکلیفت'),
+      ('farming',        Icons.grass,                  ['Farming',         'کرنه',              'کشاورزی', 'الزراعة', 'کھیتی باڑی', 'Çiftçilik'],     'باغوانی'),
+      ('sales',          Icons.store,                  ['Sales',           'پلور',              'فروش', 'المبيعات', 'فروخت', 'Satış'],        'پلور'),
+      ('sewing',         Icons.content_cut,            ['Sewing',          'ګنډل',              'خیاطی', 'الخياطة', 'سلائی', 'Dikiş'],       'ګنډل'),
+      ('construction',   Icons.construction,           ['Construction',    'جوړونه',            'ساخت‌وساز', 'البناء', 'تعمیرات', 'İnşaat'],   'ساختمانی کار'),
+      ('mobile_repair',  Icons.phone_android,          ['Mobile repair',   'موبایل سمول',       'تعمیر موبایل', 'إصلاح الهاتف', 'موبائل کی مرمت', 'Cep telefonu tamiri'],'موبایل سمول'),
+      ('amazon_packing', Icons.local_shipping,         ['Warehouse/Amazon','ګدام',              'انبارداری', 'المستودع', 'گودام', 'Depo/Amazon'],   'ګودام کار یا لاګه لوجستیک'),
+      ('dhl',            Icons.delivery_dining,        ['Delivery/DHL',    'ډلیوري',            'تحویل بسته', 'توصيل الطرود', 'ڈیلیوری', 'Teslimat/DHL'], 'ډلیوري'),
     ];
     return GridView.count(
       crossAxisCount: 2,
@@ -1831,7 +1867,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       mainAxisSpacing: 8,
       childAspectRatio: 2.6,
       children: skills.map((s) {
-        final lbl = _lang == 'ps' ? s.$3[1] : _lang == 'fa' ? s.$3[2] : _lang == 'ar' ? s.$3[3] : _lang == 'ur' ? s.$3[4] : s.$3[0];
+        final lbl = _lang == 'ps' ? s.$3[1] : _lang == 'fa' ? s.$3[2] : _lang == 'ar' ? s.$3[3] : _lang == 'ur' ? s.$3[4] : _lang == 'tr' ? s.$3[5] : s.$3[0];
         final sel = _skills.contains(s.$1);
         return GestureDetector(
           onTap: () {
@@ -1907,25 +1943,25 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
 
   Widget _skillsEducated() {
     const skills = [
-      ('lifting',        ['Heavy lifting',   'درانه شیان',   'حمل بار', 'حمل الأشياء الثقيلة', 'بھاری چیزیں اٹھانا']),
-      ('cooking',        ['Cooking',         'پخلي',          'آشپزی', 'الطبخ', 'کھانا پکانا']),
-      ('driving',        ['Driving',         'چلولو',         'رانندگی', 'القيادة', 'ڈرائیونگ']),
-      ('cleaning',       ['Cleaning',        'پاکوالی',       'نظافت', 'التنظيف', 'صفائی']),
-      ('fixing',         ['Repair',          'سمون',          'تعمیر', 'الإصلاح', 'مرمت']),
-      ('packing',        ['Packing',         'بسته کول',      'بسته‌بندی', 'التغليف', 'پیکنگ']),
-      ('security',       ['Security',        'امنیت',         'امنیت', 'الأمن', 'سیکیورٹی']),
-      ('forklift',       ['Forklift',        'فورکلیفت',      'لیفتراک', 'الرافعة الشوكية', 'فورک لفٹ']),
-      ('farming',        ['Farming',         'کرنه',          'کشاورزی', 'الزراعة', 'کھیتی باڑی']),
-      ('sales',          ['Sales',           'پلور',          'فروش', 'المبيعات', 'فروخت']),
-      ('sewing',         ['Sewing',          'ګنډل',          'خیاطی', 'الخياطة', 'سلائی']),
-      ('construction',   ['Construction',    'جوړونه',        'ساخت‌وساز', 'البناء', 'تعمیرات']),
-      ('mobile_repair',  ['Mobile repair',   'موبایل سمول',   'تعمیر موبایل', 'إصلاح الهاتف', 'موبائل کی مرمت']),
-      ('amazon_packing', ['Warehouse',       'ګدام',          'انبارداری', 'المستودع', 'گودام']),
-      ('dhl',            ['Delivery',        'ډلیوري',        'تحویل', 'التوصيل', 'ڈیلیوری']),
+      ('lifting',        ['Heavy lifting',   'درانه شیان',   'حمل بار', 'حمل الأشياء الثقيلة', 'بھاری چیزیں اٹھانا', 'Ağır kaldırma']),
+      ('cooking',        ['Cooking',         'پخلي',          'آشپزی', 'الطبخ', 'کھانا پکانا', 'Yemek pişirme']),
+      ('driving',        ['Driving',         'چلولو',         'رانندگی', 'القيادة', 'ڈرائیونگ', 'Araç kullanma']),
+      ('cleaning',       ['Cleaning',        'پاکوالی',       'نظافت', 'التنظيف', 'صفائی', 'Temizlik']),
+      ('fixing',         ['Repair',          'سمون',          'تعمیر', 'الإصلاح', 'مرمت', 'Tamir']),
+      ('packing',        ['Packing',         'بسته کول',      'بسته‌بندی', 'التغليف', 'پیکنگ', 'Paketleme']),
+      ('security',       ['Security',        'امنیت',         'امنیت', 'الأمن', 'سیکیورٹی', 'Güvenlik']),
+      ('forklift',       ['Forklift',        'فورکلیفت',      'لیفتراک', 'الرافعة الشوكية', 'فورک لفٹ', 'Forklift']),
+      ('farming',        ['Farming',         'کرنه',          'کشاورزی', 'الزراعة', 'کھیتی باڑی', 'Çiftçilik']),
+      ('sales',          ['Sales',           'پلور',          'فروش', 'المبيعات', 'فروخت', 'Satış']),
+      ('sewing',         ['Sewing',          'ګنډل',          'خیاطی', 'الخياطة', 'سلائی', 'Dikiş']),
+      ('construction',   ['Construction',    'جوړونه',        'ساخت‌وساز', 'البناء', 'تعمیرات', 'İnşaat']),
+      ('mobile_repair',  ['Mobile repair',   'موبایل سمول',   'تعمیر موبایل', 'إصلاح الهاتف', 'موبائل کی مرمت', 'Cep telefonu tamiri']),
+      ('amazon_packing', ['Warehouse',       'ګدام',          'انبارداری', 'المستودع', 'گودام', 'Depo']),
+      ('dhl',            ['Delivery',        'ډلیوري',        'تحویل', 'التوصيل', 'ڈیلیوری', 'Teslimat']),
     ];
     final q   = _skillSearchCtrl.text.toLowerCase();
     final all = skills.map((s) {
-      final lbl = _lang == 'ps' ? s.$2[1] : _lang == 'fa' ? s.$2[2] : _lang == 'ar' ? s.$2[3] : _lang == 'ur' ? s.$2[4] : s.$2[0];
+      final lbl = _lang == 'ps' ? s.$2[1] : _lang == 'fa' ? s.$2[2] : _lang == 'ar' ? s.$2[3] : _lang == 'ur' ? s.$2[4] : _lang == 'tr' ? s.$2[5] : s.$2[0];
       return (s.$1, lbl);
     }).toList();
     final filtered = q.isEmpty
@@ -1955,6 +1991,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
                   : _lang == 'fa' ? 'جستجوی مهارت...'
                   : _lang == 'ar' ? 'ابحث عن مهارة...'
                   : _lang == 'ur' ? 'مہارت تلاش کریں...'
+                  : _lang == 'tr' ? 'Beceri arayın...'
                   : 'Search skills...',
               hintStyle: const TextStyle(color: _muted, fontSize: 13),
               prefixIcon: const Icon(Icons.search, color: _muted, size: 18),
@@ -2212,6 +2249,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
                 : _lang == 'fa' ? 'نام مرجع'
                 : _lang == 'ar' ? 'اسم المرجع'
                 : _lang == 'ur' ? 'حوالہ دینے والے کا نام'
+                : _lang == 'tr' ? 'Referansın adı'
                 : 'Reference name',
             action: TextInputAction.next,
             showLabel: true,
@@ -2223,6 +2261,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
                 : _lang == 'fa' ? 'تلفن مرجع'
                 : _lang == 'ar' ? 'هاتف المرجع'
                 : _lang == 'ur' ? 'حوالہ دینے والے کا فون'
+                : _lang == 'tr' ? 'Referansın telefonu'
                 : 'Reference phone',
             type: TextInputType.phone,
             action: TextInputAction.done,
@@ -2366,6 +2405,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       case 'fa': return 'نام شرکت را جستجو یا خودتان تایپ کنید...';
       case 'ar': return 'ابحث عن اسم الشركة أو اكتبه بنفسك...';
       case 'ur': return 'کمپنی کا نام تلاش کریں یا خود لکھیں...';
+      case 'tr': return 'Şirket adını arayın veya kendiniz yazın...';
       default:   return 'Search or type company name...';
     }
   }
@@ -2376,6 +2416,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       case 'fa': return 'عنوان شغلی (مثلاً Lagerhelfer)';
       case 'ar': return 'المسمى الوظيفي (مثل Lagerhelfer)';
       case 'ur': return 'عہدہ (جیسے Lagerhelfer)';
+      case 'tr': return 'İş unvanı (ör. Lagerhelfer)';
       default:   return 'Job title / role';
     }
   }
@@ -2386,6 +2427,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       case 'fa': return 'محل (شهر)';
       case 'ar': return 'المكان (المدينة)';
       case 'ur': return 'مقام (شہر)';
+      case 'tr': return 'Yer (şehir)';
       default:   return 'Ort (place/location)';
     }
   }
@@ -2442,6 +2484,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       case 'fa': return 'از سال';
       case 'ar': return 'من سنة';
       case 'ur': return 'سال سے';
+      case 'tr': return 'Başlangıç (Yıl)';
       default:   return 'From (Year)';
     }
   }
@@ -2452,6 +2495,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       case 'fa': return 'تا سال';
       case 'ar': return 'إلى سنة';
       case 'ur': return 'سال تک';
+      case 'tr': return 'Bitiş (Yıl)';
       default:   return 'Until (Year)';
     }
   }
@@ -2462,6 +2506,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       case 'fa': return 'در حال حاضر (هنوز اینجا کار می‌کنم)';
       case 'ar': return 'حاليا (ما زلت أعمل هنا)';
       case 'ur': return 'اس وقت (میں اب بھی یہاں کام کرتا ہوں)';
+      case 'tr': return 'Şu anda / Hâlâ burada çalışıyorum';
       default:   return 'Present / Currently working here';
     }
   }
@@ -2550,6 +2595,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
         : _lang == 'fa' ? 'شغل ${index + 1}'
         : _lang == 'ar' ? 'الوظيفة ${index + 1}'
         : _lang == 'ur' ? 'ملازمت ${index + 1}'
+        : _lang == 'tr' ? 'İş ${index + 1}'
         : 'Job ${index + 1}';
 
     return Container(
@@ -2640,12 +2686,14 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
         : _lang == 'fa' ? '+ افزودن شغل دیگر'
         : _lang == 'ar' ? '+ إضافة وظيفة أخرى'
         : _lang == 'ur' ? '+ ایک اور ملازمت شامل کریں'
+        : _lang == 'tr' ? '+ Başka bir iş ekleyin'
         : '+ Add another job';
     final orderHint = _lang == 'ps'
         ? 'خپل تازه ترین دنده لومړی اضافه کړئ'
         : _lang == 'fa' ? 'ابتدا جدیدترین شغل خود را اضافه کنید'
         : _lang == 'ar' ? 'أضف أحدث وظيفة لك أولا'
         : _lang == 'ur' ? 'پہلے اپنی تازہ ترین ملازمت شامل کریں'
+        : _lang == 'tr' ? 'Önce en son işinizi ekleyin'
         : 'Add your most recent job first';
 
     return Column(
@@ -2706,6 +2754,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       case 'fa': return 'کارفرما را انتخاب کنید';
       case 'ar': return 'اختر صاحب العمل';
       case 'ur': return 'آجر منتخب کریں';
+      case 'tr': return 'İşvereni seçin';
       default:   return 'Choose employer';
     }
   }
@@ -2716,6 +2765,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       case 'fa': return 'دیگر (خودتان بنویسید)';
       case 'ar': return 'أخرى (اكتب بنفسك)';
       case 'ur': return 'دیگر (خود لکھیں)';
+      case 'tr': return 'Diğer (kendiniz yazın)';
       default:   return 'Other (type it yourself)';
     }
   }
@@ -2726,6 +2776,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       case 'fa': return '+ افزودن شغل دیگر';
       case 'ar': return '+ إضافة وظيفة أخرى';
       case 'ur': return '+ ایک اور ملازمت شامل کریں';
+      case 'tr': return '+ Başka bir iş ekleyin';
       default:   return '+ Add another job';
     }
   }
@@ -2736,6 +2787,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       case 'fa': return 'ابتدا جدیدترین شغل خود را اضافه کنید';
       case 'ar': return 'أضف أحدث وظيفة لك أولا';
       case 'ur': return 'پہلے اپنی تازہ ترین ملازمت شامل کریں';
+      case 'tr': return 'Önce en son işinizi ekleyin';
       default:   return 'Add your most recent job first';
     }
   }
@@ -2746,6 +2798,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       case 'fa': return 'این از اطلاعات قبلی شما بارگذاری شده، می‌توانید ویرایش کنید';
       case 'ar': return 'تم تحميل هذا من معلوماتك السابقة، يمكنك تعديله';
       case 'ur': return 'یہ آپ کی پچھلی معلومات سے لیا گیا ہے، آپ اسے بدل سکتے ہیں';
+      case 'tr': return 'Diğer özgeçmişinizden yüklendi, gerekirse değiştirebilirsiniz';
       default:   return 'Loaded from your other CV, edit if needed';
     }
   }
@@ -2987,6 +3040,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
         : _lang == 'fa' ? 'شغل ${index + 1}'
         : _lang == 'ar' ? 'الوظيفة ${index + 1}'
         : _lang == 'ur' ? 'ملازمت ${index + 1}'
+        : _lang == 'tr' ? 'İş ${index + 1}'
         : 'Job ${index + 1}';
 
     return Container(
@@ -3105,6 +3159,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       case 'fa': return 'زبان مادری';
       case 'ar': return 'اللغة الأم';
       case 'ur': return 'مادری زبان';
+      case 'tr': return 'Ana dil';
       default:   return 'Muttersprache';
     }
   }
@@ -3121,18 +3176,19 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       case 'fa': return 'سطح خود را برای هر زبان انتخاب کنید';
       case 'ar': return 'اختر مستواك لكل لغة';
       case 'ur': return 'ہر زبان کے لیے اپنا درجہ منتخب کریں';
+      case 'tr': return 'Her dil için seviyenizi seçin';
       default:   return 'Select your level for each language';
     }
   }
 
   Widget _languageProficiencyEducated() {
     const langs = [
-      ['pashto',  'Paschtu',   'پښتو',    'پشتو', 'البشتو', 'پشتو'],
-      ['dari',    'Dari/Farsi','دري/فارسي','دری/فارسی', 'الداري / الفارسية', 'دری / فارسی'],
-      ['urdu',    'Urdu',      'اردو',     'اردو', 'الأردية', 'اردو'],
-      ['arabic',  'Arabisch',  'عربي',     'عربی', 'العربية', 'عربی'],
-      ['english', 'Englisch',  'انګليسي',  'انگلیسی', 'الإنجليزية', 'انگریزی'],
-      ['german',  'Deutsch',   'جرمني',    'آلمانی', 'الألمانية', 'جرمن'],
+      ['pashto',  'Paschtu',   'پښتو',    'پشتو', 'البشتو', 'پشتو', 'Peştuca'],
+      ['dari',    'Dari/Farsi','دري/فارسي','دری/فارسی', 'الداري / الفارسية', 'دری / فارسی', 'Darice/Farsça'],
+      ['urdu',    'Urdu',      'اردو',     'اردو', 'الأردية', 'اردو', 'Urduca'],
+      ['arabic',  'Arabisch',  'عربي',     'عربی', 'العربية', 'عربی', 'Arapça'],
+      ['english', 'Englisch',  'انګليسي',  'انگلیسی', 'الإنجليزية', 'انگریزی', 'İngilizce'],
+      ['german',  'Deutsch',   'جرمني',    'آلمانی', 'الألمانية', 'جرمن', 'Almanca'],
     ];
     // _languages keeps using the app's existing internal keys ('german',
     // 'english', ...) so review_screen.dart / the uneducated flow / saved
@@ -3192,7 +3248,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
           children: langs.map((l) {
             final key = l[0];
             final germanName = l[1];
-            final lbl = _lang == 'ps' ? l[2] : _lang == 'fa' ? l[3] : _lang == 'ar' ? l[4] : _lang == 'ur' ? l[5] : l[1];
+            final lbl = _lang == 'ps' ? l[2] : _lang == 'fa' ? l[3] : _lang == 'ar' ? l[4] : _lang == 'ur' ? l[5] : _lang == 'tr' ? l[6] : l[1];
             final sel = _languages.contains(key);
             return GestureDetector(
               onTap: () => setState(() {
@@ -3264,7 +3320,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
           for (final l in langs)
             if (_languages.contains(l[0]))
               levelRow(l[0], l[1],
-                  _lang == 'ps' ? l[2] : _lang == 'fa' ? l[3] : _lang == 'ar' ? l[4] : _lang == 'ur' ? l[5] : l[1]),
+                  _lang == 'ps' ? l[2] : _lang == 'fa' ? l[3] : _lang == 'ar' ? l[4] : _lang == 'ur' ? l[5] : _lang == 'tr' ? l[6] : l[1]),
           // Custom (free-text) languages typed via "Other" above — keyed by
           // their own raw text in both _languages and _languageProficiency,
           // same fallback-to-identity pattern used for custom
@@ -3283,12 +3339,12 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
 
   Widget _languageProficiencyUneducated() {
     const langs = [
-      ['pashto',  'Paschtu',    'پښتو',      'پشتو',        'پښتو', 'البشتو', 'پشتو'],
-      ['dari',    'Dari/Farsi', 'دري/فارسي', 'دری/فارسی',   'دري یا فارسی', 'الداري / الفارسية', 'دری / فارسی'],
-      ['urdu',    'Urdu',       'اردو',      'اردو',        'اردو', 'الأردية', 'اردو'],
-      ['arabic',  'Arabisch',   'عربي',      'عربی',        'عربي', 'العربية', 'عربی'],
-      ['english', 'Englisch',   'انګليسي',   'انگلیسی',     'انګليسي', 'الإنجليزية', 'انگریزی'],
-      ['german',  'Deutsch',    'جرمني',     'آلمانی',      'جرمني', 'الألمانية', 'جرمن'],
+      ['pashto',  'Paschtu',    'پښتو',      'پشتو',        'پښتو', 'البشتو', 'پشتو', 'Peştuca'],
+      ['dari',    'Dari/Farsi', 'دري/فارسي', 'دری/فارسی',   'دري یا فارسی', 'الداري / الفارسية', 'دری / فارسی', 'Darice/Farsça'],
+      ['urdu',    'Urdu',       'اردو',      'اردو',        'اردو', 'الأردية', 'اردو', 'Urduca'],
+      ['arabic',  'Arabisch',   'عربي',      'عربی',        'عربي', 'العربية', 'عربی', 'Arapça'],
+      ['english', 'Englisch',   'انګليسي',   'انگلیسی',     'انګليسي', 'الإنجليزية', 'انگریزی', 'İngilizce'],
+      ['german',  'Deutsch',    'جرمني',     'آلمانی',      'جرمني', 'الألمانية', 'جرمن', 'Almanca'],
     ];
 
     Widget levelBtn(String label, bool selected, VoidCallback onTap) {
@@ -3390,7 +3446,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
           children: langs.map((l) {
             final key = l[0];
             final germanName = l[1];
-            final lbl = _lang == 'ps' ? l[2] : _lang == 'fa' ? l[3] : _lang == 'ar' ? l[5] : _lang == 'ur' ? l[6] : l[1];
+            final lbl = _lang == 'ps' ? l[2] : _lang == 'fa' ? l[3] : _lang == 'ar' ? l[5] : _lang == 'ur' ? l[6] : _lang == 'tr' ? l[7] : l[1];
             final psTts = l[4];
             final sel = _languages.contains(key);
             return GestureDetector(
@@ -3477,7 +3533,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
           for (final l in langs)
             if (_languages.contains(l[0]))
               levelRow(l[0], l[1],
-                  _lang == 'ps' ? l[2] : _lang == 'fa' ? l[3] : _lang == 'ar' ? l[5] : _lang == 'ur' ? l[6] : l[1]),
+                  _lang == 'ps' ? l[2] : _lang == 'fa' ? l[3] : _lang == 'ar' ? l[5] : _lang == 'ur' ? l[6] : _lang == 'tr' ? l[7] : l[1]),
           for (final custom in _languages
               .where((l) => !langs.any((preset) => preset[0] == l)))
             levelRow(custom, custom, custom),

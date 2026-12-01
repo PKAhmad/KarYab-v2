@@ -391,6 +391,7 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
         case 'fa': return 'نامه پوششی';
         case 'ar': return 'رسالة تغطية';
         case 'ur': return 'کور لیٹر';
+      case 'tr': return 'Ön Yazı';
         default:   return 'Cover Letter';
       }
     }
@@ -404,12 +405,14 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
     required String fa,
     required String ar,
     required String ur,
+    required String tr,
   }) {
     switch (_lang) {
       case 'ps': return ps;
       case 'fa': return fa;
       case 'ar': return ar;
       case 'ur': return ur;
+      case 'tr': return tr;
       case 'de': return de;
       default:   return en;
     }
@@ -422,6 +425,7 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
         fa: 'مدارکی که روی Deckblatt فهرست می‌شوند',
         ar: 'المستندات التي ستكتب على Deckblatt',
         ur: 'وہ دستاویزات جو Deckblatt پر لکھی جائیں گی',
+        tr: 'Deckblatt üzerinde listelenecek belgeler',
       );
 
   String get _unterlagenHint => _t(
@@ -431,22 +435,23 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
         fa: 'فقط مدارکی را انتخاب کنید که واقعا ارسال می‌کنید. Deckblatt دقیقا همین‌ها را فهرست می‌کند.',
         ar: 'اختر فقط ما سترسله حقا. سيكتب Deckblatt هذه المستندات فقط.',
         ur: 'صرف وہی چنیں جو آپ واقعی بھیجیں گے۔ Deckblatt پر صرف یہی دستاویزات لکھی جائیں گی۔',
+        tr: 'Yalnızca gerçekten göndereceklerinizi işaretleyin. Deckblatt tam olarak bunları listeler.',
       );
 
   String _stdUnterlageHelp(String key) {
     switch (key) {
       case 'lebenslauf':
-        return _t(en: 'CV', de: '', ps: 'CV', fa: 'رزومه', ar: 'سيرة ذاتية', ur: 'CV');
+        return _t(en: 'CV', de: '', ps: 'CV', fa: 'رزومه', ar: 'سيرة ذاتية', ur: 'CV', tr: 'CV');
       case 'anschreiben':
-        return _t(en: 'Cover letter', de: '', ps: 'د پوښتنلیک لیک', fa: 'نامه پوششی', ar: 'رسالة تغطية', ur: 'کور لیٹر');
+        return _t(en: 'Cover letter', de: '', ps: 'د پوښتنلیک لیک', fa: 'نامه پوششی', ar: 'رسالة تغطية', ur: 'کور لیٹر', tr: 'Ön yazı');
       case 'zeugnisse':
-        return _t(en: 'Certificates', de: '', ps: 'تصدیق‌نامې', fa: 'گواهی‌نامه‌ها', ar: 'شهادات', ur: 'اسناد');
+        return _t(en: 'Certificates', de: '', ps: 'تصدیق‌نامې', fa: 'گواهی‌نامه‌ها', ar: 'شهادات', ur: 'اسناد', tr: 'Sertifikalar');
       case 'sprachzertifikat':
-        return _t(en: 'Language certificate', de: '', ps: 'د ژبې تصدیق‌نامه', fa: 'گواهی زبان', ar: 'شهادة لغة', ur: 'زبان کا سرٹیفکیٹ');
+        return _t(en: 'Language certificate', de: '', ps: 'د ژبې تصدیق‌نامه', fa: 'گواهی زبان', ar: 'شهادة لغة', ur: 'زبان کا سرٹیفکیٹ', tr: 'Dil sertifikası');
       case 'fuehrerschein':
-        return _t(en: 'Driving licence', de: '', ps: 'د موټر چلولو جواز', fa: 'گواهی‌نامه رانندگی', ar: 'رخصة قيادة', ur: 'ڈرائیونگ لائسنس');
+        return _t(en: 'Driving licence', de: '', ps: 'د موټر چلولو جواز', fa: 'گواهی‌نامه رانندگی', ar: 'رخصة قيادة', ur: 'ڈرائیونگ لائسنس', tr: 'Ehliyet');
       default:
-        return _t(en: 'Internship certificate', de: '', ps: 'د کارورزۍ تصدیق‌نامه', fa: 'گواهی کارآموزی', ar: 'شهادة تدريب عملي', ur: 'انٹرن شپ سرٹیفکیٹ');
+        return _t(en: 'Internship certificate', de: '', ps: 'د کارورزۍ تصدیق‌نامه', fa: 'گواهی کارآموزی', ar: 'شهادة تدريب عملي', ur: 'انٹرن شپ سرٹیفکیٹ', tr: 'Staj belgesi');
     }
   }
 
@@ -457,10 +462,11 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
         fa: 'سند دیگری اضافه کنید',
         ar: 'أضف مستندا آخر',
         ur: 'ایک اور دستاویز شامل کریں',
+        tr: 'Başka bir belge ekleyin',
       );
 
   String get _addLabel =>
-      _t(en: 'Add', de: 'Hinzufügen', ps: 'اضافه کړئ', fa: 'افزودن', ar: 'إضافة', ur: 'شامل کریں');
+      _t(en: 'Add', de: 'Hinzufügen', ps: 'اضافه کړئ', fa: 'افزودن', ar: 'إضافة', ur: 'شامل کریں', tr: 'Ekleyin');
 
   String get _maxReachedLabel => _t(
         en: 'Maximum of 8 documents reached',
@@ -469,6 +475,7 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
         fa: 'حداکثر ۸ سند ممکن است',
         ar: 'يمكن 8 مستندات كحد أقصى',
         ur: 'زیادہ سے زیادہ 8 دستاویزات ہو سکتی ہیں',
+        tr: 'En fazla 8 belgeye ulaşıldı',
       );
 
   String get _createDeckblattLabel => _t(
@@ -478,6 +485,7 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
         fa: 'ساخت Deckblatt',
         ar: 'اصنع Deckblatt',
         ur: 'Deckblatt بنائیں',
+        tr: 'Deckblatt Oluşturun',
       );
 
   String get _changeDocumentsLabel => _t(
@@ -487,6 +495,7 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
         fa: 'تغییر مدارک',
         ar: 'تغيير المستندات',
         ur: 'دستاویزات بدلیں',
+        tr: 'Belgeleri değiştirin',
       );
 
   String get _createPdfLabel {
@@ -495,6 +504,7 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
       case 'fa': return 'ساخت PDF';
       case 'ar': return 'اصنع PDF';
       case 'ur': return 'PDF بنائیں';
+      case 'tr': return 'PDF Oluşturun';
       default:   return 'Create PDF';
     }
   }
@@ -505,6 +515,7 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
       case 'fa': return 'Betreff (موضوع)';
       case 'ar': return 'Betreff (الموضوع)';
       case 'ur': return 'Betreff (موضوع)';
+      case 'tr': return 'Betreff (Konu)';
       default:   return 'Betreff (Subject)';
     }
   }
@@ -515,6 +526,7 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
       case 'fa': return 'مقدمه';
       case 'ar': return 'المقدمة';
       case 'ur': return 'آغاز';
+      case 'tr': return 'Giriş';
       default:   return 'Opening';
     }
   }
@@ -525,6 +537,7 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
       case 'fa': return 'بند مهارت‌ها';
       case 'ar': return 'فقرة المهارات';
       case 'ur': return 'مہارتوں کا پیراگراف';
+      case 'tr': return 'Beceriler paragrafı';
       default:   return 'Skills paragraph';
     }
   }
@@ -535,6 +548,7 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
       case 'fa': return 'پایان';
       case 'ar': return 'الخاتمة';
       case 'ur': return 'اختتام';
+      case 'tr': return 'Kapanış';
       default:   return 'Closing';
     }
   }
@@ -545,6 +559,7 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
       case 'fa': return 'ساخت متن جدید';
       case 'ar': return 'اصنع نصا جديدا';
       case 'ur': return 'نیا متن بنائیں';
+      case 'tr': return 'Yeniden Oluşturun';
       default:   return 'Regenerate';
     }
   }
@@ -555,6 +570,7 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
       case 'fa': return 'تغییرات شما جایگزین شود؟';
       case 'ar': return 'هل تريد استبدال تغييراتك؟';
       case 'ur': return 'آپ کی تبدیلیاں بدل دی جائیں؟';
+      case 'tr': return 'Değişiklikleriniz değiştirilsin mi?';
       default:   return 'Replace your changes?';
     }
   }
@@ -565,6 +581,7 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
       case 'fa': return 'متن جدید جایگزین متنی می‌شود که ویرایش کرده‌اید.';
       case 'ar': return 'سيحل النص الجديد محل النص الذي عدلته.';
       case 'ur': return 'نیا متن اس متن کی جگہ لے گا جس کی آپ نے ترمیم کی ہے۔';
+      case 'tr': return 'Yeni metin, düzenlediğiniz metnin yerini alacaktır.';
       default:   return 'A new text will replace the text you edited.';
     }
   }
@@ -575,6 +592,7 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
       case 'fa': return 'لغو';
       case 'ar': return 'إلغاء';
       case 'ur': return 'منسوخ کریں';
+      case 'tr': return 'İptal';
       default:   return 'Cancel';
     }
   }
@@ -585,6 +603,7 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
       case 'fa': return 'جایگزین کن';
       case 'ar': return 'استبدال';
       case 'ur': return 'بدل دیں';
+      case 'tr': return 'Değiştirin';
       default:   return 'Replace';
     }
   }
@@ -595,6 +614,7 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
       case 'fa': return 'متن نامه همیشه به آلمانی است. می‌توانید هر بخش را ویرایش کنید.';
       case 'ar': return 'نص الرسالة دائما بالألمانية. يمكنك تعديل كل جزء.';
       case 'ur': return 'خط کا متن ہمیشہ جرمن میں ہوتا ہے۔ آپ ہر حصے کی ترمیم کر سکتے ہیں۔';
+      case 'tr': return 'Mektup metni her zaman Almancadır. Her bölümü düzenleyebilirsiniz.';
       default:   return 'The letter text is always German. You can edit every section.';
     }
   }
@@ -605,6 +625,7 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
       case 'fa': return 'دانلود';
       case 'ar': return 'تنزيل';
       case 'ur': return 'ڈاؤن لوڈ';
+      case 'tr': return 'PDF İndirin';
       default:   return 'Download PDF';
     }
   }
@@ -618,6 +639,7 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
       case 'fa': return 'انتخاب قالب';
       case 'ar': return 'اختيار القالب';
       case 'ur': return 'نمونہ چنیں';
+      case 'tr': return 'Şablon Seçin';
       default:   return 'Choose Template';
     }
   }
@@ -628,6 +650,7 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
       case 'fa': return 'سند در دانلودها ذخیره شد';
       case 'ar': return 'تم حفظ المستند في التنزيلات';
       case 'ur': return 'دستاویز ڈاؤن لوڈز میں محفوظ ہو گئی';
+      case 'tr': return 'Belge İndirilenlere kaydedildi';
       default:   return 'Saved to Downloads';
     }
   }

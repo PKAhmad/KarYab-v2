@@ -585,6 +585,13 @@ String _explainIntegrationCourse(String lang, OfficialLetterData d) {
           'کہتا ہے کہ جرمن زبان آپ کے کام اور جرمنی میں آپ کی زندگی کے '
           'لیے اہم ہے۔ فیصلہ دفتر کرتا ہے۔ یہ خط اجازت کی ضمانت نہیں '
           'دیتا۔';
+    case 'tr':
+      return 'Bu mektup, ${d.officeName} dairesine kim olduğunuzu '
+          'söyler ve daireden, Almanca öğrenebilmeniz için bir uyum '
+          'kursuna (Integrationskurs) katılma izni (Berechtigung) '
+          'ister. Mektup ayrıca Almancanın işiniz ve Almanyadaki '
+          'hayatınız için önemli olduğunu söyler. Kararı daire '
+          'verir. Bu mektup, izni garanti etmez.';
     case 'en':
       return 'This letter tells ${d.officeName} who you are and asks '
           'the office for the permission (Berechtigung) to take an '
@@ -616,6 +623,9 @@ String _explainPermitExtension(String lang, OfficialLetterData d) {
   final expiryNoteUr = d.permitExpiry.isNotEmpty
       ? ' آپ کی رہائش کی اجازت ${d.permitExpiry} کو ختم ہوتی ہے۔'
       : '';
+  final expiryNoteTr = d.permitExpiry.isNotEmpty
+      ? ' Oturma izniniz ${d.permitExpiry} tarihinde sona eriyor.'
+      : '';
   final expiryNoteEn = d.permitExpiry.isNotEmpty
       ? ' Your residence permit ends on ${d.permitExpiry}.'
       : '';
@@ -642,6 +652,12 @@ String _explainPermitExtension(String lang, OfficialLetterData d) {
           'سے آپ کی رہائش کی اجازت میں توسیع کے لیے ملاقات کا وقت مانگتا '
           'ہے۔$expiryNoteUr یہ خط کہتا ہے کہ آپ دفتر کی تجویز کردہ ہر '
           'ملاقات قبول کرتے ہیں۔ فیصلہ دفتر کرتا ہے۔';
+    case 'tr':
+      return 'Bu mektup, ${d.officeName} dairesine kim olduğunuzu '
+          'söyler ve daireden, oturma izninizi uzatmak için bir '
+          'randevu ister.$expiryNoteTr Mektup, dairenin önerdiği '
+          'her randevuyu kabul ettiğinizi söyler. Kararı daire '
+          'verir.';
     case 'en':
       return 'This letter tells ${d.officeName} who you are and asks '
           'the office for an appointment to extend your residence '
@@ -681,6 +697,12 @@ String _explainAppointmentGeneral(String lang, OfficialLetterData d) {
           'میں بیان کرتا ہے، تاکہ دفتر کو معلوم ہو کہ آپ کو کیا چاہیے۔ '
           'یہ کہتا ہے کہ آپ دفتر کی تجویز کردہ ہر ملاقات قبول کرتے ہیں۔ '
           'فیصلہ دفتر کرتا ہے۔';
+    case 'tr':
+      return 'Bu mektup, ${d.officeName} dairesine kim olduğunuzu '
+          'söyler ve daireden bir randevu ister. Mektup, konunuzu '
+          'da tek satırda belirtir, böylece daire neye ihtiyacınız '
+          'olduğunu bilir. Mektup, dairenin önerdiği her randevuyu '
+          'kabul ettiğinizi söyler. Kararı daire verir.';
     case 'en':
       return 'This letter tells ${d.officeName} who you are and asks '
           'the office for an appointment. It also states your concern '
@@ -710,6 +732,9 @@ String _explainAppointmentRegistration(String lang, OfficialLetterData d) {
   final addrUr = d.newAddress.isNotEmpty
       ? ' آپ کا نیا پتہ: ${d.newAddress}۔'
       : '';
+  final addrTr = d.newAddress.isNotEmpty
+      ? ' Yeni adresiniz: ${d.newAddress}.'
+      : '';
   final addrEn = d.newAddress.isNotEmpty
       ? ' Your new address: ${d.newAddress}.'
       : '';
@@ -737,6 +762,12 @@ String _explainAppointmentRegistration(String lang, OfficialLetterData d) {
           '(Anmeldung) کے لیے ملاقات کا وقت مانگتا ہے۔$addrUr جرمنی میں '
           'ہر شخص کو اپنا پتہ دفتر میں درج کرانا ہوتا ہے۔ فیصلہ دفتر '
           'کرتا ہے۔';
+    case 'tr':
+      return 'Bu mektup, ${d.officeName} dairesine kim olduğunuzu, '
+          'yeni bir eve taşındığınızı söyler ve adresinizi '
+          'kaydettirmek (Anmeldung) için bir randevu ister.$addrTr '
+          'Almanyada herkes adresini daireye kaydettirmek '
+          'zorundadır. Kararı daire verir.';
     case 'en':
       return 'This letter tells ${d.officeName} who you are, that you '
           'moved into a new home, and asks for an appointment to '
@@ -777,6 +808,12 @@ String _explainAppointmentJob(String lang, OfficialLetterData d) {
           'ہے۔ یہ خط یہ بھی بتاتا ہے کہ آپ کس بارے میں بات کرنا چاہتے '
           'ہیں، اور یہ کہ آپ دفتر کی تجویز کردہ ہر ملاقات قبول کرتے '
           'ہیں۔ فیصلہ دفتر کرتا ہے۔';
+    case 'tr':
+      return 'Bu mektup, ${d.officeName} dairesine kim olduğunuzu '
+          'söyler ve iş ve Ausbildung hakkında konuşmak için bir '
+          'randevu ister. Mektup ayrıca ne hakkında konuşmak '
+          'istediğinizi ve dairenin önerdiği her randevuyu kabul '
+          'ettiğinizi söyler. Kararı daire verir.';
     case 'en':
       return 'This letter tells ${d.officeName} who you are and asks '
           'for an appointment to talk about work and Ausbildung. It '
@@ -799,6 +836,7 @@ String _explainSubmitDocuments(String lang, OfficialLetterData d) {
   final listFa = names.isNotEmpty ? ' مدارک: ${names.join('، ')}.' : '';
   final listAr = names.isNotEmpty ? ' المستندات: ${names.join('، ')}.' : '';
   final listUr = names.isNotEmpty ? ' دستاویزات: ${names.join('، ')}۔' : '';
+  final listTr = names.isNotEmpty ? ' Belgeler: ${names.join(', ')}.' : '';
   final listEn = names.isNotEmpty ? ' Documents: ${names.join(', ')}.' : '';
   final listDe = names.isNotEmpty ? ' Unterlagen: ${names.join(', ')}.' : '';
   switch (lang) {
@@ -822,6 +860,12 @@ String _explainSubmitDocuments(String lang, OfficialLetterData d) {
           'دستاویزات دفتر کو بھیجتا ہے۔$listUr یہ خط دفتر سے کہتا ہے کہ '
           'وہ آپ کو بتائے کہ آیا دستاویزات پہنچ گئیں اور آیا اسے آپ سے '
           'مزید کچھ چاہیے۔ فیصلہ دفتر کرتا ہے۔';
+    case 'tr':
+      return 'Bu mektup, ${d.officeName} dairesine kim olduğunuzu '
+          'söyler ve bu belgeleri daireye gönderir.$listTr Mektup, '
+          'daireden size belgelerin ulaşıp ulaşmadığını ve sizden '
+          'başka bir şeye ihtiyacı olup olmadığını söylemesini '
+          'ister. Kararı daire verir.';
     case 'en':
       return 'This letter tells ${d.officeName} who you are and sends '
           'these documents to the office.$listEn It asks the office '
@@ -860,6 +904,12 @@ String _explainQuestion(String lang, OfficialLetterData d) {
           'لکھے ہیں۔ آغاز میں یہ بتاتا ہے کہ آپ کون ہیں اور آخر میں یہ '
           'آپ کی معلومات دیتا ہے، تاکہ دفتر آپ کو جواب دے سکے۔ دفتر آپ '
           'کے سوال کا جواب دیتا ہے۔';
+    case 'tr':
+      return 'Bu mektup, kendi sorunuzu veya sorununuzu, kendinizin '
+          'yazdığı kelimelerle ${d.officeName} dairesine gönderir. '
+          'Başta kim olduğunuzu söyler ve sonda, dairenin size '
+          'cevap verebilmesi için verilerinizi verir. Daire, '
+          'sorunuza cevap verir.';
     case 'en':
       return 'This letter sends your own question or problem to '
           '${d.officeName}, in the words you wrote yourself. At the '

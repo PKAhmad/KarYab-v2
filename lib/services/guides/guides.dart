@@ -4,6 +4,7 @@ import 'guides_de.dart';
 import 'guides_en.dart';
 import 'guides_fa.dart';
 import 'guides_ps.dart';
+import 'guides_tr.dart';
 import 'guides_ur.dart';
 
 export 'guide_model.dart';
@@ -19,7 +20,7 @@ export 'guide_model.dart';
 // in the Phase 11 report for the CEO's proofread. No em-dashes.
 // ─────────────────────────────────────────────────────────────────────────────
 
-/// The two guide tracks in [lang] ('en', 'de', 'ps', 'fa', 'ar', 'ur').
+/// The two guide tracks in [lang] ('en', 'de', 'ps', 'fa', 'ar', 'ur', 'tr').
 /// Track order is fixed: exam first, then Ausbildung.
 List<GuideTrack> guidesForLanguage(String lang) {
   switch (lang) {
@@ -33,6 +34,8 @@ List<GuideTrack> guidesForLanguage(String lang) {
       return kGuidesAr;
     case 'ur':
       return kGuidesUr;
+    case 'tr':
+      return kGuidesTr;
     case 'de':
     default:
       return kGuidesDe;
@@ -48,7 +51,7 @@ GuideTrack? guideTrackFor(String lang, String trackId) {
 }
 
 /// Every language the guides ship in (content integrity tests use it).
-const List<String> kGuideLanguages = ['en', 'de', 'ps', 'fa', 'ar', 'ur'];
+const List<String> kGuideLanguages = ['en', 'de', 'ps', 'fa', 'ar', 'ur', 'tr'];
 
 /// Month the guide content was last checked against the official
 /// sources. Shown in the footer of the guides home.
@@ -65,6 +68,7 @@ class GuideStrings {
     String fa,
     String ar,
     String ur,
+    String tr,
   ) {
     switch (lang) {
       case 'en':
@@ -77,6 +81,8 @@ class GuideStrings {
         return ar;
       case 'ur':
         return ur;
+      case 'tr':
+        return tr;
       case 'de':
       default:
         return de;
@@ -85,7 +91,7 @@ class GuideStrings {
 
   /// Module title: home card, More sheet entry and screen title.
   static String title(String lang) =>
-      _s(lang, 'Guides', 'Wegweiser', 'لارښودونه', 'راهنماها', 'الأدلة', 'رہنمائیں');
+      _s(lang, 'Guides', 'Wegweiser', 'لارښودونه', 'راهنماها', 'الأدلة', 'رہنمائیں', 'Rehberler');
 
   /// Subtitle of the home dashboard card.
   static String homeCardSub(String lang) => _s(
@@ -96,6 +102,7 @@ class GuideStrings {
     'گام به گام: امتحان آلمانی و Ausbildung از خارج',
     'خطوة بخطوة: امتحان اللغة الألمانية والتدريب المهني (Ausbildung) من الخارج',
     'قدم بہ قدم: جرمن امتحان اور بیرون ملک سے Ausbildung',
+    'Adım adım: Almanca sınavı ve yurt dışından Ausbildung',
   );
 
   /// What the guides are, at the top of the guides home.
@@ -120,6 +127,9 @@ class GuideStrings {
     'یہ رہنمائیں آپ کو سرکاری راستہ دکھاتی ہیں، قدم بہ قدم۔ ایک '
         'قدم کے بعد دوسرا کریں، اور جب کوئی قدم مکمل ہو جائے تو '
         'اسے نشان زد کریں۔ آپ ہر قدم سن سکتے ہیں۔',
+    'Bu rehberler size resmi yolu adım adım gösterir. Bir adımı '
+        'diğerinin ardından yapınız ve bir adımı bitirdiğinizde '
+        'işaretleyiniz.',
   );
 
   /// Progress line: how many steps of a track are done.
@@ -131,6 +141,7 @@ class GuideStrings {
     '$done از $total مرحله انجام شد',
     'تم إنجاز $done من $total خطوات',
     '$total مراحل میں سے $done مکمل',
+    '$total adımın $done tanesi tamamlandı',
   );
 
   /// Plain step count for small labels.
@@ -142,6 +153,7 @@ class GuideStrings {
     '$total مرحله',
     '$total خطوات',
     '$total مراحل',
+    '$total adım',
   );
 
   /// Heading of the documents list on a step page.
@@ -153,11 +165,12 @@ class GuideStrings {
     'این مدارک را لازم دارید',
     'الأوراق التي تحتاجها',
     'آپ کو درکار دستاویزات',
+    'İhtiyacınız olan belgeler',
   );
 
   /// Heading of the warning box on a step page.
   static String warningTitle(String lang) =>
-      _s(lang, 'Warning', 'Warnung', 'خبرداری', 'هشدار', 'تحذير', 'انتباہ');
+      _s(lang, 'Warning', 'Warnung', 'خبرداری', 'هشدار', 'تحذير', 'انتباہ', 'Uyarı');
 
   /// The done button on a step page, when the step is open.
   static String markDone(String lang) => _s(
@@ -168,6 +181,7 @@ class GuideStrings {
     'تمام شده علامت بزن',
     'علّم كمنتهية',
     'مکمل کے طور پر نشان زد کریں',
+    'Tamamlandı olarak işaretleyiniz',
   );
 
   /// The same button, when the step is already done.
@@ -179,6 +193,7 @@ class GuideStrings {
     'تمام شد. برای برگرداندن بزنید',
     'انتهت. اضغط للتراجع',
     'مکمل ہو گیا۔ واپس کرنے کے لیے ٹیپ کریں',
+    'Tamamlandı. Geri almak için dokununuz',
   );
 
   /// Honest note at the bottom of the guides home.
@@ -197,6 +212,8 @@ class GuideStrings {
         'تتغير. افحص دائمًا الصفحات الرسمية.',
     'رہنمائیں سرکاری عمل کی وضاحت کرتی ہیں۔ قوانین اور رقوم '
         'بدل سکتی ہیں۔ ہمیشہ سرکاری ویب سائٹس جانچیں۔',
+    'Rehberler resmi süreci açıklar. Kurallar ve tutarlar '
+        'değişebilir. Her zaman resmi sayfaları kontrol ediniz.',
   );
 
   /// The "last checked" line under the footer note.
@@ -208,6 +225,7 @@ class GuideStrings {
     'آخرین بررسی: نوامبر 2026',
     'آخر فحص: نوفمبر 2026',
     'آخری جانچ: نومبر 2026',
+    'Son kontrol: Kasım 2026',
   );
 
   /// Button label for an in-app jump action.
@@ -222,6 +240,7 @@ class GuideStrings {
           'جای Ausbildung را جستجو کنید',
           'ابحث عن أماكن تدريب مهني',
           'Ausbildung کی جگہیں تلاش کریں',
+          'Ausbildung yerleri arayınız',
         );
       case GuideAction.cvBuilder:
         return _s(
@@ -232,6 +251,7 @@ class GuideStrings {
           'CV خود را بسازید',
           'اصنع سيرتك الذاتية (CV)',
           'اپنا CV بنائیں',
+          'CV\'nizi oluşturunuz',
         );
       case GuideAction.coverLetter:
         return _s(
@@ -242,6 +262,7 @@ class GuideStrings {
           'نامه پوششی بنویسید',
           'اكتب رسالة تقديم',
           'کور لیٹر لکھیں',
+          'Bir ön yazı yazınız',
         );
       case GuideAction.officialLetters:
         return _s(
@@ -252,6 +273,7 @@ class GuideStrings {
           'نامه‌های رسمی را باز کنید',
           'افتح الرسائل الرسمية',
           'سرکاری خطوط کھولیں',
+          'Resmi mektupları açınız',
         );
       case GuideAction.deutschCourses:
         return _s(
@@ -262,6 +284,7 @@ class GuideStrings {
           'دوره آلمانی پیدا کنید',
           'ابحث عن دورة لغة ألمانية',
           'جرمن کورس تلاش کریں',
+          'Bir Almanca kursu bulunuz',
         );
       case GuideAction.examGuide:
         return _s(
@@ -272,6 +295,7 @@ class GuideStrings {
           'راهنمای امتحان را باز کنید',
           'افتح دليل الامتحان',
           'امتحان کی رہنما کھولیں',
+          'Sınav rehberini açınız',
         );
     }
   }

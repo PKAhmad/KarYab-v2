@@ -195,6 +195,8 @@ class _ChooseCvTypeScreenState extends State<ChooseCvTypeScreen> {
         return 'أنشئ مستندات طلبك';
       case 'ur':
         return 'اپنی درخواست کی دستاویزات بنائیں';
+      case 'tr':
+        return 'Başvuru Belgelerinizi Oluşturun';
       default:
         return 'Create Application Documents';
     }
@@ -210,6 +212,8 @@ class _ChooseCvTypeScreenState extends State<ChooseCvTypeScreen> {
         return 'اختر المستند الذي تريد إنشاءه';
       case 'ur':
         return 'وہ دستاویز چنیں جو آپ بنانا چاہتے ہیں';
+      case 'tr':
+        return 'Oluşturmak istediğiniz belgeyi seçin';
       default:
         return 'Choose which document you want to create';
     }
@@ -230,6 +234,8 @@ class _ChooseCvTypeScreenState extends State<ChooseCvTypeScreen> {
         return 'تُنشأ تلقائيا من معلوماتك المحفوظة';
       case 'ur':
         return 'آپ کی محفوظ معلومات سے خودکار طور پر بنتا ہے';
+      case 'tr':
+        return 'Kaydedilmiş bilgilerinizden otomatik olarak oluşturulur';
       default:
         return 'Auto-generated from your saved details';
     }
@@ -249,6 +255,8 @@ class _ChooseCvTypeScreenState extends State<ChooseCvTypeScreen> {
         return 'صفحة غلاف الطلب، تُنشأ تلقائيا';
       case 'ur':
         return 'درخواست کا سرورق، خودکار طور پر بنتا ہے';
+      case 'tr':
+        return 'Başvuru kapak sayfası, otomatik olarak oluşturulur';
       default:
         return 'Application cover page, auto-generated';
     }
@@ -264,6 +272,8 @@ class _ChooseCvTypeScreenState extends State<ChooseCvTypeScreen> {
         return 'أضف معلوماتك الشخصية أولا عن طريق إنشاء سيرة ذاتية';
       case 'ur':
         return 'اپنی تفصیلات شامل کرنے کے لیے پہلے نوکری کا CV یا Ausbildung CV بنائیں';
+      case 'tr':
+        return 'Bilgilerinizi eklemek için lütfen önce bir İş CV’si veya Ausbildung CV’si oluşturun';
       default:
         return 'Please create a Job CV or Ausbildung CV first to add your details';
     }
@@ -279,6 +289,8 @@ class _ChooseCvTypeScreenState extends State<ChooseCvTypeScreen> {
         return 'سيرة ذاتية للوظيفة';
       case 'ur':
         return 'نوکری کا CV';
+      case 'tr':
+        return 'İş CV’si';
       default:
         return 'Job CV';
     }
@@ -294,6 +306,8 @@ class _ChooseCvTypeScreenState extends State<ChooseCvTypeScreen> {
         return 'للبحث عن وظيفة';
       case 'ur':
         return 'جرمنی میں نوکری تلاش کرنے کے لیے';
+      case 'tr':
+        return 'Almanya’da iş bulmak için';
       default:
         return 'For finding a job in Germany';
     }
@@ -312,6 +326,8 @@ class _ChooseCvTypeScreenState extends State<ChooseCvTypeScreen> {
         return 'للتقدم إلى التدريب المهني (Ausbildung)';
       case 'ur':
         return 'Ausbildung کے لیے درخواست دینے کے واسطے';
+      case 'tr':
+        return 'Mesleki eğitime (Ausbildung) başvurmak için';
       default:
         return 'For applying to vocational training (Ausbildung)';
     }

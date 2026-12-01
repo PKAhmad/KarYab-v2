@@ -103,6 +103,7 @@ class _Cat {
   final String arTts;
   final String ur;
   final String urTts;
+  final String tr;
 
   const _Cat(
     this.key,
@@ -117,6 +118,7 @@ class _Cat {
     this.arTts,
     this.ur,
     this.urTts,
+    this.tr,
   );
 
   String label(String lang) {
@@ -124,6 +126,7 @@ class _Cat {
     if (lang == 'fa') return fa;
     if (lang == 'ar') return ar;
     if (lang == 'ur') return ur;
+    if (lang == 'tr') return tr;
     return en;
   }
 
@@ -182,6 +185,7 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
       'كل الوظائف',
       'تمام',
       'تمام ملازمتیں',
+      'Tümü',
     ),
     _Cat(
       'Construction',
@@ -196,6 +200,7 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
       'عمل البناء',
       'تعمیرات',
       'تعمیراتی کام',
+      'İnşaat',
     ),
     _Cat(
       'Cleaning',
@@ -210,6 +215,7 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
       'التنظيف',
       'صفائی',
       'صفائی',
+      'Temizlik',
     ),
     _Cat(
       'Kitchen',
@@ -224,6 +230,7 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
       'الطبخ',
       'باورچی خانہ',
       'کھانا پکانا',
+      'Mutfak',
     ),
     _Cat(
       'Driving',
@@ -238,6 +245,7 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
       'قيادة السيارة',
       'ڈرائیونگ',
       'گاڑی چلانا',
+      'Araç kullanma',
     ),
     _Cat(
       'Warehouse',
@@ -252,6 +260,7 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
       'عمل المستودع',
       'گودام',
       'گودام کا کام',
+      'Depo',
     ),
     _Cat(
       'Security',
@@ -266,6 +275,7 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
       'الأمن',
       'سیکیورٹی',
       'سیکیورٹی',
+      'Güvenlik',
     ),
     _Cat(
       'Packing',
@@ -280,6 +290,7 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
       'التغليف',
       'پیکنگ',
       'پیکنگ',
+      'Paketleme',
     ),
     _Cat(
       'DHL',
@@ -294,6 +305,7 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
       'دي إتش إل',
       'DHL',
       'ڈی ایچ ایل',
+      'DHL',
     ),
     _Cat(
       'Amazon',
@@ -308,6 +320,7 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
       'أمازون',
       'ایمیزون',
       'ایمیزون',
+      'Amazon',
     ),
   ];
 
@@ -683,6 +696,8 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
         return 'ابحث عن وظائف';
       case 'ur':
         return 'ملازمتیں تلاش کریں';
+      case 'tr':
+        return 'İş Bulun';
       default:
         return 'Find Jobs';
     }
@@ -698,6 +713,8 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
         return 'اكتب اسم المدينة هنا';
       case 'ur':
         return 'یہاں شہر کا نام لکھیں';
+      case 'tr':
+        return 'Şehir adını buraya yazın';
       default:
         return 'Enter city name';
     }
@@ -713,6 +730,8 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
         return 'يجري البحث عن وظائف قريبة منك...';
       case 'ur':
         return 'آپ کے قریب ملازمتیں تلاش کی جا رہی ہیں...';
+      case 'tr':
+        return 'Size yakın işler aranıyor...';
       default:
         return 'Finding jobs near you...';
     }
@@ -725,6 +744,7 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
     required String fa,
     required String ar,
     required String ur,
+    required String tr,
   }) {
     switch (_lang) {
       case 'ps':
@@ -735,6 +755,8 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
         return ar;
       case 'ur':
         return ur;
+      case 'tr':
+        return tr;
       case 'de':
         return de;
       default:
@@ -766,6 +788,7 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
           fa: 'اتصال اینترنت وجود ندارد. اتصال خود را بررسی کنید و دوباره تلاش کنید.',
           ar: 'لا يوجد اتصال بالإنترنت. تحقق من اتصالك وحاول مرة أخرى.',
           ur: 'انٹرنیٹ نہیں ہے۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔',
+          tr: 'İnternet bağlantısı yok. Lütfen bağlantınızı kontrol edip tekrar deneyin.',
         );
       case _JobsErrorKind.timeout:
         return _msg(
@@ -775,6 +798,7 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
           fa: 'سرور خیلی کند پاسخ می‌دهد. دوباره تلاش کنید.',
           ar: 'الخادم بطيء جدا في الرد. حاول مرة أخرى.',
           ur: 'سرور بہت آہستہ جواب دے رہا ہے۔ دوبارہ کوشش کریں۔',
+          tr: 'Sunucu çok yavaş yanıt veriyor. Lütfen tekrar deneyin.',
         );
       case _JobsErrorKind.unavailable:
         return _msg(
@@ -784,6 +808,7 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
           fa: 'سرویس کاریابی موقتا در دسترس نیست. بعدا دوباره تلاش کنید.',
           ar: 'خدمة الوظائف غير متاحة مؤقتا. حاول مرة أخرى لاحقا.',
           ur: 'ملازمتوں کی سروس اس وقت دستیاب نہیں ہے۔ بعد میں دوبارہ کوشش کریں۔',
+          tr: 'İş servisi geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin.',
         );
     }
   }
@@ -795,6 +820,7 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
     fa: 'کاری یافت نشد',
     ar: 'لم يتم العثور على وظائف',
     ur: 'ملازمتیں نہیں ملیں',
+    tr: 'İş bulunamadı',
   );
 
   String get _emptySuggestion => _msg(
@@ -804,6 +830,7 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
     fa: 'فاصله یا نوع کار دیگری را امتحان کنید',
     ar: 'حاول اختيار مسافة أو نوع عمل آخر',
     ur: 'کوئی اور فاصلہ یا ملازمت کی قسم آزمائیں',
+    tr: 'Başka bir mesafe veya iş türü deneyin',
   );
 
   String get _retryLabel {
@@ -816,6 +843,8 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
         return 'حاول مرة أخرى';
       case 'ur':
         return 'دوبارہ کوشش کریں';
+      case 'tr':
+        return 'Tekrar Deneyin';
       default:
         return 'Retry';
     }
@@ -831,6 +860,8 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
         return 'تقديم الطلب';
       case 'ur':
         return 'درخواست دیں';
+      case 'tr':
+        return 'Başvurun';
       default:
         return 'Apply';
     }
@@ -846,6 +877,8 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
         return 'ابحث عن عمل...';
       case 'ur':
         return 'ملازمت تلاش کریں...';
+      case 'tr':
+        return 'İş arayın...';
       default:
         return 'Search jobs...';
     }
@@ -877,6 +910,8 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
         return 'خدمة الموقع غير مفعلة. يرجى تفعيلها.';
       case 'ur':
         return 'مقام کی سروس بند ہے۔ براہ کرم اسے آن کریں۔';
+      case 'tr':
+        return 'Konum servisleri kapalı. Lütfen etkinleştirin.';
       default:
         return 'Location services are disabled. Please enable them.';
     }
@@ -892,6 +927,8 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
         return 'لم يتم منح إذن الموقع. يرجى كتابة مدينتك بنفسك.';
       case 'ur':
         return 'مقام کی اجازت نہیں ملی۔ براہ کرم اپنا شہر خود لکھیں۔';
+      case 'tr':
+        return 'Konum izni verilmedi. Lütfen şehrinizi kendiniz yazın.';
       default:
         return 'Location permission denied. Please enter your city manually.';
     }
@@ -907,6 +944,8 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
         return 'لم يتم العثور على مدينتك. يرجى كتابتها بنفسك.';
       case 'ur':
         return 'آپ کا شہر نہیں مل سکا۔ براہ کرم اسے خود لکھیں۔';
+      case 'tr':
+        return 'Şehriniz bulunamadı. Lütfen kendiniz yazın.';
       default:
         return 'Could not detect your city. Please enter it manually.';
     }
@@ -1094,9 +1133,9 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
             onSelect: (newLang) async {
               final provider = context.read<LanguageProvider>();
               final currentVoiceMode = provider.voiceMode;
-              // Switching TO English always forces the educated interface;
+              // Switching TO English or Turkish always forces the educated interface;
               // switching between Pashto/Dari leaves voiceMode untouched.
-              final voiceMode = newLang == 'en' ? false : currentVoiceMode;
+              final voiceMode = newLang == 'en' || newLang == 'tr' ? false : currentVoiceMode;
               final prefs = await SharedPreferences.getInstance();
               await prefs.setBool('voice_mode', voiceMode);
               await prefs.setString('app_language', newLang);
@@ -1572,6 +1611,8 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
         ? 'تظهر الوظائف التي تناسب مهاراتك'
         : _lang == 'ur'
         ? 'آپ کی مہارتوں کے مطابق ملازمتیں دکھائی جا رہی ہیں'
+        : _lang == 'tr'
+        ? 'Becerilerinize uygun işler gösteriliyor'
         : 'Showing jobs matching your skills';
     final showAllLabel = _lang == 'ps'
         ? 'ټول کارونه'
@@ -1581,6 +1622,8 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
         ? 'كل الوظائف'
         : _lang == 'ur'
         ? 'تمام ملازمتیں'
+        : _lang == 'tr'
+        ? 'Tüm İşleri Göster'
         : 'Show All Jobs';
 
     return Padding(
@@ -1729,6 +1772,8 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
         return 'للعثور على الوظائف، اكتب مدينتك أو استخدم موقعك';
       case 'ur':
         return 'ملازمتیں تلاش کرنے کے لیے اپنا شہر لکھیں یا اپنا مقام استعمال کریں';
+      case 'tr':
+        return 'İş bulmak için şehrinizi yazın veya konumunuzu kullanın';
       default:
         return 'Enter your city or use your location to find jobs near you';
     }
@@ -1744,6 +1789,8 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
         return 'استخدم موقعي';
       case 'ur':
         return 'میرا مقام استعمال کریں';
+      case 'tr':
+        return 'Konumumu kullan';
       default:
         return 'Use my location';
     }

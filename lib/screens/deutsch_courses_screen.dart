@@ -107,7 +107,9 @@ class _DeutschCoursesScreenState extends State<DeutschCoursesScreen> {
                     ? 'يرجى كتابة اسم مدينتك أولا'
                     : _lang == 'ur'
                         ? 'براہ کرم پہلے اپنے شہر کا نام لکھیں'
-                        : 'Please enter your city name first',
+                        : _lang == 'tr'
+                            ? 'Lütfen önce şehrinizin adını yazın'
+                            : 'Please enter your city name first',
       );
       return;
     }
@@ -139,6 +141,7 @@ class _DeutschCoursesScreenState extends State<DeutschCoursesScreen> {
       case 'fa': return 'دوره‌های زبان آلمانی';
       case 'ar': return 'دورات اللغة الألمانية';
       case 'ur': return 'جرمن زبان کے کورسز';
+      case 'tr': return 'Almanca Kursları';
       default:   return 'German Courses';
     }
   }
@@ -157,6 +160,10 @@ class _DeutschCoursesScreenState extends State<DeutschCoursesScreen> {
       case 'ur':
         return 'مفت اور سستے جرمن کورسز BAMF انضمام کورسز '
             'اور مقامی VHS مراکز کے ذریعے دستیاب ہیں۔';
+      case 'tr':
+        return 'Ücretsiz ve düşük ücretli Almanca kursları BAMF '
+            'entegrasyon kursları ve yerel Volkshochschule (VHS) '
+            'merkezleri aracılığıyla sunulmaktadır.';
       default:
         return 'Free and low-cost German courses are available through '
             'BAMF integration courses and local Volkshochschule (VHS) centers.';
@@ -169,6 +176,7 @@ class _DeutschCoursesScreenState extends State<DeutschCoursesScreen> {
       case 'fa': return 'شهر خود را بنویسید (برای VHS)';
       case 'ar': return 'اكتب مدينتك (للبحث في VHS)';
       case 'ur': return 'اپنا شہر لکھیں (VHS کے لیے)';
+      case 'tr': return 'Şehriniz (VHS araması için)';
       default:   return 'Your city (for VHS search)';
     }
   }
@@ -183,6 +191,8 @@ class _DeutschCoursesScreenState extends State<DeutschCoursesScreen> {
         return 'يجب أن تكتب الرمز البريدي الخاص بك على موقع BAMF';
       case 'ur':
         return 'آپ کو BAMF کی ویب سائٹ پر اپنا پوسٹل کوڈ لکھنا ہوگا';
+      case 'tr':
+        return 'BAMF web sitesinde posta kodunuzu girmeniz gerekecektir';
       default:
         return "You'll need to enter your postal code on the BAMF website";
     }
@@ -198,6 +208,8 @@ class _DeutschCoursesScreenState extends State<DeutschCoursesScreen> {
         return 'يجب أن تكتب مدينتك على موقع VHS';
       case 'ur':
         return 'آپ کو VHS کی ویب سائٹ پر اپنا شہر لکھنا ہوگا';
+      case 'tr':
+        return 'VHS web sitesinde şehrinizi girmeniz gerekecektir';
       default:
         return "You'll need to enter your city on the VHS website";
     }
@@ -245,7 +257,9 @@ class _DeutschCoursesScreenState extends State<DeutschCoursesScreen> {
                                       ? 'دورة الاندماج BAMF'
                                       : _lang == 'ur'
                                           ? 'BAMF انضمام کورس'
-                                          : 'BAMF Integration Course',
+                                          : _lang == 'tr'
+                                              ? 'BAMF Entegrasyon Kursu'
+                                              : 'BAMF Integration Course',
                           desc: _lang == 'ps'
                               ? 'رسمي آلماني + ادغام کورس، ډیری وخت وړیا'
                               : _lang == 'fa'
@@ -254,7 +268,9 @@ class _DeutschCoursesScreenState extends State<DeutschCoursesScreen> {
                                       ? 'دورة ألمانية رسمية ودورة اندماج، غالبا مجانية'
                                       : _lang == 'ur'
                                           ? 'سرکاری جرمن اور انضمام کورس، اکثر مفت'
-                                          : 'Official German + integration course, often free depending on your status',
+                                          : _lang == 'tr'
+                                              ? 'Resmi Almanca ve entegrasyon kursu, durumunuza bağlı olarak genellikle ücretsizdir'
+                                              : 'Official German + integration course, often free depending on your status',
                           ttsTitle: _lang == 'ps'
                               ? 'د BAMF ادغام کورس'
                               : _lang == 'ar'
@@ -285,7 +301,9 @@ class _DeutschCoursesScreenState extends State<DeutschCoursesScreen> {
                                       ? 'ابحث عن دورات VHS قريبة منك'
                                       : _lang == 'ur'
                                           ? 'اپنے قریب VHS کورسز تلاش کریں'
-                                          : 'Find VHS Courses Near You',
+                                          : _lang == 'tr'
+                                              ? 'Yakınınızdaki VHS Kurslarını Bulun'
+                                              : 'Find VHS Courses Near You',
                           desc: _lang == 'ps'
                               ? 'د خپل ښار له مخې آلماني کورسونه ومومئ'
                               : _lang == 'fa'
@@ -294,7 +312,9 @@ class _DeutschCoursesScreenState extends State<DeutschCoursesScreen> {
                                       ? 'ابحث عن دورات ألمانية حسب مدينتك'
                                       : _lang == 'ur'
                                           ? 'اپنے شہر کے مطابق جرمن کورسز تلاش کریں'
-                                          : 'Search German courses by city',
+                                          : _lang == 'tr'
+                                              ? 'Şehrinize göre Almanca kursları arayın'
+                                              : 'Search German courses by city',
                           ttsTitle: _lang == 'ps'
                               ? 'نږدې VHS کورسونه ومومئ'
                               : _lang == 'ar'

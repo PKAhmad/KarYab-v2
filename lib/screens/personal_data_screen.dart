@@ -216,6 +216,7 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
       case 'fa': return 'اطلاعات شخصی';
       case 'ar': return 'المعلومات الشخصية';
       case 'ur': return 'ذاتی معلومات';
+      case 'tr': return 'Kişisel Bilgiler';
       default:   return 'Personal Information';
     }
   }
@@ -226,6 +227,7 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
       case 'fa': return 'این اطلاعات را یک بار پر کنید، هر بار استفاده می‌شود';
       case 'ar': return 'املأ هذه المعلومات مرة واحدة، وستستخدم في كل مرة';
       case 'ur': return 'یہ معلومات ایک بار بھریں، پھر ہر بار استعمال ہوں گی';
+      case 'tr': return 'Bu bilgileri bir kez doldurun, her seferinde kullanılacaktır';
       default:   return 'Fill this in once - it will be reused every time';
     }
   }
@@ -236,6 +238,7 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
       case 'fa': return 'لطفاً همه فیلدهای ضروری را پر کنید';
       case 'ar': return 'املأ جميع الحقول المطلوبة من فضلك';
       case 'ur': return 'براہ کرم تمام ضروری خانے بھریں';
+      case 'tr': return 'Lütfen gerekli tüm alanları doldurun';
       default:   return 'Please fill in all required fields';
     }
   }
@@ -246,6 +249,7 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
       case 'fa': return 'نام کامل خود را بنویسید';
       case 'ar': return 'اكتب اسمك الكامل';
       case 'ur': return 'اپنا پورا نام لکھیں';
+      case 'tr': return 'Tam adınızı yazın';
       default:   return 'Enter your full name';
     }
   }
@@ -256,6 +260,7 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
       case 'fa': return 'خیابان، شماره، شهر و کد پستی';
       case 'ar': return 'الشارع، الرقم، المدينة والرمز البريدي';
       case 'ur': return 'گلی، نمبر، شہر اور پوسٹ کوڈ';
+      case 'tr': return 'Sokak, numara, şehir ve posta kodu';
       default:   return 'e.g. Musterstraße 12, 37073 Göttingen';
     }
   }
@@ -266,6 +271,7 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
       case 'fa': return 'ادامه →';
       case 'ar': return 'متابعة →';
       case 'ur': return 'جاری رکھیں →';
+      case 'tr': return 'Devam et →';
       default:   return 'Continue →';
     }
   }
@@ -301,6 +307,7 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
                                 : _lang == 'fa' ? '۱. نام کامل شما چیست؟'
                                 : _lang == 'ar' ? '١. ما اسمك الكامل؟'
                                 : _lang == 'ur' ? '1. آپ کا پورا نام کیا ہے؟'
+                                : _lang == 'tr' ? '1. Tam adınız nedir?'
                                 : '1. What is your full name?',
                             isRtl: _isRtl,
                             showSpeaker: _showSpeaker,
@@ -314,6 +321,7 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
                                 : _lang == 'fa' ? '۲. تاریخ تولد شما؟'
                                 : _lang == 'ar' ? '٢. ما تاريخ ميلادك؟'
                                 : _lang == 'ur' ? '2. آپ کی تاریخ پیدائش کیا ہے؟'
+                                : _lang == 'tr' ? '2. Doğum tarihiniz nedir?'
                                 : '2. Date of birth?',
                             isRtl: _isRtl,
                             showSpeaker: _showSpeaker,
@@ -342,6 +350,7 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
                                 : _lang == 'fa' ? '۳. از کدام کشور هستید؟'
                                 : _lang == 'ar' ? '٣. من أي بلد أنت؟'
                                 : _lang == 'ur' ? '3. آپ کس ملک سے ہیں؟'
+                                : _lang == 'tr' ? '3. Hangi ülkedensiniz?'
                                 : '3. Which country are you from?',
                             isRtl: _isRtl,
                             showSpeaker: _showSpeaker,
@@ -360,6 +369,7 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
                                 : _lang == 'fa' ? '۴. شماره تلفن شما'
                                 : _lang == 'ar' ? '٤. رقم هاتفك'
                                 : _lang == 'ur' ? '4. آپ کا فون نمبر'
+                                : _lang == 'tr' ? '4. Telefon numaranız'
                                 : '4. Your phone number',
                             isRtl: _isRtl,
                             showSpeaker: _showSpeaker,
@@ -382,6 +392,7 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
                                 : _lang == 'fa' ? '۵. ایمیل شما'
                                 : _lang == 'ar' ? '٥. بريدك الإلكتروني'
                                 : _lang == 'ur' ? '5. آپ کا ای میل'
+                                : _lang == 'tr' ? '5. E-posta adresiniz'
                                 : '5. Your email address',
                             isRtl: _isRtl,
                             showSpeaker: _showSpeaker,
@@ -399,6 +410,7 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
                                 : _lang == 'fa' ? '۶. آدرس شما در آلمان'
                                 : _lang == 'ar' ? '٦. عنوانك في ألمانيا'
                                 : _lang == 'ur' ? '6. جرمنی میں آپ کا پتہ'
+                                : _lang == 'tr' ? '6. Almanya\'daki adresiniz'
                                 : '6. Your address in Germany',
                             isRtl: _isRtl,
                             showSpeaker: _showSpeaker,
@@ -419,6 +431,7 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
                                 : _lang == 'fa' ? '۷. عکس خود را اضافه کنید (اختیاری)'
                                 : _lang == 'ar' ? '٧. أضف صورتك (اختياري)'
                                 : _lang == 'ur' ? '7. اپنی تصویر شامل کریں (اختیاری)'
+                                : _lang == 'tr' ? '7. Fotoğrafınızı ekleyin (isteğe bağlı)'
                                 : '7. Add your photo (optional)',
                             isRtl: _isRtl,
                             showSpeaker: _showSpeaker,
@@ -526,13 +539,13 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
 
   Widget _countryPicker() {
     const countries = [
-      ['af', 'Afghanistan', 'افغانستان', 'افغانستان', 'أفغانستان', 'افغانستان'],
-      ['pk', 'Pakistan',    'پاکستان',   'پاکستان',   'باكستان', 'پاکستان'],
-      ['ir', 'Iran',        'ایران',      'ایران',      'إيران', 'ایران'],
-      ['iq', 'Iraq',        'عراق',       'عراق',       'العراق', 'عراق'],
-      ['sy', 'Syria',       'سوریه',     'سوریه',     'سوريا', 'شام'],
-      ['so', 'Somalia',     'سومالیا',   'سومالیا',   'الصومال', 'صومالیہ'],
-      ['er', 'Eritrea',     'اریتریا',   'اریتریا',   'إريتريا', 'اریٹریا'],
+      ['af', 'Afghanistan', 'افغانستان', 'افغانستان', 'أفغانستان', 'افغانستان', 'Afganistan'],
+      ['pk', 'Pakistan',    'پاکستان',   'پاکستان',   'باكستان', 'پاکستان', 'Pakistan'],
+      ['ir', 'Iran',        'ایران',      'ایران',      'إيران', 'ایران', 'İran'],
+      ['iq', 'Iraq',        'عراق',       'عراق',       'العراق', 'عراق', 'Irak'],
+      ['sy', 'Syria',       'سوریه',     'سوریه',     'سوريا', 'شام', 'Suriye'],
+      ['so', 'Somalia',     'سومالیا',   'سومالیا',   'الصومال', 'صومالیہ', 'Somali'],
+      ['er', 'Eritrea',     'اریتریا',   'اریتریا',   'إريتريا', 'اریٹریا', 'Eritre'],
     ];
     final presetCodes = countries.map((c) => c[1]).toSet();
     final isCustom = _country != null && !presetCodes.contains(_country);
@@ -544,7 +557,7 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
           spacing: 8,
           runSpacing: 8,
           children: countries.map((c) {
-            final lbl = _lang == 'ps' ? c[2] : _lang == 'fa' ? c[3] : _lang == 'ar' ? c[4] : _lang == 'ur' ? c[5] : c[1];
+            final lbl = _lang == 'ps' ? c[2] : _lang == 'fa' ? c[3] : _lang == 'ar' ? c[4] : _lang == 'ur' ? c[5] : _lang == 'tr' ? c[6] : c[1];
             final sel = _country == c[1];
             return GestureDetector(
               onTap: () => setState(() {
@@ -605,6 +618,7 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
       case 'fa': return 'دیگر (خودتان بنویسید)';
       case 'ar': return 'أخرى (اكتب بنفسك)';
       case 'ur': return 'دیگر (خود لکھیں)';
+      case 'tr': return 'Diğer (kendiniz yazın)';
       default:   return 'Other / type your own';
     }
   }
@@ -615,6 +629,7 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
       case 'fa': return 'اینجا بنویسید...';
       case 'ar': return 'اكتب هنا...';
       case 'ur': return 'یہاں لکھیں...';
+      case 'tr': return 'Buraya yazın...';
       default:   return 'Type your answer...';
     }
   }
@@ -708,9 +723,11 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
                     ? 'اسمح بالوصول إلى الكاميرا في الإعدادات من فضلك'
                     : _lang == 'ur'
                     ? 'براہ کرم ترتیبات میں کیمرے کی اجازت دیں'
+                    : _lang == 'tr'
+                    ? 'Lütfen Ayarlar\'da kamera erişimine izin verin'
                     : 'Please allow camera access in Settings'),
             action: SnackBarAction(
-              label: _lang == 'ps' ? 'ترتیبات' : _lang == 'ar' ? 'الإعدادات' : _lang == 'ur' ? 'ترتیبات' : 'Settings',
+              label: _lang == 'ps' ? 'ترتیبات' : _lang == 'ar' ? 'الإعدادات' : _lang == 'ur' ? 'ترتیبات' : _lang == 'tr' ? 'Ayarlar' : 'Settings',
               onPressed: () => openAppSettings(),
             ),
             backgroundColor: Colors.red,
@@ -798,13 +815,13 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
           children: [
             _photoBtn(
               icon: Icons.camera_alt_rounded,
-              label: _lang == 'ps' ? 'کیمره' : _lang == 'fa' ? 'کیمره' : _lang == 'ar' ? 'الكاميرا' : _lang == 'ur' ? 'کیمرا' : 'Camera',
+              label: _lang == 'ps' ? 'کیمره' : _lang == 'fa' ? 'کیمره' : _lang == 'ar' ? 'الكاميرا' : _lang == 'ur' ? 'کیمرا' : _lang == 'tr' ? 'Kamera' : 'Camera',
               onTap: () => _pickPhoto(ImageSource.camera),
             ),
             const SizedBox(width: 12),
             _photoBtn(
               icon: Icons.photo_library_rounded,
-              label: _lang == 'ps' ? 'ګالري' : _lang == 'fa' ? 'گالری' : _lang == 'ar' ? 'المعرض' : _lang == 'ur' ? 'گیلری' : 'Gallery',
+              label: _lang == 'ps' ? 'ګالري' : _lang == 'fa' ? 'گالری' : _lang == 'ar' ? 'المعرض' : _lang == 'ur' ? 'گیلری' : _lang == 'tr' ? 'Galeri' : 'Gallery',
               onTap: () => _pickPhoto(ImageSource.gallery),
             ),
           ],
@@ -813,7 +830,7 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
         GestureDetector(
           onTap: () => setState(() => _photoPath = null),
           child: Text(
-            _lang == 'ps' ? 'اوس پریږدئ' : _lang == 'fa' ? 'فعلاً رد کنید' : _lang == 'ar' ? 'تخط الآن' : _lang == 'ur' ? 'ابھی چھوڑ دیں' : 'Skip for now',
+            _lang == 'ps' ? 'اوس پریږدئ' : _lang == 'fa' ? 'فعلاً رد کنید' : _lang == 'ar' ? 'تخط الآن' : _lang == 'ur' ? 'ابھی چھوڑ دیں' : _lang == 'tr' ? 'Şimdilik atla' : 'Skip for now',
             style: const TextStyle(
               color: _muted,
               fontSize: 13,
@@ -1002,7 +1019,7 @@ class _DobRow extends StatelessWidget {
       children: [
         Expanded(
           child: _Drop(
-            hint: lang == 'ps' ? 'ورځ' : lang == 'fa' ? 'روز' : lang == 'ar' ? 'يوم' : lang == 'ur' ? 'دن' : 'Day',
+            hint: lang == 'ps' ? 'ورځ' : lang == 'fa' ? 'روز' : lang == 'ar' ? 'يوم' : lang == 'ur' ? 'دن' : lang == 'tr' ? 'Gün' : 'Day',
             value: day?.toString(),
             items: List.generate(31, (i) => '${i + 1}'),
             onChanged: (v) => onChanged(int.tryParse(v ?? ''), month, year),
@@ -1011,7 +1028,7 @@ class _DobRow extends StatelessWidget {
         const SizedBox(width: 8),
         Expanded(
           child: _Drop(
-            hint: lang == 'ps' ? 'میاشت' : lang == 'fa' ? 'ماه' : lang == 'ar' ? 'شهر' : lang == 'ur' ? 'مہینہ' : 'Month',
+            hint: lang == 'ps' ? 'میاشت' : lang == 'fa' ? 'ماه' : lang == 'ar' ? 'شهر' : lang == 'ur' ? 'مہینہ' : lang == 'tr' ? 'Ay' : 'Month',
             value: month?.toString(),
             items: List.generate(12, (i) => '${i + 1}'),
             onChanged: (v) => onChanged(day, int.tryParse(v ?? ''), year),
@@ -1021,7 +1038,7 @@ class _DobRow extends StatelessWidget {
         Expanded(
           flex: 2,
           child: _Drop(
-            hint: lang == 'ps' ? 'کال' : lang == 'fa' ? 'سال' : lang == 'ar' ? 'سنة' : lang == 'ur' ? 'سال' : 'Year',
+            hint: lang == 'ps' ? 'کال' : lang == 'fa' ? 'سال' : lang == 'ar' ? 'سنة' : lang == 'ur' ? 'سال' : lang == 'tr' ? 'Yıl' : 'Year',
             value: year?.toString(),
             items: List.generate(60, (i) => '${2006 - i}'),
             onChanged: (v) => onChanged(day, month, int.tryParse(v ?? '')),

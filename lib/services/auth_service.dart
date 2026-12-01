@@ -156,6 +156,7 @@ String authErrorMessage(AuthErrorKind kind, String lang) {
     required String fa,
     required String ar,
     required String ur,
+    required String tr,
   }) {
     switch (lang) {
       case 'de':
@@ -168,6 +169,8 @@ String authErrorMessage(AuthErrorKind kind, String lang) {
         return ar;
       case 'ur':
         return ur;
+      case 'tr':
+        return tr;
       default:
         return en;
     }
@@ -182,6 +185,7 @@ String authErrorMessage(AuthErrorKind kind, String lang) {
         fa: 'این ایمیل درست نیست. لطفا بررسی کنید و دوباره تلاش کنید.',
         ar: 'هذا البريد الإلكتروني غير صحيح. من فضلك راجعه وحاول مرة أخرى.',
         ur: 'یہ ای میل پتہ درست نہیں ہے۔ براہ کرم اسے دیکھیں اور دوبارہ کوشش کریں۔',
+        tr: 'Bu e-posta adresi geçerli değil. Lütfen kontrol edin ve tekrar deneyin.',
       );
     case AuthErrorKind.weakPassword:
       return msg(
@@ -191,6 +195,7 @@ String authErrorMessage(AuthErrorKind kind, String lang) {
         fa: 'رمز عبور خیلی ضعیف است. حداقل 6 حرف استفاده کنید.',
         ar: 'كلمة المرور ضعيفة جدا. من فضلك استخدم 6 أحرف على الأقل.',
         ur: 'پاس ورڈ بہت کمزور ہے۔ براہ کرم کم از کم 6 حروف استعمال کریں۔',
+        tr: 'Şifre çok zayıf. Lütfen en az 6 karakter kullanın.',
       );
     case AuthErrorKind.emailAlreadyInUse:
       return msg(
@@ -200,6 +205,7 @@ String authErrorMessage(AuthErrorKind kind, String lang) {
         fa: 'با این ایمیل قبلا حساب ساخته شده است. لطفا وارد شوید.',
         ar: 'يوجد حساب بهذا البريد الإلكتروني من قبل. من فضلك سجل الدخول.',
         ur: 'اس ای میل سے پہلے ہی ایک اکاؤنٹ موجود ہے۔ براہ کرم اس کے بجائے سائن ان کریں۔',
+        tr: 'Bu e-posta ile zaten bir hesap var. Lütfen bunun yerine giriş yapın.',
       );
     case AuthErrorKind.wrongCredentials:
       return msg(
@@ -209,6 +215,7 @@ String authErrorMessage(AuthErrorKind kind, String lang) {
         fa: 'ایمیل یا رمز عبور درست نیست.',
         ar: 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
         ur: 'ای میل یا پاس ورڈ درست نہیں ہے۔',
+        tr: 'E-posta veya şifre doğru değil.',
       );
     case AuthErrorKind.userDisabled:
       return msg(
@@ -218,6 +225,7 @@ String authErrorMessage(AuthErrorKind kind, String lang) {
         fa: 'این حساب غیرفعال شده است.',
         ar: 'تم تعطيل هذا الحساب.',
         ur: 'یہ اکاؤنٹ بند کر دیا گیا ہے۔',
+        tr: 'Bu hesap devre dışı bırakıldı.',
       );
     case AuthErrorKind.network:
       return msg(
@@ -227,6 +235,7 @@ String authErrorMessage(AuthErrorKind kind, String lang) {
         fa: 'اتصال اینترنت وجود ندارد. اتصال خود را بررسی کنید و دوباره تلاش کنید.',
         ar: 'لا يوجد اتصال بالإنترنت. من فضلك راجع اتصالك وحاول مرة أخرى.',
         ur: 'انٹرنیٹ کنکشن نہیں ہے۔ براہ کرم اپنا کنکشن دیکھیں اور دوبارہ کوشش کریں۔',
+        tr: 'İnternet bağlantısı yok. Lütfen bağlantınızı kontrol edin ve tekrar deneyin.',
       );
     case AuthErrorKind.tooManyRequests:
       return msg(
@@ -236,6 +245,7 @@ String authErrorMessage(AuthErrorKind kind, String lang) {
         fa: 'تلاش‌های زیادی انجام شد. کمی صبر کنید و دوباره تلاش کنید.',
         ar: 'تمت محاولات كثيرة. من فضلك انتظر قليلا وحاول مرة أخرى.',
         ur: 'بہت زیادہ کوششیں ہو گئیں۔ براہ کرم تھوڑا انتظار کریں اور دوبارہ کوشش کریں۔',
+        tr: 'Çok fazla deneme yapıldı. Lütfen biraz bekleyin ve tekrar deneyin.',
       );
     case AuthErrorKind.googleCancelled:
       return msg(
@@ -245,6 +255,7 @@ String authErrorMessage(AuthErrorKind kind, String lang) {
         fa: 'ورود با Google لغو شد.',
         ar: 'تم إلغاء تسجيل الدخول بواسطة Google.',
         ur: 'Google سائن ان منسوخ ہو گیا۔',
+        tr: 'Google ile giriş iptal edildi.',
       );
     case AuthErrorKind.googleNotConfigured:
       return msg(
@@ -254,6 +265,7 @@ String authErrorMessage(AuthErrorKind kind, String lang) {
         fa: 'ورود با Google هنوز در دسترس نیست. لطفا از ایمیل استفاده کنید یا بدون حساب ادامه دهید.',
         ar: 'تسجيل الدخول بواسطة Google غير متاح بعد. من فضلك استخدم البريد الإلكتروني أو تابع بدون حساب.',
         ur: 'Google سائن ان ابھی دستیاب نہیں ہے۔ براہ کرم ای میل استعمال کریں یا اکاؤنٹ کے بغیر جاری رکھیں۔',
+        tr: 'Google ile giriş henüz kullanılamıyor. Lütfen e-posta kullanın veya hesapsız devam edin.',
       );
     case AuthErrorKind.requiresRecentLogin:
       return msg(
@@ -263,6 +275,7 @@ String authErrorMessage(AuthErrorKind kind, String lang) {
         fa: 'برای امنیت، اول خارج شوید و دوباره وارد شوید، بعد تلاش کنید.',
         ar: 'من أجل الأمان، من فضلك سجل الخروج ثم سجل الدخول مرة أخرى، ثم حاول مرة أخرى.',
         ur: 'حفاظت کے لیے، براہ کرم سائن آؤٹ کریں، دوبارہ سائن ان کریں اور پھر دوبارہ کوشش کریں۔',
+        tr: 'Güvenlik için lütfen çıkış yapın, tekrar giriş yapın ve sonra tekrar deneyin.',
       );
     case AuthErrorKind.unknown:
       return msg(
@@ -272,6 +285,7 @@ String authErrorMessage(AuthErrorKind kind, String lang) {
         fa: 'مشکلی پیش آمد. دوباره تلاش کنید.',
         ar: 'حدث خطأ ما. من فضلك حاول مرة أخرى.',
         ur: 'کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔',
+        tr: 'Bir şeyler ters gitti. Lütfen tekrar deneyin.',
       );
   }
 }

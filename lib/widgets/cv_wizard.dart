@@ -25,6 +25,8 @@ String wizardText(String lang, String key,
           return 'الخطوة $step من $total';
         case 'ur':
           return '$total میں سے مرحلہ $step';
+        case 'tr':
+          return '$total adımın $step. adımı';
         default:
           return 'Step $step of $total';
       }
@@ -38,6 +40,8 @@ String wizardText(String lang, String key,
           return 'رجوع';
         case 'ur':
           return 'واپس';
+        case 'tr':
+          return 'Geri';
         default:
           return 'Back';
       }
@@ -51,6 +55,8 @@ String wizardText(String lang, String key,
           return 'متابعة';
         case 'ur':
           return 'آگے بڑھیں';
+        case 'tr':
+          return 'Devam Edin';
         default:
           return 'Continue';
       }
@@ -64,6 +70,8 @@ String wizardText(String lang, String key,
           return 'تخطي';
         case 'ur':
           return 'چھوڑ دیں';
+        case 'tr':
+          return 'Atlayın';
         default:
           return 'Skip';
       }
@@ -77,6 +85,8 @@ String wizardText(String lang, String key,
           return 'معاينة';
         case 'ur':
           return 'پیش نظارہ';
+        case 'tr':
+          return 'Önizleme';
         default:
           return 'Preview';
       }
@@ -90,6 +100,8 @@ String wizardText(String lang, String key,
           return '$percent% اكتمل';
         case 'ur':
           return '$percent% مکمل';
+        case 'tr':
+          return '%$percent tamamlandı';
         default:
           return '$percent% done';
       }
@@ -111,6 +123,8 @@ String wizardSectionTitle(String lang, String section) {
           return 'التعليم';
         case 'ur':
           return 'تعلیم';
+        case 'tr':
+          return 'Eğitim';
         default:
           return 'Education';
       }
@@ -125,6 +139,8 @@ String wizardSectionTitle(String lang, String section) {
           return 'المهارات';
         case 'ur':
           return 'مہارتیں';
+        case 'tr':
+          return 'Beceriler';
         default:
           return section == 'esco' ? 'Skills (ESCO)' : 'Skills';
       }
@@ -138,6 +154,8 @@ String wizardSectionTitle(String lang, String section) {
           return 'الخبرة العملية';
         case 'ur':
           return 'کام کا تجربہ';
+        case 'tr':
+          return 'İş deneyimi';
         default:
           return 'Work experience';
       }
@@ -151,6 +169,8 @@ String wizardSectionTitle(String lang, String section) {
           return 'الأدوات والحاسوب';
         case 'ur':
           return 'اوزار اور کمپیوٹر';
+        case 'tr':
+          return 'Araçlar ve BT';
         default:
           return 'Tools and IT';
       }
@@ -164,6 +184,8 @@ String wizardSectionTitle(String lang, String section) {
           return 'اللغات';
         case 'ur':
           return 'زبانیں';
+        case 'tr':
+          return 'Diller';
         default:
           return 'Languages';
       }
@@ -177,6 +199,8 @@ String wizardSectionTitle(String lang, String section) {
           return 'الجاهزية';
         case 'ur':
           return 'دستیابی';
+        case 'tr':
+          return 'Müsaitlik';
         default:
           return 'Availability';
       }
@@ -190,6 +214,8 @@ String wizardSectionTitle(String lang, String section) {
           return 'نبذة قصيرة';
         case 'ur':
           return 'مختصر تعارف';
+        case 'tr':
+          return 'Profil özeti';
         default:
           return 'Profile summary';
       }

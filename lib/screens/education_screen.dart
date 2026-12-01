@@ -80,6 +80,7 @@ class _EducationScreenState extends State<EducationScreen> {
       case 'fa': return 'آیا می‌توانید بخوانید و بنویسید؟';
       case 'ar': return 'هل تستطيع القراءة والكتابة؟';
       case 'ur': return 'کیا آپ پڑھنا اور لکھنا جانتے ہیں؟';
+      case 'tr': return 'Okuma yazma biliyor musunuz?';
       default:   return 'Can you read and write?';
     }
   }
@@ -90,6 +91,7 @@ class _EducationScreenState extends State<EducationScreen> {
       case 'fa': return 'این به ما کمک می‌کند بهترین روش کمک را پیدا کنیم';
       case 'ar': return 'هذا يساعدنا أن نجد أفضل طريقة لمساعدتك';
       case 'ur': return 'اس سے ہم آپ کی مدد کا بہترین طریقہ تلاش کر سکیں گے';
+      case 'tr': return 'Bu, size en iyi şekilde nasıl yardımcı olabileceğimizi bulmamıza yardımcı olur';
       default:   return 'This helps us find the best way to assist you';
     }
   }
@@ -100,6 +102,7 @@ class _EducationScreenState extends State<EducationScreen> {
       case 'fa': return 'ادامه';
       case 'ar': return 'متابعة';
       case 'ur': return 'جاری رکھیں';
+      case 'tr': return 'Devam Et';
       default:   return 'Continue';
     }
   }
@@ -110,13 +113,15 @@ class _EducationScreenState extends State<EducationScreen> {
       case 'fa': return 'پاسخ شما به ما کمک می‌کند تجربه را شخصی‌سازی کنیم';
       case 'ar': return 'إجابتك تساعدنا أن نجعل تجربتك أفضل';
       case 'ur': return 'آپ کا جواب آپ کے تجربے کو بہتر بنانے میں ہماری مدد کرتا ہے';
+      case 'tr': return 'Cevabınız, deneyiminizi kişiselleştirmemize yardımcı olur';
       default:   return 'Your answer helps us personalize your experience';
     }
   }
 
   Future<void> _onContinue() async {
     if (_selectedCard == null) return;
-    final voiceMode = _selectedCard == 'no';
+    // Phase 18: Turkish is text-only, so it never enters voice mode.
+    final voiceMode = _selectedCard == 'no' && _lang != 'tr';
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('voice_mode', voiceMode);
     await prefs.setString('app_language', _lang);
@@ -437,6 +442,7 @@ class _OptionCard extends StatelessWidget {
         case 'fa': return 'بله، می‌توانم بخوانم و بنویسم';
         case 'ar': return 'نعم، أستطيع القراءة والكتابة';
         case 'ur': return 'جی ہاں، میں پڑھنا اور لکھنا جانتا ہوں';
+        case 'tr': return 'Evet, okuma yazma biliyorum';
         default:   return 'Yes, I can read & write';
       }
     } else {
@@ -445,6 +451,7 @@ class _OptionCard extends StatelessWidget {
         case 'fa': return 'نه، نمی‌توانم بخوانم یا بنویسم';
         case 'ar': return 'لا، لا أستطيع القراءة أو الكتابة';
         case 'ur': return 'نہیں، میں پڑھنا یا لکھنا نہیں جانتا';
+        case 'tr': return 'Hayır, okuma yazma bilmiyorum';
         default:   return 'No, I cannot read or write';
       }
     }
@@ -457,6 +464,7 @@ class _OptionCard extends StatelessWidget {
         case 'fa': return 'تحصیلاتی دارم';
         case 'ar': return 'أستطيع القراءة والكتابة بنفسي';
         case 'ur': return 'میں خود پڑھنا اور لکھنا جانتا ہوں';
+        case 'tr': return 'Biraz eğitimim var';
         default:   return 'I have some education';
       }
     } else {
@@ -465,6 +473,7 @@ class _OptionCard extends StatelessWidget {
         case 'fa': return 'به راهنمایی صوتی نیاز دارم';
         case 'ar': return 'أحتاج إلى إرشاد صوتي';
         case 'ur': return 'مجھے آواز کی رہنمائی چاہیے';
+        case 'tr': return 'Sesli rehberliğe ihtiyacım var';
         default:   return 'I need voice guidance';
       }
     }

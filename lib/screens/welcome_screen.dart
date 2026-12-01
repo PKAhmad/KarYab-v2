@@ -7,7 +7,7 @@ import '../services/analytics_service.dart';
 import '../services/tts_service.dart';
 import '../utils/navigation_helpers.dart';
 
-enum AppLanguage { pashto, dari, arabic, urdu, english }
+enum AppLanguage { pashto, dari, arabic, urdu, turkish, english }
 
 class LanguageOption {
   final AppLanguage id;
@@ -62,6 +62,12 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       hasVoice: true,
     ),
     LanguageOption(
+      id: AppLanguage.turkish,
+      title: 'Turkish',
+      nativeTitle: 'Türkçe',
+      hasVoice: false,
+    ),
+    LanguageOption(
       id: AppLanguage.english,
       title: 'English',
       nativeTitle: null,
@@ -90,6 +96,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       case AppLanguage.urdu:
         langCode = 'ur';
         break;
+      case AppLanguage.turkish:
+        langCode = 'tr';
+        break;
       case AppLanguage.english:
         langCode = 'en';
         break;
@@ -100,7 +109,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     // whether to route through Permissions (first run only) or straight to
     // Introduction, since voiceMode isn't known until the user answers
     // there.
-    if (langCode != 'en') {
+    if (langCode != 'en' && langCode != 'tr') {
       Navigator.pushNamed(
         context,
         '/education',
@@ -109,7 +118,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       return;
     }
 
-    // English skips Education entirely and is treated as "educated" by
+    // English and Turkish skip Education entirely and are treated as "educated" by
     // default, so mute voice here too — same default the 'yes' branch in
     // education_screen.dart sets for Pashto/Dari. Permissions (shown once
     // per install) still sits right after Welcome.

@@ -1558,7 +1558,7 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
   // ── Strings ─────────────────────────────────────────────────────────────
 
   String t(String key) {
-    String pick(String ps, String fa, String en, String ar, String ur) {
+    String pick(String ps, String fa, String en, String ar, String ur, String tr) {
       switch (_lang) {
         case 'ps':
           return ps;
@@ -1568,6 +1568,8 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
           return ar;
         case 'ur':
           return ur;
+        case 'tr':
+          return tr;
         default:
           return en;
       }
@@ -1575,33 +1577,33 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
 
     switch (key) {
       case 'title':
-        return pick('پوښتنلیک', 'نامه پوششی', 'Cover letter', 'رسالة التغطية', 'کور لیٹر');
+        return pick('پوښتنلیک', 'نامه پوششی', 'Cover letter', 'رسالة التغطية', 'کور لیٹر', 'Ön Yazı');
       case 'setupTitle':
-        return pick('نوی لیک', 'نامه جدید', 'New letter', 'رسالة جديدة', 'نیا خط');
+        return pick('نوی لیک', 'نامه جدید', 'New letter', 'رسالة جديدة', 'نیا خط', 'Yeni Mektup');
       case 'jobDetails':
-        return pick('د دندې معلومات', 'مشخصات شغل', 'Job details', 'تفاصيل الوظيفة', 'نوکری کی تفصیلات');
+        return pick('د دندې معلومات', 'مشخصات شغل', 'Job details', 'تفاصيل الوظيفة', 'نوکری کی تفصیلات', 'İş Bilgileri');
       case 'company':
-        return pick('شرکت', 'شرکت', 'Company', 'الشركة', 'کمپنی');
+        return pick('شرکت', 'شرکت', 'Company', 'الشركة', 'کمپنی', 'Şirket');
       case 'street':
-        return pick('کوڅه او شمېره', 'خیابان و شماره', 'Street and number', 'الشارع والرقم', 'گلی اور نمبر');
+        return pick('کوڅه او شمېره', 'خیابان و شماره', 'Street and number', 'الشارع والرقم', 'گلی اور نمبر', 'Sokak ve Numara');
       case 'plz':
-        return pick('پوستي کوډ', 'کد پستی', 'Postal code', 'الرمز البريدي', 'ڈاک کوڈ');
+        return pick('پوستي کوډ', 'کد پستی', 'Postal code', 'الرمز البريدي', 'ڈاک کوڈ', 'Posta Kodu');
       case 'city':
-        return pick('ښار', 'شهر', 'City', 'المدينة', 'شہر');
+        return pick('ښار', 'شهر', 'City', 'المدينة', 'شہر', 'Şehir');
       case 'contactPerson':
-        return pick('د اړیکې کس', 'شخص تماس', 'Contact person', 'شخص الاتصال', 'رابطے کا شخص');
+        return pick('د اړیکې کس', 'شخص تماس', 'Contact person', 'شخص الاتصال', 'رابطے کا شخص', 'İlgili Kişi');
       case 'jobTitle':
-        return pick('د دندې نوم', 'عنوان شغل', 'Job title', 'المسمى الوظيفي', 'نوکری کا عنوان');
+        return pick('د دندې نوم', 'عنوان شغل', 'Job title', 'المسمى الوظيفي', 'نوکری کا عنوان', 'İş Unvanı');
       case 'jobLocation':
-        return pick('د کار ځای', 'محل کار', 'Work location', 'مكان العمل', 'کام کی جگہ');
+        return pick('د کار ځای', 'محل کار', 'Work location', 'مكان العمل', 'کام کی جگہ', 'Çalışma Yeri');
       case 'reference':
-        return pick('حواله شمېره', 'شماره مرجع', 'Reference number', 'رقم المرجع', 'حوالہ نمبر');
+        return pick('حواله شمېره', 'شماره مرجع', 'Reference number', 'رقم المرجع', 'حوالہ نمبر', 'Referans Numarası');
       case 'salutation_none':
-        return pick('پرته له نومه', 'بدون نام', 'No name', 'بدون اسم', 'بغیر نام کے');
+        return pick('پرته له نومه', 'بدون نام', 'No name', 'بدون اسم', 'بغیر نام کے', 'İsimsiz');
       case 'salutation_frau':
-        return pick('اغلې (Frau)', 'خانم (Frau)', 'Mrs (Frau)', 'السيدة (Frau)', 'محترمہ (Frau)');
+        return pick('اغلې (Frau)', 'خانم (Frau)', 'Mrs (Frau)', 'السيدة (Frau)', 'محترمہ (Frau)', 'Bayan (Frau)');
       case 'salutation_herr':
-        return pick('ښاغلی (Herr)', 'آقا (Herr)', 'Mr (Herr)', 'السيد (Herr)', 'محترم (Herr)');
+        return pick('ښاغلی (Herr)', 'آقا (Herr)', 'Mr (Herr)', 'السيد (Herr)', 'محترم (Herr)', 'Bay (Herr)');
       case 'updateBetreff':
         return pick(
           'موضوع هم تازه کول',
@@ -1609,25 +1611,26 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
           'Also update the subject line',
           'تحديث سطر الموضوع أيضا',
           'موضوع کی سطر بھی تازہ کریں',
+          'Konu satırını da güncelleyin',
         );
       case 'cancel':
-        return pick('لغوه', 'لغو', 'Cancel', 'إلغاء', 'منسوخ کریں');
+        return pick('لغوه', 'لغو', 'Cancel', 'إلغاء', 'منسوخ کریں', 'İptal');
       case 'save':
-        return pick('خوندي کول', 'ذخیره', 'Save', 'حفظ', 'محفوظ کریں');
+        return pick('خوندي کول', 'ذخیره', 'Save', 'حفظ', 'محفوظ کریں', 'Kaydet');
       case 'ok':
-        return pick('سمه ده', 'باشه', 'OK', 'حسنا', 'ٹھیک ہے');
+        return pick('سمه ده', 'باشه', 'OK', 'حسنا', 'ٹھیک ہے', 'Tamam');
       case 'edit':
-        return pick('سمول', 'ویرایش', 'Edit', 'تعديل', 'ترمیم');
+        return pick('سمول', 'ویرایش', 'Edit', 'تعديل', 'ترمیم', 'Düzenle');
       case 'editDetails':
-        return pick('معلومات سمول', 'ویرایش مشخصات', 'Edit details', 'تعديل التفاصيل', 'تفصیلات کی ترمیم');
+        return pick('معلومات سمول', 'ویرایش مشخصات', 'Edit details', 'تعديل التفاصيل', 'تفصیلات کی ترمیم', 'Bilgileri Düzenleyin');
       case 'listen':
-        return pick('اورېدل', 'شنیدن', 'Listen', 'استماع', 'سنیں');
+        return pick('اورېدل', 'شنیدن', 'Listen', 'استماع', 'سنیں', 'Dinleyin');
       case 'section_betreff':
-        return pick('موضوع', 'موضوع', 'Subject', 'الموضوع', 'موضوع');
+        return pick('موضوع', 'موضوع', 'Subject', 'الموضوع', 'موضوع', 'Konu');
       case 'section_einleitung':
-        return pick('پرانیسته', 'شروع', 'Opening', 'الافتتاح', 'آغاز');
+        return pick('پرانیسته', 'شروع', 'Opening', 'الافتتاح', 'آغاز', 'Giriş');
       case 'section_erfahrung':
-        return pick('زما تجربه', 'تجربه من', 'My experience', 'خبرتي', 'میرا تجربہ');
+        return pick('زما تجربه', 'تجربه من', 'My experience', 'خبرتي', 'میرا تجربہ', 'Deneyimim');
       case 'section_kenntnisse':
         return pick(
           'مهارتونه او قوتونه',
@@ -1635,19 +1638,20 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
           'Skills and strengths',
           'المهارات ونقاط القوة',
           'مہارتیں اور خوبیاں',
+          'Beceriler ve Güçlü Yönler',
         );
       case 'section_warum':
-        return pick('ولې دا شرکت', 'چرا این شرکت', 'Why this company', 'لماذا هذه الشركة', 'یہ کمپنی کیوں');
+        return pick('ولې دا شرکت', 'چرا این شرکت', 'Why this company', 'لماذا هذه الشركة', 'یہ کمپنی کیوں', 'Neden Bu Şirket');
       case 'section_verfuegbarkeit':
-        return pick('شتون', 'دسترسی', 'Availability', 'التوفر', 'دستیابی');
+        return pick('شتون', 'دسترسی', 'Availability', 'التوفر', 'دستیابی', 'Müsaitlik');
       case 'section_schluss':
-        return pick('پای', 'پایان', 'Closing', 'الخاتمة', 'اختتام');
+        return pick('پای', 'پایان', 'Closing', 'الخاتمة', 'اختتام', 'Kapanış');
       case 'section_anlagen':
-        return pick('ضمیمې', 'پیوست‌ها', 'Attachments', 'المرفقات', 'منسلکات');
+        return pick('ضمیمې', 'پیوست‌ها', 'Attachments', 'المرفقات', 'منسلکات', 'Ekler');
       case 'edited':
-        return pick('سمول شوی', 'ویرایش شده', 'Edited', 'تم تعديله', 'ترمیم شدہ');
+        return pick('سمول شوی', 'ویرایش شده', 'Edited', 'تم تعديله', 'ترمیم شدہ', 'Düzenlendi');
       case 'hiddenChip':
-        return pick('پټ', 'پنهان', 'Hidden', 'مخفي', 'چھپا ہوا');
+        return pick('پټ', 'پنهان', 'Hidden', 'مخفي', 'چھپا ہوا', 'Gizli');
       case 'hiddenNote':
         return pick(
           'دا برخه په لیک کې نه چاپېږي.',
@@ -1655,13 +1659,14 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
           'This part is not printed in the letter.',
           'هذا الجزء لا يُطبع في الرسالة.',
           'یہ حصہ خط میں نہیں چھپتا۔',
+          'Bu bölüm mektupta yazdırılmaz.',
         );
       case 'choosePhrase':
-        return pick('جمله غوره کول', 'انتخاب جمله', 'Choose a sentence', 'اختيار جملة', 'ایک جملہ چنیں');
+        return pick('جمله غوره کول', 'انتخاب جمله', 'Choose a sentence', 'اختيار جملة', 'ایک جملہ چنیں', 'Bir Cümle Seçin');
       case 'recommended':
-        return pick('وړاندیز شوی', 'پیشنهاد شده', 'Recommended', 'موصى به', 'تجویز کردہ');
+        return pick('وړاندیز شوی', 'پیشنهاد شده', 'Recommended', 'موصى به', 'تجویز کردہ', 'Önerilen');
       case 'current':
-        return pick('اوسنی', 'فعلی', 'Current', 'الحالي', 'موجودہ');
+        return pick('اوسنی', 'فعلی', 'Current', 'الحالي', 'موجودہ', 'Mevcut');
       case 'noPhrases':
         return pick(
           'د دې برخې لپاره جمله نشته، لومړی خپل معلومات ډک کړئ.',
@@ -1669,37 +1674,38 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
           'No sentence fits this part yet. Complete your profile data first.',
           'لا توجد جملة لهذا الجزء بعد. أكمل بياناتك أولا.',
           'اس حصے کے لیے ابھی کوئی جملہ نہیں ہے۔ پہلے اپنی معلومات مکمل کریں۔',
+          'Bu bölüm için henüz uygun bir cümle yok. Önce profil bilgilerinizi tamamlayın.',
         );
       case 'tone_formal':
-        return pick('رسمي', 'رسمی', 'Formal', 'رسمي', 'رسمی');
+        return pick('رسمي', 'رسمی', 'Formal', 'رسمي', 'رسمی', 'Resmi');
       case 'tone_friendly':
-        return pick('دوستانه', 'دوستانه', 'Friendly', 'ودي', 'دوستانہ');
+        return pick('دوستانه', 'دوستانه', 'Friendly', 'ودي', 'دوستانہ', 'Samimi');
       case 'tone_confident':
-        return pick('ډاډه', 'مطمئن', 'Confident', 'واثق', 'پراعتماد');
+        return pick('ډاډه', 'مطمئن', 'Confident', 'واثق', 'پراعتماد', 'Kendinden Emin');
       case 'toneLabel':
-        return pick('ډول', 'لحن', 'Tone', 'الأسلوب', 'لہجہ');
+        return pick('ډول', 'لحن', 'Tone', 'الأسلوب', 'لہجہ', 'Üslup');
       case 'sector_general':
-        return pick('عمومي', 'عمومی', 'General', 'عام', 'عام');
+        return pick('عمومي', 'عمومی', 'General', 'عام', 'عام', 'Genel');
       case 'sector_warehouse':
-        return pick('ګودام', 'انبار', 'Warehouse', 'المستودع', 'گودام');
+        return pick('ګودام', 'انبار', 'Warehouse', 'المستودع', 'گودام', 'Depo');
       case 'sector_care':
-        return pick('پاملرنه', 'مراقبت', 'Care', 'الرعاية', 'نگہداشت');
+        return pick('پاملرنه', 'مراقبت', 'Care', 'الرعاية', 'نگہداشت', 'Bakım');
       case 'sector_gastronomy':
-        return pick('رستورانت', 'رستوران', 'Gastronomy', 'المطعم', 'ریستوران');
+        return pick('رستورانت', 'رستوران', 'Gastronomy', 'المطعم', 'ریستوران', 'Restoran');
       case 'sector_retail':
-        return pick('پلورنه', 'فروش', 'Retail', 'المبيعات', 'فروخت');
+        return pick('پلورنه', 'فروش', 'Retail', 'المبيعات', 'فروخت', 'Perakende');
       case 'sector_cleaning':
-        return pick('پاکول', 'نظافت', 'Cleaning', 'التنظيف', 'صفائی');
+        return pick('پاکول', 'نظافت', 'Cleaning', 'التنظيف', 'صفائی', 'Temizlik');
       case 'sector_construction':
-        return pick('ودانیز', 'ساختمان', 'Construction', 'البناء', 'تعمیرات');
+        return pick('ودانیز', 'ساختمان', 'Construction', 'البناء', 'تعمیرات', 'İnşaat');
       case 'sector_driving':
-        return pick('موټر چلول', 'رانندگی', 'Driving', 'القيادة', 'گاڑی چلانا');
+        return pick('موټر چلول', 'رانندگی', 'Driving', 'القيادة', 'گاڑی چلانا', 'Şoförlük');
       case 'sector_office':
-        return pick('دفتر', 'دفتر', 'Office', 'المكتب', 'دفتر');
+        return pick('دفتر', 'دفتر', 'Office', 'المكتب', 'دفتر', 'Ofis');
       case 'reasonSector':
-        return pick('ستاسو دندې ته مناسب', 'مناسب شغل شما', 'Fits your job', 'يناسب وظيفتك', 'آپ کی نوکری کے لیے موزوں');
+        return pick('ستاسو دندې ته مناسب', 'مناسب شغل شما', 'Fits your job', 'يناسب وظيفتك', 'آپ کی نوکری کے لیے موزوں', 'İşinize uygun');
       case 'reasonTone':
-        return pick('ستاسو ډول ته مناسب', 'مناسب لحن شما', 'Fits your tone', 'يناسب أسلوبك', 'آپ کے لہجے کے لیے موزوں');
+        return pick('ستاسو ډول ته مناسب', 'مناسب لحن شما', 'Fits your tone', 'يناسب أسلوبك', 'آپ کے لہجے کے لیے موزوں', 'Üslubunuza uygun');
       case 'reasonSpecific':
         return pick(
           'ستاسو معلومات کاروي',
@@ -1707,9 +1713,10 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
           'Uses your data',
           'يستخدم بياناتك',
           'آپ کی معلومات استعمال کرتا ہے',
+          'Bilgilerinizi kullanır',
         );
       case 'reasonGeneral':
-        return pick('وړاندیز شوی', 'پیشنهاد شده', 'Recommended', 'موصى به', 'تجویز کردہ');
+        return pick('وړاندیز شوی', 'پیشنهاد شده', 'Recommended', 'موصى به', 'تجویز کردہ', 'Önerilen');
       case 'translationNote':
         return pick(
           'دا ژباړه غوره شوې جمله پوښي. ستاسو خپل سمونونه یوازې په آلماني کې دي.',
@@ -1717,6 +1724,7 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
           'This translation covers the chosen sentence. Your own edits are in German only.',
           'هذه الترجمة تغطي الجملة المختارة. تعديلاتك الخاصة بالألمانية فقط.',
           'یہ ترجمہ چنے گئے جملے کے لیے ہے۔ آپ کی اپنی ترامیم صرف جرمن میں ہیں۔',
+          'Bu çeviri, seçilen cümleyi kapsar. Kendi düzenlemeleriniz yalnızca Almancadır.',
         );
       case 'noPhraseNote':
         return pick(
@@ -1725,6 +1733,7 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
           'You wrote this text yourself, there is no translation.',
           'أنت كتبت هذا النص بنفسك، لا توجد ترجمة.',
           'یہ متن آپ نے خود لکھا ہے، اس کا ترجمہ نہیں ہے۔',
+          'Bu metni kendiniz yazdınız, çevirisi yoktur.',
         );
       case 'placeholderTitle':
         return pick(
@@ -1733,6 +1742,7 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
           'The letter is not complete yet',
           'الرسالة ليست كاملة بعد',
           'خط ابھی مکمل نہیں ہے',
+          'Mektup henüz tamamlanmadı',
         );
       case 'placeholderBody':
         return pick(
@@ -1741,6 +1751,7 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
           'There are still placeholders in the letter. Fix them first:',
           'لا تزال هناك عناصر نائبة في الرسالة. أصلحها أولا:',
           'خط میں ابھی خالی جگہیں ہیں۔ پہلے انہیں ٹھیک کریں:',
+          'Mektupta hâlâ yer tutucular var. Önce bunları düzeltin:',
         );
       case 'saved':
         return pick(
@@ -1749,11 +1760,12 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
           'Saved to Downloads',
           'تم الحفظ في التنزيلات',
           'ڈاؤن لوڈز میں محفوظ ہو گیا',
+          'İndirilenlere kaydedildi',
         );
       case 'preview':
-        return pick('کتل', 'مشاهده', 'Preview', 'معاينة', 'جائزہ');
+        return pick('کتل', 'مشاهده', 'Preview', 'معاينة', 'جائزہ', 'Önizleme');
       case 'pdf':
-        return pick('PDF جوړول', 'ساختن PDF', 'Create PDF', 'إنشاء PDF', 'PDF بنائیں');
+        return pick('PDF جوړول', 'ساختن PDF', 'Create PDF', 'إنشاء PDF', 'PDF بنائیں', 'PDF Oluşturun');
       case 'mappeFailed':
         return pick(
           'بشپړ غوښتنلیک جوړ نه شو.',
@@ -1761,6 +1773,7 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
           'The full application could not be created.',
           'تعذر إنشاء ملف الطلب الكامل.',
           'مکمل درخواست نہیں بن سکی۔',
+          'Eksiksiz başvuru oluşturulamadı.',
         );
       case 'mappeNotEmbedded':
         return pick(
@@ -1769,15 +1782,16 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
           'These documents are only named in the attachments, not included',
           'هذه المستندات مذكورة في المرفقات فقط، وليست مضمنة',
           'یہ دستاویزات صرف منسلکات میں نام سے ہیں، اندر شامل نہیں',
+          'Bu belgeler yalnızca eklerde adlandırılmıştır, içine dahil değildir',
         );
       case 'fitsOnePage':
-        return pick('یوه پاڼه', 'یک صفحه', 'Fits on one page', 'صفحة واحدة', 'ایک صفحہ');
+        return pick('یوه پاڼه', 'یک صفحه', 'Fits on one page', 'صفحة واحدة', 'ایک صفحہ', 'Bir sayfaya sığar');
       case 'pagesWord':
-        return pick('پاڼې', 'صفحه', 'pages', 'صفحات', 'صفحات');
+        return pick('پاڼې', 'صفحه', 'pages', 'صفحات', 'صفحات', 'sayfa');
       case 'guardWarning':
-        return pick('ځای ناستي شته', 'جای خالی هست', 'Placeholders remain', 'توجد عناصر نائبة', 'خالی جگہیں باقی ہیں');
+        return pick('ځای ناستي شته', 'جای خالی هست', 'Placeholders remain', 'توجد عناصر نائبة', 'خالی جگہیں باقی ہیں', 'Yer tutucular kaldı');
       case 'createLetter':
-        return pick('لیک جوړول', 'ساختن نامه', 'Create letter', 'إنشاء الرسالة', 'خط بنائیں');
+        return pick('لیک جوړول', 'ساختن نامه', 'Create letter', 'إنشاء الرسالة', 'خط بنائیں', 'Mektup Oluşturun');
       case 'presetsLabel':
         return pick(
           'خوندي شوي شرکتونه',
@@ -1785,6 +1799,7 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
           'Saved companies',
           'الشركات المحفوظة',
           'محفوظ کمپنیاں',
+          'Kaydedilen şirketler',
         );
       case 'savePreset':
         return pick(
@@ -1793,6 +1808,7 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
           'Save this company',
           'حفظ هذه الشركة',
           'اس کمپنی کو محفوظ کریں',
+          'Bu şirketi kaydedin',
         );
       case 'forAusbildung':
         return pick(
@@ -1801,6 +1817,7 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
           'For an Ausbildung',
           'من أجل Ausbildung',
           'Ausbildung کے لیے',
+          'Bir Ausbildung için',
         );
       case 'legacyNote':
         return pick(
@@ -1809,9 +1826,10 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
           'This letter was created in the old version. Its text cannot be opened here.',
           'تم إنشاء هذه الرسالة في الإصدار القديم. لا يمكن فتح نصها هنا.',
           'یہ خط پرانے ورژن میں بنایا گیا تھا۔ اس کا متن یہاں نہیں کھل سکتا۔',
+          'Bu mektup eski sürümde oluşturulmuştur. Metni burada açılamaz.',
         );
       case 'createNewInstead':
-        return pick('نوی لیک جوړول', 'ساختن نامه جدید', 'Create a new letter', 'إنشاء رسالة جديدة', 'نیا خط بنائیں');
+        return pick('نوی لیک جوړول', 'ساختن نامه جدید', 'Create a new letter', 'إنشاء رسالة جديدة', 'نیا خط بنائیں', 'Yeni bir mektup oluşturun');
       default:
         return key;
     }

@@ -25,6 +25,8 @@ String cvStyleText(String lang, String key) {
           return 'التصميم';
         case 'ur':
           return 'ڈیزائن';
+        case 'tr':
+          return 'Tasarım';
         default:
           return 'Design';
       }
@@ -38,6 +40,8 @@ String cvStyleText(String lang, String key) {
           return 'تغيير';
         case 'ur':
           return 'تبدیل کریں';
+        case 'tr':
+          return 'Değiştirin';
         default:
           return 'Change';
       }
@@ -51,6 +55,8 @@ String cvStyleText(String lang, String key) {
           return 'اللون';
         case 'ur':
           return 'رنگ';
+        case 'tr':
+          return 'Renk';
         default:
           return 'Colour';
       }
@@ -64,6 +70,8 @@ String cvStyleText(String lang, String key) {
           return 'لون القالب';
         case 'ur':
           return 'سانچے کا رنگ';
+        case 'tr':
+          return 'Şablon rengi';
         default:
           return 'Template colour';
       }
@@ -77,6 +85,8 @@ String cvStyleText(String lang, String key) {
           return 'حجم النص';
         case 'ur':
           return 'متن کا سائز';
+        case 'tr':
+          return 'Metin boyutu';
         default:
           return 'Text size';
       }
@@ -90,6 +100,8 @@ String cvStyleText(String lang, String key) {
           return 'مضغوط';
         case 'ur':
           return 'مختصر';
+        case 'tr':
+          return 'Sıkışık';
         default:
           return 'Compact';
       }
@@ -103,6 +115,8 @@ String cvStyleText(String lang, String key) {
           return 'عادي';
         case 'ur':
           return 'عام';
+        case 'tr':
+          return 'Normal';
         default:
           return 'Normal';
       }
@@ -116,6 +130,8 @@ String cvStyleText(String lang, String key) {
           return 'كبير';
         case 'ur':
           return 'بڑا';
+        case 'tr':
+          return 'Büyük';
         default:
           return 'Large';
       }
@@ -129,6 +145,8 @@ String cvStyleText(String lang, String key) {
           return 'التباعد';
         case 'ur':
           return 'فاصلہ';
+        case 'tr':
+          return 'Aralık';
         default:
           return 'Spacing';
       }
@@ -142,6 +160,8 @@ String cvStyleText(String lang, String key) {
           return 'الصورة في السيرة الذاتية';
         case 'ur':
           return 'CV میں تصویر';
+        case 'tr':
+          return 'CV’deki fotoğraf';
         default:
           return 'Photo in the CV';
       }
@@ -155,6 +175,8 @@ String cvStyleText(String lang, String key) {
           return 'تم';
         case 'ur':
           return 'ہو گیا';
+        case 'tr':
+          return 'Tamam';
         default:
           return 'Done';
       }

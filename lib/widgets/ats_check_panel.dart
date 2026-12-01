@@ -23,6 +23,8 @@ String atsText(String lang, String key, {String detail = ''}) {
           return 'فحص السيرة الذاتية';
         case 'ur':
           return 'میرا CV چیک کریں';
+        case 'tr':
+          return 'CV’mi Kontrol Edin';
         default:
           return 'Check my CV';
       }
@@ -36,6 +38,8 @@ String atsText(String lang, String key, {String detail = ''}) {
           return 'هل سيرتك الذاتية جاهزة لأصحاب العمل وبرامج التقديم؟';
         case 'ur':
           return 'کیا آپ کا CV نوکری دینے والوں اور درخواست کے پروگراموں کے لیے تیار ہے؟';
+        case 'tr':
+          return 'CV’niz işverenler ve başvuru programları için hazır mı?';
         default:
           return 'Is your CV ready for employers and application software?';
       }
@@ -49,6 +53,8 @@ String atsText(String lang, String key, {String detail = ''}) {
           return 'عدد صفحات سيرتك الذاتية $detail. هذا جيد.';
         case 'ur':
           return 'آپ کے CV میں $detail صفحات ہیں۔ یہ اچھا ہے۔';
+        case 'tr':
+          return 'CV’niz $detail sayfadan oluşuyor. Bu iyi bir uzunluktur.';
         default:
           return 'Your CV has $detail page(s). That is a good length.';
       }
@@ -62,6 +68,8 @@ String atsText(String lang, String key, {String detail = ''}) {
           return 'عدد صفحات سيرتك الذاتية $detail. في ألمانيا تكون السيرة الذاتية عادة من 1 إلى 2 صفحة.';
         case 'ur':
           return 'آپ کے CV میں $detail صفحات ہیں۔ جرمنی میں CV عام طور پر 1 سے 2 صفحات کا ہوتا ہے۔';
+        case 'tr':
+          return 'CV’niz $detail sayfadan oluşuyor. Almanya’da bir CV genellikle 1 ila 2 sayfadır.';
         default:
           return 'Your CV has $detail pages. In Germany a CV is usually 1 to 2 pages.';
       }
@@ -75,6 +83,8 @@ String atsText(String lang, String key, {String detail = ''}) {
           return 'هذا القالب جيد لبرامج التقديم (ATS): شكله بسيط وبدون صورة.';
         case 'ur':
           return 'یہ سانچہ درخواست کے پروگراموں (ATS) کے لیے اچھا ہے: سادہ شکل اور تصویر کے بغیر۔';
+        case 'tr':
+          return 'Bu şablon başvuru programları (ATS) için uygundur: sade düzen, fotoğrafsız.';
         default:
           return 'This template is good for application software (ATS): simple layout, no photo.';
       }
@@ -88,6 +98,8 @@ String atsText(String lang, String key, {String detail = ''}) {
           return 'القالب الذي فيه صورة قد يربك بعض البرامج (ATS). قالب ATS Blue أكثر أمانا عند التقديم عبر الإنترنت.';
         case 'ur':
           return 'تصویر والا سانچہ بعض پروگراموں (ATS) کو الجھا سکتا ہے۔ آن لائن درخواست کے لیے ATS Blue زیادہ محفوظ ہے۔';
+        case 'tr':
+          return 'Fotoğraflı ve kenar çubuklu şablonlar bazı başvuru programlarını (ATS) karıştırabilir. Çevrimiçi başvurular için ATS Blue daha güvenlidir.';
         default:
           return 'Templates with a photo and sidebar can confuse application software (ATS). ATS Blue is safer for online applications.';
       }
@@ -101,6 +113,8 @@ String atsText(String lang, String key, {String detail = ''}) {
           return 'هذا القالب بدون صورة. للبوابات عبر الإنترنت، قالب ATS Blue هو الخيار الأكثر أمانا.';
         case 'ur':
           return 'اس سانچے میں تصویر نہیں ہے۔ آن لائن پورٹلز کے لیے ATS Blue سب سے محفوظ انتخاب ہے۔';
+        case 'tr':
+          return 'Bu şablonda fotoğraf yoktur. Çevrimiçi portallar için ATS Blue en güvenli seçimdir.';
         default:
           return 'This template has no photo. For online portals, ATS Blue is the safest choice.';
       }
@@ -114,6 +128,8 @@ String atsText(String lang, String key, {String detail = ''}) {
           return 'البريد الإلكتروني موجود.';
         case 'ur':
           return 'ای میل ایڈریس موجود ہے۔';
+        case 'tr':
+          return 'E-posta adresi eklenmiştir.';
         default:
           return 'Email address is included.';
       }
@@ -127,6 +143,8 @@ String atsText(String lang, String key, {String detail = ''}) {
           return 'لا يوجد بريد إلكتروني. لا يستطيع صاحب العمل التواصل معك.';
         case 'ur':
           return 'ای میل ایڈریس نہیں ہے۔ نوکری دینے والا آپ سے رابطہ نہیں کر سکتا۔';
+        case 'tr':
+          return 'E-posta adresi yok. İşverenler sizinle iletişime geçemez.';
         default:
           return 'No email address. Employers cannot contact you.';
       }
@@ -140,6 +158,8 @@ String atsText(String lang, String key, {String detail = ''}) {
           return 'رقم الهاتف موجود.';
         case 'ur':
           return 'فون نمبر موجود ہے۔';
+        case 'tr':
+          return 'Telefon numarası eklenmiştir.';
         default:
           return 'Phone number is included.';
       }
@@ -153,6 +173,8 @@ String atsText(String lang, String key, {String detail = ''}) {
           return 'لا يوجد رقم هاتف. لا يستطيع صاحب العمل التواصل معك.';
         case 'ur':
           return 'فون نمبر نہیں ہے۔ نوکری دینے والا آپ سے رابطہ نہیں کر سکتا۔';
+        case 'tr':
+          return 'Telefon numarası yok. İşverenler sizinle iletişime geçemez.';
         default:
           return 'No phone number. Employers cannot contact you.';
       }
@@ -166,6 +188,8 @@ String atsText(String lang, String key, {String detail = ''}) {
           return 'لم تضف أي مهارات بعد. كثير من أصحاب العمل يبحثون عن المهارات.';
         case 'ur':
           return 'ابھی کوئی مہارت شامل نہیں کی گئی۔ بہت سے نوکری دینے والے مہارتیں تلاش کرتے ہیں۔';
+        case 'tr':
+          return 'Henüz beceri eklenmedi. Birçok işveren becerilere göre arama yapar.';
         default:
           return 'No skills added yet. Many employers search by skills.';
       }
@@ -179,6 +203,8 @@ String atsText(String lang, String key, {String detail = ''}) {
           return 'اللغات موجودة.';
         case 'ur':
           return 'زبانیں موجود ہیں۔';
+        case 'tr':
+          return 'Diller eklenmiştir.';
         default:
           return 'Languages are included.';
       }
@@ -192,6 +218,8 @@ String atsText(String lang, String key, {String detail = ''}) {
           return 'لم تضف أي لغة بعد.';
         case 'ur':
           return 'ابھی کوئی زبان شامل نہیں کی گئی۔';
+        case 'tr':
+          return 'Henüz dil eklenmedi.';
         default:
           return 'No languages added yet.';
       }
@@ -205,6 +233,8 @@ String atsText(String lang, String key, {String detail = ''}) {
           return 'القسم «$detail» فارغ ولن يظهر في ملف PDF.';
         case 'ur':
           return 'حصہ «$detail» خالی ہے اور PDF میں نہیں آئے گا۔';
+        case 'tr':
+          return '«$detail» bölümü boştur ve PDF’de görünmez.';
         default:
           return 'The section "$detail" is empty and will not appear in the PDF.';
       }
@@ -226,6 +256,8 @@ String atsSectionName(String lang, String section) {
           return 'التعليم';
         case 'ur':
           return 'تعلیم';
+        case 'tr':
+          return 'Eğitim';
         default:
           return 'Education';
       }
@@ -239,6 +271,8 @@ String atsSectionName(String lang, String section) {
           return 'المهارات';
         case 'ur':
           return 'مہارتیں';
+        case 'tr':
+          return 'Beceriler';
         default:
           return 'Skills';
       }
@@ -252,6 +286,8 @@ String atsSectionName(String lang, String section) {
           return 'الخبرة العملية';
         case 'ur':
           return 'کام کا تجربہ';
+        case 'tr':
+          return 'İş deneyimi';
         default:
           return 'Work experience';
       }
@@ -265,6 +301,8 @@ String atsSectionName(String lang, String section) {
           return 'أصحاب العمل السابقون';
         case 'ur':
           return 'پچھلے نوکری دینے والے';
+        case 'tr':
+          return 'Önceki işverenler';
         default:
           return 'Previous employers';
       }
@@ -278,6 +316,8 @@ String atsSectionName(String lang, String section) {
           return 'الأدوات والحاسوب';
         case 'ur':
           return 'اوزار اور کمپیوٹر';
+        case 'tr':
+          return 'Araçlar ve BT';
         default:
           return 'Tools and IT';
       }
@@ -291,6 +331,8 @@ String atsSectionName(String lang, String section) {
           return 'اللغات';
         case 'ur':
           return 'زبانیں';
+        case 'tr':
+          return 'Diller';
         default:
           return 'Languages';
       }
@@ -304,6 +346,8 @@ String atsSectionName(String lang, String section) {
           return 'الجاهزية';
         case 'ur':
           return 'دستیابی';
+        case 'tr':
+          return 'Müsaitlik';
         default:
           return 'Availability';
       }
@@ -317,6 +361,8 @@ String atsSectionName(String lang, String section) {
           return 'المهارات (ESCO)';
         case 'ur':
           return 'مہارتیں (ESCO)';
+        case 'tr':
+          return 'Beceriler (ESCO)';
         default:
           return 'Skills (ESCO)';
       }
@@ -330,6 +376,8 @@ String atsSectionName(String lang, String section) {
           return 'نبذة قصيرة';
         case 'ur':
           return 'مختصر تعارف';
+        case 'tr':
+          return 'Profil özeti';
         default:
           return 'Profile summary';
       }
