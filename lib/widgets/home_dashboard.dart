@@ -9,9 +9,11 @@ import '../ui/karyab_ui.dart';
 // Home dashboard (Phase 5): the navy Liquid Glass panel at the top of
 // the home screen. It shows ONLY real data the host loaded from the
 // data layer: the profile completion percent (services/cv_completion),
-// the most recent unfinished CV document (name + percent), a Minijobs
-// entry card (pure navigation into job search with the Minijob filter
-// preselected) and a daily tip that rotates by calendar day.
+// the most recent unfinished CV document (name + percent), the saved /
+// applications counts and a daily tip that rotates by calendar day.
+// Phase 17 compacted it into one tappable row plus an expanded area
+// (see the HomeDashboard doc comment below); the old Minijobs entry
+// card was removed as a duplicate of the home jobs button.
 //
 // All strings follow the app pattern: Pashto and Dari cases, German
 // translated (the dashboard is new, so it gets a real German case),
@@ -231,14 +233,22 @@ class _RingPainter extends CustomPainter {
 /// The dashboard panel. [profilePercent] is 0..100 of the user's most
 /// complete CV profile; [continueName]/[continuePercent] describe the
 /// newest unfinished CV document, or are null when there is none.
-class HomeDashboard extends StatelessWidget {
+///
+/// Phase 17 (CEO phone pass 2026-12-01): the panel used to stack the
+/// profile block, a Minijobs card, the official-letters card, the guides
+/// card, the summary panels and the daily tip, which covered too much of
+/// the home page. It now renders ONE compact row: profile status
+/// (percent), applications sent count, saved count. Tapping the row
+/// expands the panel with the full profile block, the continue-CV card,
+/// the official-letters and guides entries, the application-status
+/// panels and the daily tip. The Minijobs entry is gone entirely: the
+/// home page already has a big "find jobs near me" button.
+class HomeDashboard extends StatefulWidget {
   final String language;
   final int profilePercent;
   final String? continueName;
   final int? continuePercent;
   final VoidCallback? onContinue;
-  final VoidCallback onMinijobs;
-  final DateTime? day;
 
   // Phase 9: prominent entry card into the official-letters module.
   // Optional so older call sites keep working; rendered when set.
@@ -249,18 +259,19 @@ class HomeDashboard extends StatelessWidget {
   final VoidCallback? onGuides;
 
   // Phase 7: real saved-jobs / tracker summary counts. All optional;
-  // the summary row renders only for a count whose tap target exists.
+  // a count segment renders only when its count exists.
   final int? savedJobsCount;
   final VoidCallback? onSavedJobs;
   final int? applicationsCount;
   final int? appliedCount;
   final VoidCallback? onTracker;
 
+  final DateTime? day;
+
   const HomeDashboard({
     super.key,
     required this.language,
     required this.profilePercent,
-    required this.onMinijobs,
     this.continueName,
     this.continuePercent,
     this.onContinue,
@@ -274,7 +285,17 @@ class HomeDashboard extends StatelessWidget {
     this.onTracker,
   });
 
-  bool get _isRtl => language == 'ps' || language == 'fa' || language == 'ar' || language == 'ur';
+  @override
+  State<HomeDashboard> createState() => _HomeDashboardState();
+}
+
+class _HomeDashboardState extends State<HomeDashboard> {
+  bool _expanded = false;
+
+  String get language => widget.language;
+
+  bool get _isRtl =>
+      language == 'ps' || language == 'fa' || language == 'ar' || language == 'ur';
 
   TextStyle _style(double size, FontWeight weight, Color color) {
     return TextStyle(
@@ -289,366 +310,418 @@ class HomeDashboard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final font = karyabFontFamily(language);
-    final tip = homeTipFor(language, day ?? DateTime.now());
+    final tip = homeTipFor(language, widget.day ?? DateTime.now());
     return ClipRRect(
       borderRadius: BorderRadius.circular(28),
       child: LiquidBackground(
         child: Directionality(
           textDirection: _isRtl ? TextDirection.rtl : TextDirection.ltr,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
+            padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // Profile completion ring
-                Row(
-                  children: [
-                    SizedBox(
-                      width: 64,
-                      height: 64,
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          CustomPaint(
-                            size: const Size(64, 64),
-                            painter: _RingPainter(profilePercent / 100),
-                          ),
-                          Text(
-                            '$profilePercent%',
-                            style: _style(13, FontWeight.w800, Colors.white),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            homeDashText(language, 'profile'),
-                            style: _style(16, FontWeight.w800, Colors.white),
-                          ),
-                          const SizedBox(height: 3),
-                          Text(
-                            homeDashText(
-                              language,
-                              'percentComplete',
-                              percent: profilePercent,
-                            ),
-                            style: _style(
-                              12,
-                              FontWeight.w600,
-                              KLiquid.textOnDarkSoft,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                _headerRow(),
+                if (_expanded) ...[
+                  const SizedBox(height: 16),
+                  _profileBlock(),
+                  if (widget.continueName != null &&
+                      widget.onContinue != null) ...[
+                    const SizedBox(height: 14),
+                    _continueCard(),
                   ],
-                ),
-                // Continue card (only when an unfinished CV exists)
-                if (continueName != null && onContinue != null) ...[
-                  const SizedBox(height: 14),
-                  KGlassPanel(
-                    level: KGlassLevel.l1,
-                    borderRadius: 20,
-                    padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-                    onTap: onContinue,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Row(
-                          children: [
-                            const Icon(
-                              Icons.play_circle_fill_rounded,
-                              color: KColors.green,
-                              size: 20,
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                homeDashText(language, 'continueHeading'),
-                                style: _style(
-                                  13,
-                                  FontWeight.w800,
-                                  Colors.white,
-                                ),
-                              ),
-                            ),
-                            Text(
-                              continueName!,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: _style(
-                                12,
-                                FontWeight.w600,
-                                KLiquid.textOnDarkSoft,
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 10),
-                        KLiquidProgressBar(
-                          value: (continuePercent ?? 0) / 100,
-                          height: 8,
-                          onDark: true,
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-                const SizedBox(height: 14),
-                // Minijobs entry card (navigation only, honest label)
-                KGlassPanel(
-                  level: KGlassLevel.l1,
-                  borderRadius: 20,
-                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-                  onTap: onMinijobs,
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 38,
-                        height: 38,
-                        decoration: BoxDecoration(
-                          color: KColors.green.withValues(alpha: 0.18),
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(
-                          Icons.bolt_rounded,
-                          color: KColors.green,
-                          size: 20,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              homeDashText(language, 'minijobs'),
-                              style: _style(13, FontWeight.w800, Colors.white),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              homeDashText(language, 'minijobsSub'),
-                              style: _style(
-                                11,
-                                FontWeight.w600,
-                                KLiquid.textOnDarkSoft,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Icon(
-                        _isRtl
-                            ? Icons.arrow_back_ios_new_rounded
-                            : Icons.arrow_forward_ios_rounded,
-                        color: Colors.white54,
-                        size: 16,
-                      ),
-                    ],
-                  ),
-                ),
-                // Phase 9: official letters entry card (prominent:
-                // raised glass level, green icon disc, bold title)
-                if (onOfficialLetters != null) ...[
-                  const SizedBox(height: 14),
-                  KGlassPanel(
-                    level: KGlassLevel.l2,
-                    borderRadius: 20,
-                    padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
-                    onTap: onOfficialLetters,
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 44,
-                          height: 44,
-                          decoration: BoxDecoration(
-                            color: KColors.green.withValues(alpha: 0.22),
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(
-                            Icons.mark_email_read_rounded,
-                            color: KColors.green,
-                            size: 23,
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                OfficialLetterStrings.title(language),
-                                style: _style(
-                                  15,
-                                  FontWeight.w800,
-                                  Colors.white,
-                                ),
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                OfficialLetterStrings.homeCardSub(language),
-                                style: _style(
-                                  11.5,
-                                  FontWeight.w600,
-                                  KLiquid.textOnDarkSoft,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Icon(
-                          _isRtl
-                              ? Icons.arrow_back_ios_new_rounded
-                              : Icons.arrow_forward_ios_rounded,
-                          color: Colors.white54,
-                          size: 16,
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-                // Phase 11: guides entry card, directly under the
-                // official-letters card, same prominent treatment.
-                if (onGuides != null) ...[
-                  const SizedBox(height: 14),
-                  KGlassPanel(
-                    level: KGlassLevel.l2,
-                    borderRadius: 20,
-                    padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
-                    onTap: onGuides,
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 44,
-                          height: 44,
-                          decoration: BoxDecoration(
-                            color: KColors.green.withValues(alpha: 0.22),
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(
-                            Icons.menu_book_rounded,
-                            color: KColors.green,
-                            size: 23,
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                GuideStrings.title(language),
-                                style: _style(
-                                  15,
-                                  FontWeight.w800,
-                                  Colors.white,
-                                ),
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                GuideStrings.homeCardSub(language),
-                                style: _style(
-                                  11.5,
-                                  FontWeight.w600,
-                                  KLiquid.textOnDarkSoft,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Icon(
-                          _isRtl
-                              ? Icons.arrow_back_ios_new_rounded
-                              : Icons.arrow_forward_ios_rounded,
-                          color: Colors.white54,
-                          size: 16,
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-                // Phase 7 summary row (real saved jobs + tracker data)
-                if ((savedJobsCount != null && onSavedJobs != null) ||
-                    (applicationsCount != null && onTracker != null)) ...[
-                  const SizedBox(height: 14),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (savedJobsCount != null && onSavedJobs != null)
-                        Expanded(
-                          child: _summaryPanel(
-                            icon: Icons.bookmark_rounded,
-                            count: savedJobsCount!,
-                            label: JobsStrings.savedJobs(language),
-                            onTap: onSavedJobs!,
-                          ),
-                        ),
-                      if (savedJobsCount != null &&
-                          onSavedJobs != null &&
-                          applicationsCount != null &&
-                          onTracker != null)
-                        const SizedBox(width: 10),
-                      if (applicationsCount != null && onTracker != null)
-                        Expanded(
-                          child: _summaryPanel(
-                            icon: Icons.fact_check_rounded,
-                            count: applicationsCount!,
-                            label: JobsStrings.myApplications(language),
-                            sub: appliedCount == null
-                                ? null
-                                : '$appliedCount '
-                                      '${JobsStrings.statusName(language, 'applied')}',
-                            onTap: onTracker!,
-                          ),
-                        ),
-                    ],
-                  ),
-                ],
-                const SizedBox(height: 14),
-                // Daily tip
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Icon(
-                      Icons.lightbulb_rounded,
-                      color: KColors.green,
-                      size: 18,
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            homeDashText(language, 'tipTitle'),
-                            style: _style(11, FontWeight.w800, KColors.green),
-                          ),
-                          const SizedBox(height: 3),
-                          Text(
-                            tip,
-                            style: TextStyle(
-                              fontFamily: font,
-                              fontFamilyFallback: karyabFontFallback(language),
-                              fontSize: 12.5,
-                              height: 1.45,
-                              fontWeight: FontWeight.w600,
-                              color: KLiquid.textOnDarkSoft,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                  if (widget.onOfficialLetters != null) ...[
+                    const SizedBox(height: 14),
+                    _officialLettersCard(),
                   ],
-                ),
+                  if (widget.onGuides != null) ...[
+                    const SizedBox(height: 14),
+                    _guidesCard(),
+                  ],
+                  if ((widget.savedJobsCount != null &&
+                          widget.onSavedJobs != null) ||
+                      (widget.applicationsCount != null &&
+                          widget.onTracker != null)) ...[
+                    const SizedBox(height: 14),
+                    _summaryRow(),
+                  ],
+                  const SizedBox(height: 14),
+                  _tipRow(tip, font),
+                ],
               ],
             ),
           ),
         ),
       ),
+    );
+  }
+
+  // The one compact row that is always visible (Phase 17): profile
+  // status, applications sent, saved - plus the expand chevron.
+  Widget _headerRow() {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => setState(() => _expanded = !_expanded),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 42,
+            height: 42,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                CustomPaint(
+                  size: const Size(42, 42),
+                  painter: _RingPainter(widget.profilePercent / 100),
+                ),
+                Text(
+                  '${widget.profilePercent}%',
+                  style: _style(9.5, FontWeight.w800, Colors.white),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            flex: 3,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  homeDashText(language, 'profile'),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: _style(13, FontWeight.w800, Colors.white),
+                ),
+                Text(
+                  homeDashText(
+                    language,
+                    'percentComplete',
+                    percent: widget.profilePercent,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: _style(10.5, FontWeight.w600, KLiquid.textOnDarkSoft),
+                ),
+              ],
+            ),
+          ),
+          if (widget.applicationsCount != null) ...[
+            const SizedBox(width: 8),
+            _countSegment(
+              icon: Icons.fact_check_rounded,
+              count: widget.applicationsCount!,
+              label: JobsStrings.myApplications(language),
+            ),
+          ],
+          if (widget.savedJobsCount != null) ...[
+            const SizedBox(width: 8),
+            _countSegment(
+              icon: Icons.bookmark_rounded,
+              count: widget.savedJobsCount!,
+              label: JobsStrings.savedJobs(language),
+            ),
+          ],
+          const SizedBox(width: 4),
+          Icon(
+            _expanded
+                ? Icons.expand_less_rounded
+                : Icons.expand_more_rounded,
+            color: Colors.white70,
+            size: 22,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _countSegment({
+    required IconData icon,
+    required int count,
+    required String label,
+  }) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, color: KColors.green, size: 14),
+            const SizedBox(width: 4),
+            Text('$count', style: _style(15, FontWeight.w900, Colors.white)),
+          ],
+        ),
+        const SizedBox(height: 2),
+        Text(
+          label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: _style(9.5, FontWeight.w600, KLiquid.textOnDarkSoft),
+        ),
+      ],
+    );
+  }
+
+  // Full profile block (expanded area): the Phase 5 ring + labels.
+  Widget _profileBlock() {
+    return Row(
+      children: [
+        SizedBox(
+          width: 64,
+          height: 64,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              CustomPaint(
+                size: const Size(64, 64),
+                painter: _RingPainter(widget.profilePercent / 100),
+              ),
+              Text(
+                '${widget.profilePercent}%',
+                style: _style(13, FontWeight.w800, Colors.white),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                homeDashText(language, 'profile'),
+                style: _style(16, FontWeight.w800, Colors.white),
+              ),
+              const SizedBox(height: 3),
+              Text(
+                homeDashText(
+                  language,
+                  'percentComplete',
+                  percent: widget.profilePercent,
+                ),
+                style: _style(12, FontWeight.w600, KLiquid.textOnDarkSoft),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _continueCard() {
+    return KGlassPanel(
+      level: KGlassLevel.l1,
+      borderRadius: 20,
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      onTap: widget.onContinue,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              const Icon(
+                Icons.play_circle_fill_rounded,
+                color: KColors.green,
+                size: 20,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  homeDashText(language, 'continueHeading'),
+                  style: _style(13, FontWeight.w800, Colors.white),
+                ),
+              ),
+              Text(
+                widget.continueName!,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: _style(12, FontWeight.w600, KLiquid.textOnDarkSoft),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          KLiquidProgressBar(
+            value: (widget.continuePercent ?? 0) / 100,
+            height: 8,
+            onDark: true,
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Phase 9: official letters entry card (prominent: raised glass
+  // level, green icon disc, bold title).
+  Widget _officialLettersCard() {
+    return KGlassPanel(
+      level: KGlassLevel.l2,
+      borderRadius: 20,
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+      onTap: widget.onOfficialLetters,
+      child: Row(
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: KColors.green.withValues(alpha: 0.22),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(
+              Icons.mark_email_read_rounded,
+              color: KColors.green,
+              size: 23,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  OfficialLetterStrings.title(language),
+                  style: _style(15, FontWeight.w800, Colors.white),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  OfficialLetterStrings.homeCardSub(language),
+                  style: _style(11.5, FontWeight.w600, KLiquid.textOnDarkSoft),
+                ),
+              ],
+            ),
+          ),
+          Icon(
+            _isRtl
+                ? Icons.arrow_back_ios_new_rounded
+                : Icons.arrow_forward_ios_rounded,
+            color: Colors.white54,
+            size: 16,
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Phase 11: guides entry card, directly under the official-letters
+  // card, same prominent treatment.
+  Widget _guidesCard() {
+    return KGlassPanel(
+      level: KGlassLevel.l2,
+      borderRadius: 20,
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+      onTap: widget.onGuides,
+      child: Row(
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: KColors.green.withValues(alpha: 0.22),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(
+              Icons.menu_book_rounded,
+              color: KColors.green,
+              size: 23,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  GuideStrings.title(language),
+                  style: _style(15, FontWeight.w800, Colors.white),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  GuideStrings.homeCardSub(language),
+                  style: _style(11.5, FontWeight.w600, KLiquid.textOnDarkSoft),
+                ),
+              ],
+            ),
+          ),
+          Icon(
+            _isRtl
+                ? Icons.arrow_back_ios_new_rounded
+                : Icons.arrow_forward_ios_rounded,
+            color: Colors.white54,
+            size: 16,
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Phase 7 summary panels (real saved jobs + tracker data), now in
+  // the expanded area: the applications panel carries the application
+  // status line (total sent + how many are at "applied" status).
+  Widget _summaryRow() {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (widget.savedJobsCount != null && widget.onSavedJobs != null)
+          Expanded(
+            child: _summaryPanel(
+              icon: Icons.bookmark_rounded,
+              count: widget.savedJobsCount!,
+              label: JobsStrings.savedJobs(language),
+              onTap: widget.onSavedJobs!,
+            ),
+          ),
+        if (widget.savedJobsCount != null &&
+            widget.onSavedJobs != null &&
+            widget.applicationsCount != null &&
+            widget.onTracker != null)
+          const SizedBox(width: 10),
+        if (widget.applicationsCount != null && widget.onTracker != null)
+          Expanded(
+            child: _summaryPanel(
+              icon: Icons.fact_check_rounded,
+              count: widget.applicationsCount!,
+              label: JobsStrings.myApplications(language),
+              sub: widget.appliedCount == null
+                  ? null
+                  : '${widget.appliedCount} '
+                        '${JobsStrings.statusName(language, 'applied')}',
+              onTap: widget.onTracker!,
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _tipRow(String tip, String? font) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Icon(Icons.lightbulb_rounded, color: KColors.green, size: 18),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                homeDashText(language, 'tipTitle'),
+                style: _style(11, FontWeight.w800, KColors.green),
+              ),
+              const SizedBox(height: 3),
+              Text(
+                tip,
+                style: TextStyle(
+                  fontFamily: font,
+                  fontFamilyFallback: karyabFontFallback(language),
+                  fontSize: 12.5,
+                  height: 1.45,
+                  fontWeight: FontWeight.w600,
+                  color: KLiquid.textOnDarkSoft,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 

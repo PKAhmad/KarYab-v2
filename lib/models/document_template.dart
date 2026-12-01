@@ -169,6 +169,16 @@ enum DeckblattTemplate {
   // white area. Matches DocumentTemplate.weissBraunSchlicht and
   // AnschreibenTemplate.weissBraunSchlicht.
   weissBraunSchlicht,
+  // Phase 17: dark-blue band across the top with the name in white,
+  // centered classic layout below (photo, contact block, big
+  // "Bewerbung" headline, Unterlagen list).
+  blauKlassik,
+  // Phase 17: dark navy left sidebar (photo + contact in white text),
+  // name and Unterlagen list on the white right side.
+  navySidebar,
+  // Phase 17: light grey top band with a large anthracite name, thin
+  // steel-blue rule, single-column contact lines and Unterlagen list.
+  grauModern,
 }
 
 extension DeckblattTemplateInfo on DeckblattTemplate {
@@ -178,6 +188,12 @@ extension DeckblattTemplateInfo on DeckblattTemplate {
         return 'Braun Icon-Set';
       case DeckblattTemplate.weissBraunSchlicht:
         return 'Weiß Braun Schlicht';
+      case DeckblattTemplate.blauKlassik:
+        return 'Blau Klassik';
+      case DeckblattTemplate.navySidebar:
+        return 'Navy Sidebar';
+      case DeckblattTemplate.grauModern:
+        return 'Grau Modern';
     }
   }
 
@@ -187,6 +203,12 @@ extension DeckblattTemplateInfo on DeckblattTemplate {
         return 'assets/templates/thumbnails/deckblatt_braun_icon_set.png';
       case DeckblattTemplate.weissBraunSchlicht:
         return 'assets/templates/thumbnails/deckblatt_weiss_braun_schlicht.png';
+      case DeckblattTemplate.blauKlassik:
+        return 'assets/templates/thumbnails/deckblatt_blau_klassik.png';
+      case DeckblattTemplate.navySidebar:
+        return 'assets/templates/thumbnails/deckblatt_navy_sidebar.png';
+      case DeckblattTemplate.grauModern:
+        return 'assets/templates/thumbnails/deckblatt_grau_modern.png';
     }
   }
 

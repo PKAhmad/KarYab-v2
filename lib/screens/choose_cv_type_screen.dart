@@ -215,20 +215,10 @@ class _ChooseCvTypeScreenState extends State<ChooseCvTypeScreen> {
     }
   }
 
-  String get _coverLetterLabel {
-    switch (_lang) {
-      case 'ps':
-        return 'د پوښتنلیک لیک';
-      case 'fa':
-        return 'نامه پوششی';
-      case 'ar':
-        return 'رسالة التغطية';
-      case 'ur':
-        return 'کور لیٹر';
-      default:
-        return 'Cover Letter';
-    }
-  }
+  // Phase 17 (CEO order 2026-12-01): the entry button is labelled simply
+  // "Cover Letter" in English in every UI language, like a product term.
+  // The subtitle below it stays localized.
+  String get _coverLetterLabel => 'Cover Letter';
 
   String get _coverLetterSubtitle {
     switch (_lang) {

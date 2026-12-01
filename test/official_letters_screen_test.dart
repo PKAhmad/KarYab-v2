@@ -33,7 +33,6 @@ void main() {
               child: HomeDashboard(
                 language: 'en',
                 profilePercent: 60,
-                onMinijobs: () {},
                 onOfficialLetters: () => taps++,
                 day: DateTime(2026, 1, 1),
               ),
@@ -42,6 +41,10 @@ void main() {
         ),
       );
       await tester.pump(const Duration(milliseconds: 100));
+      // Phase 17: the card lives in the expanded status area.
+      expect(find.text('Official letters'), findsNothing);
+      await tester.tap(find.text('Your profile'));
+      await tester.pump();
       expect(find.text('Official letters'), findsOneWidget);
       await tester.tap(find.text('Official letters'));
       expect(taps, 1);
@@ -55,7 +58,6 @@ void main() {
               child: HomeDashboard(
                 language: 'ps',
                 profilePercent: 60,
-                onMinijobs: () {},
                 onOfficialLetters: () {},
                 day: DateTime(2026, 1, 1),
               ),
@@ -64,6 +66,8 @@ void main() {
         ),
       );
       await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(find.text('ستاسو پروفایل'));
+      await tester.pump();
       expect(find.text('رسمي لیکونه'), findsOneWidget);
     });
 
@@ -75,7 +79,6 @@ void main() {
               child: HomeDashboard(
                 language: 'en',
                 profilePercent: 60,
-                onMinijobs: () {},
                 day: DateTime(2026, 1, 1),
               ),
             ),

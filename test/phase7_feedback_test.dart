@@ -97,7 +97,6 @@ void main() {
             body: HomeDashboard(
               language: 'en',
               profilePercent: 40,
-              onMinijobs: () {},
               savedJobsCount: 3,
               onSavedJobs: () => savedTapped = true,
               applicationsCount: 5,
@@ -108,27 +107,31 @@ void main() {
         ),
       );
       await t.pump();
+      // Phase 17: the counts live in the ONE collapsed status row.
       expect(find.text('3'), findsOneWidget);
       expect(find.text('5'), findsOneWidget);
       expect(find.text('Saved jobs'), findsOneWidget);
       expect(find.text('My applications'), findsOneWidget);
-      expect(find.text('2 Applied'), findsOneWidget);
+      expect(find.text('2 Applied'), findsNothing);
 
-      await t.tap(find.text('Saved jobs'));
+      // Expand, then the Phase 7 panels carry the tap targets.
+      await t.tap(find.text('Your profile'));
+      await t.pump();
+      expect(find.text('2 Applied'), findsOneWidget);
+      await t.tap(find.text('Saved jobs').last);
       expect(savedTapped, isTrue);
-      await t.tap(find.text('My applications'));
+      await t.tap(find.text('My applications').last);
       expect(trackerTapped, isTrue);
     });
 
     testWidgets('no counts means no summary row (Phase 5 behaviour)',
         (t) async {
       await t.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           home: Scaffold(
             body: HomeDashboard(
               language: 'en',
               profilePercent: 40,
-              onMinijobs: () {},
             ),
           ),
         ),

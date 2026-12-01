@@ -243,6 +243,15 @@ Future<Uint8List> generateDeckblatt(
           profile, docs, _deckblattSubtitle(profile, ausbildung, isAusbildungCv));
     case DeckblattTemplate.weissBraunSchlicht:
       return _buildDeckblattWeissBraunSchlicht(profile, position, docs);
+    case DeckblattTemplate.blauKlassik:
+      return _buildDeckblattBlauKlassik(
+          profile, docs, _deckblattSubtitle(profile, ausbildung, isAusbildungCv));
+    case DeckblattTemplate.navySidebar:
+      return _buildDeckblattNavySidebar(
+          profile, docs, _deckblattSubtitle(profile, ausbildung, isAusbildungCv));
+    case DeckblattTemplate.grauModern:
+      return _buildDeckblattGrauModern(
+          profile, docs, _deckblattSubtitle(profile, ausbildung, isAusbildungCv));
   }
 }
 
@@ -3521,6 +3530,436 @@ Future<Uint8List> _buildDeckblattWeissBraunSchlicht(
               ],
             ),
           ),
+        ],
+      ),
+    ),
+  );
+  return doc.save();
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Deckblatt, Phase 17 designs (the CEO asked for five Deckblatt
+// templates in total). Three further layouts alongside braunIconSet and
+// weissBraunSchlicht above: blauKlassik, navySidebar, grauModern. All
+// follow the same rules as the existing builders: only fields that
+// exist are printed, the photo degrades to a plain circle, and the
+// "Unterlagen:" list contains exactly what the caller passed in.
+// ─────────────────────────────────────────────────────────────────────────────
+
+Future<Uint8List> _buildDeckblattBlauKlassik(
+    UserProfile p, List<String> unterlagen, String subtitle) async {
+  final fonts = await _loadFonts();
+  final photo = await _loadPhoto(p);
+  const darkText = PdfColor.fromInt(0xFF1A1A1A);
+  final navy = PdfColor.fromHex('#123E6B');
+  final doc = pw.Document(title: 'Deckblatt – ${p.fullName}', author: 'KarYab');
+
+  final pageW = PdfPageFormat.a4.width;
+
+  final name = _deckblattClean(p.fullName);
+  final addressLines = [_deckblattClean(p.street), _deckblattClean(p.city)]
+      .where((s) => s.isNotEmpty)
+      .join('\n');
+  final phone = _deckblattClean(p.phone);
+  final email = _deckblattClean(p.email);
+  final dob = _deckblattClean(p.dobFormatted);
+  final items =
+      unterlagen.map((s) => s.trim()).where((s) => s.isNotEmpty).toList();
+
+  doc.addPage(
+    pw.Page(
+      theme: _pdfTheme(fonts),
+      pageFormat: PdfPageFormat.a4,
+      margin: pw.EdgeInsets.zero,
+      build: (context) => pw.Stack(
+        children: [
+          // All Stack children are Positioned: in this pdf version a
+          // plain child sizes the Stack to itself and clips the rest
+          // (the weissBraunSchlicht builder above follows the same rule).
+          pw.Positioned(
+            left: 0,
+            top: 0,
+            right: 0,
+            child: pw.Container(
+            width: pageW,
+            height: 138,
+            color: navy,
+            padding: const pw.EdgeInsets.fromLTRB(48, 34, 48, 20),
+            child: pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                pw.Text('DECKBLATT',
+                    style: pw.TextStyle(
+                        font: fonts.bold,
+                        fontSize: 10,
+                        color: PdfColor.fromHex('#C9D4E4'),
+                        letterSpacing: 3)),
+                pw.SizedBox(height: 10),
+                if (name.isNotEmpty)
+                  pw.Text(name,
+                      style: pw.TextStyle(
+                          font: fonts.bold,
+                          fontSize: 27,
+                          color: PdfColors.white,
+                          height: 1.15)),
+              ],
+            ),
+            ),
+          ),
+          pw.Positioned(
+            left: 48,
+            right: 48,
+            top: 176,
+            child: pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.center,
+              children: [
+                _photoCircle(photo: photo, size: 104, ringColor: navy),
+                pw.SizedBox(height: 22),
+                if (addressLines.isNotEmpty)
+                  pw.Text(addressLines,
+                      textAlign: pw.TextAlign.center,
+                      style: pw.TextStyle(
+                          font: fonts.regular,
+                          fontSize: 10.5,
+                          color: darkText,
+                          height: 1.4)),
+                if (phone.isNotEmpty)
+                  pw.Text(phone,
+                      textAlign: pw.TextAlign.center,
+                      style: pw.TextStyle(
+                          font: fonts.regular,
+                          fontSize: 10.5,
+                          color: darkText,
+                          height: 1.4)),
+                if (email.isNotEmpty)
+                  pw.Text(email,
+                      textAlign: pw.TextAlign.center,
+                      style: pw.TextStyle(
+                          font: fonts.regular,
+                          fontSize: 10.5,
+                          color: darkText,
+                          height: 1.4)),
+                if (dob.isNotEmpty)
+                  pw.Text('Geboren: $dob',
+                      textAlign: pw.TextAlign.center,
+                      style: pw.TextStyle(
+                          font: fonts.regular,
+                          fontSize: 10.5,
+                          color: darkText,
+                          height: 1.4)),
+                pw.SizedBox(height: 30),
+                pw.Container(width: 64, height: 2.5, color: navy),
+                if (subtitle.isNotEmpty) ...[
+                  pw.SizedBox(height: 22),
+                  pw.Text(subtitle,
+                      textAlign: pw.TextAlign.center,
+                      style: pw.TextStyle(
+                          font: fonts.bold,
+                          fontSize: 16,
+                          color: navy,
+                          height: 1.3)),
+                ],
+              ],
+            ),
+          ),
+          if (items.isNotEmpty)
+            pw.Positioned(
+              left: 48,
+              right: 48,
+              bottom: 48,
+              child: pw.Column(
+                crossAxisAlignment: pw.CrossAxisAlignment.start,
+                children: [
+                  pw.Text('Unterlagen:',
+                      style: pw.TextStyle(
+                          font: fonts.bold, fontSize: 11, color: navy)),
+                  pw.SizedBox(height: 6),
+                  for (final item in items)
+                    pw.Padding(
+                      padding: const pw.EdgeInsets.only(bottom: 3),
+                      child: pw.Text('•  $item',
+                          style: pw.TextStyle(
+                              font: fonts.regular,
+                              fontSize: 10.5,
+                              color: darkText)),
+                    ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    ),
+  );
+  return doc.save();
+}
+
+Future<Uint8List> _buildDeckblattNavySidebar(
+    UserProfile p, List<String> unterlagen, String subtitle) async {
+  final fonts = await _loadFonts();
+  final photo = await _loadPhoto(p);
+  const darkText = PdfColor.fromInt(0xFF1A1A1A);
+  final navy = PdfColor.fromHex('#0E2A47');
+  final doc = pw.Document(title: 'Deckblatt – ${p.fullName}', author: 'KarYab');
+
+  final pageW = PdfPageFormat.a4.width;
+  final pageH = PdfPageFormat.a4.height;
+  final panelW = pageW * 0.34;
+
+  final name = _deckblattClean(p.fullName);
+  final addressLines = [_deckblattClean(p.street), _deckblattClean(p.city)]
+      .where((s) => s.isNotEmpty)
+      .join('\n');
+  final phone = _deckblattClean(p.phone);
+  final email = _deckblattClean(p.email);
+  final dob = _deckblattClean(p.dobFormatted);
+  final items =
+      unterlagen.map((s) => s.trim()).where((s) => s.isNotEmpty).toList();
+
+  doc.addPage(
+    pw.Page(
+      theme: _pdfTheme(fonts),
+      pageFormat: PdfPageFormat.a4,
+      margin: pw.EdgeInsets.zero,
+      build: (context) => pw.Stack(
+        children: [
+          pw.Positioned(
+            left: 0,
+            top: 0,
+            bottom: 0,
+            child: pw.Container(
+            width: panelW,
+            height: pageH,
+            color: navy,
+            padding: const pw.EdgeInsets.fromLTRB(20, 56, 16, 24),
+            child: pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                _photoCircle(photo: photo, size: 96, ringColor: PdfColors.white),
+                pw.SizedBox(height: 20),
+                if (name.isNotEmpty)
+                  pw.Text(name,
+                      style: pw.TextStyle(
+                          font: fonts.bold,
+                          fontSize: 21,
+                          color: PdfColors.white,
+                          height: 1.15)),
+                if (subtitle.isNotEmpty) ...[
+                  pw.SizedBox(height: 8),
+                  pw.Text(subtitle,
+                      style: pw.TextStyle(
+                          font: fonts.regular,
+                          fontSize: 10,
+                          color: PdfColor.fromHex('#C9D4E4'),
+                          height: 1.3)),
+                ],
+                pw.SizedBox(height: 24),
+                _brownIconContactLine(
+                    _brownIconPin(color: PdfColors.white),
+                    addressLines,
+                    fonts,
+                    PdfColors.white),
+                _brownIconContactLine(
+                    _brownIconPhone(color: PdfColors.white),
+                    phone,
+                    fonts,
+                    PdfColors.white),
+                _brownIconContactLine(
+                    _brownIconMail(color: PdfColors.white),
+                    email,
+                    fonts,
+                    PdfColors.white),
+                if (dob.isNotEmpty)
+                  pw.Padding(
+                    padding: const pw.EdgeInsets.only(bottom: 7),
+                    child: pw.Text('Geboren: $dob',
+                        style: pw.TextStyle(
+                            font: fonts.regular,
+                            fontSize: 8.7,
+                            color: PdfColors.white)),
+                  ),
+              ],
+            ),
+            ),
+          ),
+          pw.Positioned(
+            left: panelW + 36,
+            right: 40,
+            top: 120,
+            child: pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                pw.Text('DECKBLATT',
+                    style: pw.TextStyle(
+                        font: fonts.bold,
+                        fontSize: 11,
+                        color: PdfColors.grey600,
+                        letterSpacing: 3)),
+                pw.SizedBox(height: 14),
+                pw.Text('Bewerbungsunterlagen',
+                    style: pw.TextStyle(
+                        font: fonts.bold, fontSize: 22, color: navy, height: 1.2)),
+                pw.SizedBox(height: 10),
+                pw.Container(width: 56, height: 2.5, color: navy),
+              ],
+            ),
+          ),
+          if (items.isNotEmpty)
+            pw.Positioned(
+              left: panelW + 36,
+              right: 40,
+              bottom: 48,
+              child: pw.Column(
+                crossAxisAlignment: pw.CrossAxisAlignment.start,
+                children: [
+                  pw.Text('Unterlagen:',
+                      style: pw.TextStyle(
+                          font: fonts.bold, fontSize: 11, color: navy)),
+                  pw.SizedBox(height: 6),
+                  for (final item in items)
+                    pw.Padding(
+                      padding: const pw.EdgeInsets.only(bottom: 3),
+                      child: pw.Text('•  $item',
+                          style: pw.TextStyle(
+                              font: fonts.regular,
+                              fontSize: 10.5,
+                              color: darkText)),
+                    ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    ),
+  );
+  return doc.save();
+}
+
+Future<Uint8List> _buildDeckblattGrauModern(
+    UserProfile p, List<String> unterlagen, String subtitle) async {
+  final fonts = await _loadFonts();
+  final photo = await _loadPhoto(p);
+  const darkText = PdfColor.fromInt(0xFF1A1A1A);
+  final anthracite = PdfColor.fromHex('#2B2B2B');
+  final steel = PdfColor.fromHex('#3E7CB1');
+  final bandGrey = PdfColor.fromHex('#EFEFEF');
+  final doc = pw.Document(title: 'Deckblatt – ${p.fullName}', author: 'KarYab');
+
+  final pageW = PdfPageFormat.a4.width;
+
+  final name = _deckblattClean(p.fullName);
+  final addressLines = [_deckblattClean(p.street), _deckblattClean(p.city)]
+      .where((s) => s.isNotEmpty)
+      .join('\n');
+  final phone = _deckblattClean(p.phone);
+  final email = _deckblattClean(p.email);
+  final dob = _deckblattClean(p.dobFormatted);
+  final items =
+      unterlagen.map((s) => s.trim()).where((s) => s.isNotEmpty).toList();
+
+  doc.addPage(
+    pw.Page(
+      theme: _pdfTheme(fonts),
+      pageFormat: PdfPageFormat.a4,
+      margin: pw.EdgeInsets.zero,
+      build: (context) => pw.Stack(
+        children: [
+          pw.Positioned(
+            left: 0,
+            top: 0,
+            right: 0,
+            child: pw.Container(
+            width: pageW,
+            height: 168,
+            color: bandGrey,
+            padding: const pw.EdgeInsets.fromLTRB(48, 44, 48, 24),
+            child: pw.Row(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                pw.Expanded(
+                  child: pw.Column(
+                    crossAxisAlignment: pw.CrossAxisAlignment.start,
+                    children: [
+                      pw.Container(width: 56, height: 3, color: steel),
+                      pw.SizedBox(height: 14),
+                      if (name.isNotEmpty)
+                        pw.Text(name.toUpperCase(),
+                            style: pw.TextStyle(
+                                font: fonts.bold,
+                                fontSize: 26,
+                                color: anthracite,
+                                letterSpacing: 0.8,
+                                height: 1.15)),
+                      if (subtitle.isNotEmpty) ...[
+                        pw.SizedBox(height: 8),
+                        pw.Text(subtitle,
+                            style: pw.TextStyle(
+                                font: fonts.regular,
+                                fontSize: 11.5,
+                                color: PdfColors.grey700,
+                                height: 1.3)),
+                      ],
+                    ],
+                  ),
+                ),
+                pw.SizedBox(width: 16),
+                _photoCircle(photo: photo, size: 84, ringColor: steel),
+              ],
+            ),
+            ),
+          ),
+          pw.Positioned(
+            left: 48,
+            right: 48,
+            top: 216,
+            child: pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                pw.Text('Kontakt',
+                    style: pw.TextStyle(
+                        font: fonts.bold, fontSize: 12, color: steel)),
+                pw.SizedBox(height: 10),
+                _brownIconContactLine(
+                    _brownIconPin(color: steel), addressLines, fonts, darkText),
+                _brownIconContactLine(
+                    _brownIconPhone(color: steel), phone, fonts, darkText),
+                _brownIconContactLine(
+                    _brownIconMail(color: steel), email, fonts, darkText),
+                if (dob.isNotEmpty)
+                  pw.Padding(
+                    padding: const pw.EdgeInsets.only(bottom: 7),
+                    child: pw.Text('Geboren: $dob',
+                        style: pw.TextStyle(
+                            font: fonts.regular,
+                            fontSize: 8.7,
+                            color: darkText)),
+                  ),
+              ],
+            ),
+          ),
+          if (items.isNotEmpty)
+            pw.Positioned(
+              left: 48,
+              right: 48,
+              bottom: 48,
+              child: pw.Column(
+                crossAxisAlignment: pw.CrossAxisAlignment.start,
+                children: [
+                  pw.Text('Unterlagen:',
+                      style: pw.TextStyle(
+                          font: fonts.bold, fontSize: 11, color: steel)),
+                  pw.SizedBox(height: 6),
+                  for (final item in items)
+                    pw.Padding(
+                      padding: const pw.EdgeInsets.only(bottom: 3),
+                      child: pw.Text('•  $item',
+                          style: pw.TextStyle(
+                              font: fonts.regular,
+                              fontSize: 10.5,
+                              color: darkText)),
+                    ),
+                ],
+              ),
+            ),
         ],
       ),
     ),

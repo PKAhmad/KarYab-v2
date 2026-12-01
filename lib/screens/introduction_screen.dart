@@ -324,8 +324,25 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
     }
   }
 
-  // English-only per spec - see _newCvLabel above.
-  String get _card1Title => 'Create CV/Cover letter';
+  // Phase 17: localized in every UI language (CEO phone pass 2026-12-01:
+  // the heading stayed English in the Pashto UI). See _newCvLabel below,
+  // which shares this exact string.
+  String get _card1Title {
+    switch (_lang) {
+      case 'ps':
+        return 'CV او پوښلیک جوړ کړئ';
+      case 'fa':
+        return 'CV و نامه پوششی بسازید';
+      case 'ar':
+        return 'إنشاء CV ورسالة التغطية';
+      case 'ur':
+        return 'CV اور کور لیٹر بنائیں';
+      case 'de':
+        return 'Lebenslauf / Anschreiben erstellen';
+      default:
+        return 'Create CV/Cover letter';
+    }
+  }
 
   String get _card2Title {
     switch (_lang) {
@@ -387,9 +404,9 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
     }
   }
 
-  // English-only per spec - not translated to ps/fa like the rest of this
-  // screen's labels (confirmed: every other label here stays multilingual).
-  String get _newCvLabel => 'Create CV/Cover letter';
+  // Phase 17: same localized string as _card1Title above (was English-only
+  // until the CEO's 2026-12-01 phone pass).
+  String get _newCvLabel => _card1Title;
 
   String get _cvBadgeLabel {
     switch (_lang) {
@@ -681,14 +698,6 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
     );
   }
 
-  void _openMinijobs() {
-    Navigator.pushNamed(
-      context,
-      '/jobfinder',
-      arguments: {'language': _lang, 'voiceMode': _voiceMode, 'jobType': 'mj'},
-    );
-  }
-
   String get _dockHomeLabel {
     switch (_lang) {
       case 'ps':
@@ -841,41 +850,14 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
                     );
                   },
                 ),
-                entry(Icons.bookmark_rounded, JobsStrings.savedJobs(_lang), () {
-                  Navigator.pushNamed(
-                    context,
-                    '/saved-jobs',
-                    arguments: {'language': _lang, 'voiceMode': _voiceMode},
-                  );
-                }),
-                entry(
-                  Icons.fact_check_rounded,
-                  JobsStrings.myApplications(_lang),
-                  () {
-                    Navigator.pushNamed(
-                      context,
-                      '/tracker',
-                      arguments: {'language': _lang, 'voiceMode': _voiceMode},
-                    );
-                  },
-                ),
-                entry(
-                  Icons.feedback_rounded,
-                  JobsStrings.sendFeedback(_lang),
-                  () {
-                    showFeedbackSheet(context, language: _lang);
-                  },
-                ),
-                entry(
-                  Icons.mark_email_read_outlined,
-                  OfficialLetterStrings.title(_lang),
-                  () {
-                    _openOfficialLetters();
-                  },
-                ),
-                entry(Icons.menu_book_rounded, GuideStrings.title(_lang), () {
-                  _openGuides();
-                }),
+                // Phase 17 dedup (CEO order 2026-12-01): the More menu
+                // no longer repeats destinations that already have a
+                // home-page button or a status-box entry. Removed: Saved
+                // jobs, My applications (both in the status box), Official
+                // letters, Guides (both home cards / status box), View my
+                // CV, Create CV/Cover letter, Upload CV, Learn German
+                // (all home grid tiles). Kept: Account, My cover letters
+                // and Send feedback, which exist only here.
                 entry(Icons.mail_rounded, _myLettersLabel, () {
                   Navigator.push(
                     context,
@@ -887,24 +869,13 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
                     ),
                   );
                 }),
-                entry(Icons.description_rounded, _viewCvLabel, _openSavedCv),
                 entry(
-                  Icons.add_circle_outline_rounded,
-                  _newCvLabel,
-                  _goToQuestionnaire,
+                  Icons.feedback_rounded,
+                  JobsStrings.sendFeedback(_lang),
+                  () {
+                    showFeedbackSheet(context, language: _lang);
+                  },
                 ),
-                entry(
-                  Icons.upload_file_rounded,
-                  _uploadDifferentCvLabel,
-                  () => _uploadCv(),
-                ),
-                entry(Icons.translate_rounded, _learnGermanLabel, () {
-                  Navigator.pushNamed(
-                    context,
-                    '/deutsch-courses',
-                    arguments: {'language': _lang, 'voiceMode': _voiceMode},
-                  );
-                }),
                 const SizedBox(height: 6),
                 const Text(
                   'KarYab v1.0',
@@ -1128,7 +1099,6 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
                                   onContinue: _dashContinueName != null
                                       ? _openMyCvs
                                       : null,
-                                  onMinijobs: _openMinijobs,
                                   onOfficialLetters: _openOfficialLetters,
                                   onGuides: _openGuides,
                                   savedJobsCount: _dashSavedJobsCount,

@@ -610,6 +610,9 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
   }
 
   String get _chooseTemplateLabel {
+    // Phase 17 (CEO order 2026-12-01): on the Deckblatt screen the picker
+    // button is labelled simply "Template" in English, in every language.
+    if (widget.docType == LetterDocType.deckblatt) return 'Template';
     switch (_lang) {
       case 'ps': return 'کینډۍ وټاکئ';
       case 'fa': return 'انتخاب قالب';

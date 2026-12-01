@@ -1300,11 +1300,11 @@ class _AusbildungCvQuestionnaireScreenState
           const SizedBox(height: 8),
           _workTypeSelector(entry),
           const SizedBox(height: 8),
-          _TxtField(controller: entry.companyCtrl, hint: _companyHint),
+          _TxtField(controller: entry.companyCtrl, hint: _companyHint, showLabel: true),
           const SizedBox(height: 8),
-          _TxtField(controller: entry.roleCtrl, hint: _roleHint),
+          _TxtField(controller: entry.roleCtrl, hint: _roleHint, showLabel: true),
           const SizedBox(height: 8),
-          _TxtField(controller: entry.ortCtrl, hint: _ortHint),
+          _TxtField(controller: entry.ortCtrl, hint: _ortHint, showLabel: true),
           const SizedBox(height: 8),
           _yearDurationRow(
             fromYear: entry.fromYear,
@@ -1443,9 +1443,9 @@ class _AusbildungCvQuestionnaireScreenState
             ],
           ),
           const SizedBox(height: 6),
-          _TxtField(controller: entry.institutionCtrl, hint: _institutionHint),
+          _TxtField(controller: entry.institutionCtrl, hint: _institutionHint, showLabel: true),
           const SizedBox(height: 8),
-          _TxtField(controller: entry.ortCtrl, hint: _ortHint),
+          _TxtField(controller: entry.ortCtrl, hint: _ortHint, showLabel: true),
           const SizedBox(height: 8),
           _dropdownField(
             hint: _schoolTypeHint,
@@ -1454,7 +1454,7 @@ class _AusbildungCvQuestionnaireScreenState
             onChanged: (v) => setState(() => entry.schoolType = v),
           ),
           const SizedBox(height: 8),
-          _TxtField(controller: entry.abschlussCtrl, hint: _abschlussHint),
+          _TxtField(controller: entry.abschlussCtrl, hint: _abschlussHint, showLabel: true),
           const SizedBox(height: 8),
           _yearDurationRow(
             fromYear: entry.fromYear,
@@ -1479,7 +1479,7 @@ class _AusbildungCvQuestionnaireScreenState
               ),
             )
           else
-            _TxtField(controller: entry.gradeCtrl, hint: _gradeHint),
+            _TxtField(controller: entry.gradeCtrl, hint: _gradeHint, showLabel: true),
         ],
       ),
     );
@@ -2484,11 +2484,17 @@ class _TxtField extends StatelessWidget {
     required this.hint,
     this.action = TextInputAction.next,
     this.onSubmitted,
+    this.showLabel = false,
   });
+
+  // Phase 17: same always-visible label option as the job questionnaire's
+  // _TxtField - on the stacked entry fields (company / role / place,
+  // institution / place / degree) the hint is the field's only title.
+  final bool showLabel;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    final field = Container(
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.8),
         borderRadius: BorderRadius.circular(12),
@@ -2513,6 +2519,23 @@ class _TxtField extends StatelessWidget {
           suffixIcon: KDictationButton(controller: controller),
         ),
       ),
+    );
+    if (!showLabel) return field;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          hint,
+          style: const TextStyle(
+            color: Color(0xFF091733),
+            fontSize: 12.5,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        const SizedBox(height: 4),
+        field,
+      ],
     );
   }
 }

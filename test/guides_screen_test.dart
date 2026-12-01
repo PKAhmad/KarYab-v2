@@ -70,7 +70,6 @@ void main() {
               child: HomeDashboard(
                 language: 'en',
                 profilePercent: 60,
-                onMinijobs: () {},
                 onGuides: () => taps++,
                 day: DateTime(2026, 1, 1),
               ),
@@ -79,6 +78,10 @@ void main() {
         ),
       );
       await tester.pump(const Duration(milliseconds: 100));
+      // Phase 17: the card lives in the expanded status area.
+      expect(find.text('Guides'), findsNothing);
+      await tester.tap(find.text('Your profile'));
+      await tester.pump();
       expect(find.text('Guides'), findsOneWidget);
       expect(
         find.text('Step by step: the German exam and Ausbildung from abroad'),
@@ -96,7 +99,6 @@ void main() {
               child: HomeDashboard(
                 language: 'ps',
                 profilePercent: 60,
-                onMinijobs: () {},
                 onGuides: () {},
                 day: DateTime(2026, 1, 1),
               ),
@@ -105,6 +107,8 @@ void main() {
         ),
       );
       await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(find.text('ستاسو پروفایل'));
+      await tester.pump();
       expect(find.text('لارښودونه'), findsOneWidget);
     });
 
@@ -116,7 +120,6 @@ void main() {
               child: HomeDashboard(
                 language: 'en',
                 profilePercent: 60,
-                onMinijobs: () {},
                 day: DateTime(2026, 1, 1),
               ),
             ),

@@ -505,33 +505,52 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
   }
 
   Widget _dialogField(TextEditingController ctrl, String label) {
+    // Phase 17: the title is a persistent label line ABOVE the field, not
+    // a floating label. Users could not tell what an empty field was for
+    // until they tapped into it (CEO phone pass 2026-12-01).
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
-      child: TextField(
-        controller: ctrl,
-        style: const TextStyle(color: KColors.navy, fontSize: 14),
-        decoration: InputDecoration(
-          labelText: label,
-          border: const OutlineInputBorder(),
-          isDense: true,
-        ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: const TextStyle(
+              color: KColors.navy,
+              fontSize: 12.5,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 4),
+          TextField(
+            controller: ctrl,
+            style: const TextStyle(color: KColors.navy, fontSize: 14),
+            decoration: const InputDecoration(
+              border: OutlineInputBorder(),
+              isDense: true,
+            ),
+          ),
+        ],
       ),
     );
   }
 
   Widget _salutationPicker(String value, void Function(String) onChanged) {
+    // Phase 17: Wrap instead of Row. The three chips (No name / Frau /
+    // Herr, with long localized labels like the Pashto ones) overflowed a
+    // fixed Row on narrow screens and at larger text scales; a Wrap lets
+    // the third chip flow onto a second line instead.
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
-      child: Row(
+      child: Wrap(
+        spacing: 6,
+        runSpacing: 6,
         children: [
           for (final option in const ['none', 'frau', 'herr'])
-            Padding(
-              padding: const EdgeInsets.only(right: 6),
-              child: ChoiceChip(
-                label: Text(t('salutation_$option')),
-                selected: value == option,
-                onSelected: (_) => onChanged(option),
-              ),
+            ChoiceChip(
+              label: Text(t('salutation_$option')),
+              selected: value == option,
+              onSelected: (_) => onChanged(option),
             ),
         ],
       ),
@@ -1158,21 +1177,36 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
   }
 
   Widget _formField(String label, TextEditingController ctrl) {
+    // Phase 17: persistent label line above the field (same fix as
+    // _dialogField above) so the title is visible before tapping.
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
-      child: TextField(
-        controller: ctrl,
-        style: const TextStyle(color: KColors.navy, fontSize: 14),
-        decoration: InputDecoration(
-          labelText: label,
-          filled: true,
-          fillColor: Colors.white.withValues(alpha: 0.75),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-            borderSide: BorderSide.none,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: const TextStyle(
+              color: KColors.navy,
+              fontSize: 12.5,
+              fontWeight: FontWeight.w700,
+            ),
           ),
-          isDense: true,
-        ),
+          const SizedBox(height: 4),
+          TextField(
+            controller: ctrl,
+            style: const TextStyle(color: KColors.navy, fontSize: 14),
+            decoration: InputDecoration(
+              filled: true,
+              fillColor: Colors.white.withValues(alpha: 0.75),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(14),
+                borderSide: BorderSide.none,
+              ),
+              isDense: true,
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -162,7 +162,6 @@ void main() {
   group('HomeDashboard', () {
     testWidgets('renders fixture data and fires callbacks', (tester) async {
       var continued = 0;
-      var minijobs = 0;
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -173,7 +172,6 @@ void main() {
                 continueName: 'CV Lager',
                 continuePercent: 40,
                 onContinue: () => continued++,
-                onMinijobs: () => minijobs++,
                 day: DateTime(2026, 1, 1),
               ),
             ),
@@ -182,16 +180,21 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 100));
 
+      // Phase 17: collapsed to ONE row - profile status is visible, the
+      // detail cards are not, and the Minijobs entry is gone entirely.
       expect(find.text('Your profile'), findsOneWidget);
       expect(find.text('60%'), findsOneWidget);
+      expect(find.text('Continue your CV'), findsNothing);
+      expect(find.text('Minijobs near you'), findsNothing);
+
+      // Tapping the row expands the detail area.
+      await tester.tap(find.text('Your profile'));
+      await tester.pump();
       expect(find.text('Continue your CV'), findsOneWidget);
       expect(find.text('CV Lager'), findsOneWidget);
-      expect(find.text('Minijobs near you'), findsOneWidget);
       // Day 1 of the year -> first tip in the rotation.
       expect(find.textContaining('Send your CV as a PDF'), findsOneWidget);
 
-      await tester.tap(find.text('Minijobs near you'));
-      expect(minijobs, 1);
       await tester.tap(find.text('Continue your CV'));
       expect(continued, 1);
     });
@@ -204,7 +207,6 @@ void main() {
             body: HomeDashboard(
               language: 'ps',
               profilePercent: 25,
-              onMinijobs: () {},
               day: DateTime(2026, 1, 2),
             ),
           ),

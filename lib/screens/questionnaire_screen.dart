@@ -2214,6 +2214,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
                 : _lang == 'ur' ? 'حوالہ دینے والے کا نام'
                 : 'Reference name',
             action: TextInputAction.next,
+            showLabel: true,
           ),
           const SizedBox(height: 8),
           _TxtField(
@@ -2225,6 +2226,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
                 : 'Reference phone',
             type: TextInputType.phone,
             action: TextInputAction.done,
+            showLabel: true,
           ),
         ],
       ],
@@ -2615,12 +2617,14 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
             controller: entry.titleCtrl,
             hint: _jobTitleHint,
             action: TextInputAction.next,
+            showLabel: true,
           ),
           const SizedBox(height: 8),
           _TxtField(
             controller: entry.ortCtrl,
             hint: _jobOrtHint,
             action: TextInputAction.next,
+            showLabel: true,
           ),
           const SizedBox(height: 8),
           _jobTypeSelector(entry),
@@ -3026,6 +3030,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
             controller: entry.ortCtrl,
             hint: _jobOrtHint,
             action: TextInputAction.next,
+            showLabel: true,
           ),
           const SizedBox(height: 10),
           _jobTypeSelector(entry),
@@ -3657,17 +3662,24 @@ class _TxtField extends StatelessWidget {
   final String hint;
   final TextInputType type;
   final TextInputAction action;
+  // Phase 17: on the stacked multi-field steps (employer title + place,
+  // reference name + phone) the hint is the field's only title, and it
+  // disappears once the user types. With showLabel the hint is also
+  // rendered as a persistent label line above the field, so the title is
+  // always visible before tapping (CEO phone pass 2026-12-01).
+  final bool showLabel;
 
   const _TxtField({
     required this.controller,
     required this.hint,
     this.type   = TextInputType.text,
     this.action = TextInputAction.next,
+    this.showLabel = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    final field = Container(
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.8),
         borderRadius: BorderRadius.circular(12),
@@ -3697,6 +3709,23 @@ class _TxtField extends StatelessWidget {
               : null,
         ),
       ),
+    );
+    if (!showLabel) return field;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          hint,
+          style: const TextStyle(
+            color: Color(0xFF091733),
+            fontSize: 12.5,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        const SizedBox(height: 4),
+        field,
+      ],
     );
   }
 }

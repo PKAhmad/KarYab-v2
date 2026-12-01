@@ -424,9 +424,8 @@ class _AnschreibenTemplateCard extends StatelessWidget {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Deckblatt template picker — same shape as the pickers above, over
-// DeckblattTemplate. Only 2 designs exist so far, so a 2-column grid (one
-// row) fits both without the 3-column layout the other two pickers need for
-// 5 items.
+// DeckblattTemplate. Since Phase 17 there are 5 designs, so it uses the
+// same 3-column grid as the other two pickers.
 // ─────────────────────────────────────────────────────────────────────────────
 
 Future<DeckblattTemplate> loadSelectedDeckblattTemplate(String prefsKey) async {
@@ -498,11 +497,11 @@ class _DeckblattTemplateSheetState extends State<_DeckblattTemplateSheet> {
               ),
               const SizedBox(height: 16),
               GridView.count(
-                crossAxisCount: 2,
+                crossAxisCount: 3,
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                mainAxisSpacing: 14,
-                crossAxisSpacing: 14,
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
                 childAspectRatio: 0.8,
                 children: DeckblattTemplate.values
                     .map((t) => _DeckblattTemplateCard(
@@ -564,7 +563,7 @@ class _DeckblattTemplateCard extends StatelessWidget {
             ),
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 6),
               color: Colors.white,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -577,16 +576,16 @@ class _DeckblattTemplateCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: _navy,
-                        fontSize: 12,
+                        fontSize: 10,
                         fontWeight:
                             selected ? FontWeight.w800 : FontWeight.w600,
                       ),
                     ),
                   ),
                   if (selected) ...[
-                    const SizedBox(width: 4),
+                    const SizedBox(width: 3),
                     const Icon(Icons.check_circle_rounded,
-                        color: _green, size: 14),
+                        color: _green, size: 12),
                   ],
                 ],
               ),
