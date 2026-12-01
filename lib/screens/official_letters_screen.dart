@@ -451,7 +451,11 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
   Future<void> _ensureSaved(OfficialLetterData d, String letter) async {
     final docs = KaryabData.documents;
     if (docs == null) return;
-    final hash = letter.hashCode.toString();
+    // The letter text does not contain the office email or the office
+    // type, so the dedup key must carry them: fixing a typo in the
+    // email and sending again has to save a fresh record instead of
+    // leaving the stale one as the only saved copy.
+    final hash = '${letter.hashCode}:${d.officeEmail}:${d.officeType.key}';
     if (_savedForLetterHash == hash) return;
     try {
       await docs.createLetterDocument(
@@ -493,6 +497,15 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
       );
       // Phase 19: error snackbars are spoken in voice mode.
       _speakOnTap(OfficialLetterStrings.attachSkippedPdf(_lang));
+    }
+    if (pdf.skippedImages > 0) {
+      kSnack(
+        context,
+        OfficialLetterStrings.attachSkippedImage(_lang),
+        kind: KSnackKind.error,
+      );
+      // Phase 19: error snackbars are spoken in voice mode.
+      _speakOnTap(OfficialLetterStrings.attachSkippedImage(_lang));
     }
     return (pdf: pdf, name: officialLetterPdfFileName(d));
   }

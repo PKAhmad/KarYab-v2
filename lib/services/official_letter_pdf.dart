@@ -15,7 +15,9 @@ import 'work_permit_letter.dart';
 // appended as full pages; PDF attachments are appended afterwards by
 // merging with the Phase 4 object-level merger. A PDF attachment the
 // merger cannot read is counted in [OfficialPdfResult.skippedPdfs]
-// instead of breaking the export.
+// instead of breaking the export, and an image attachment whose bytes
+// cannot be decoded is counted in [OfficialPdfResult.skippedImages]
+// the same way (Phase 20).
 // ─────────────────────────────────────────────────────────────────────────────
 
 Future<({pw.Font regular, pw.Font bold, pw.Font arabic, pw.Font arabicBold})>?
@@ -48,7 +50,12 @@ class OfficialPdfResult {
   /// structure). The letter PDF is still complete without them.
   final int skippedPdfs;
 
-  const OfficialPdfResult(this.bytes, this.skippedPdfs);
+  /// Image attachments whose bytes could not be decoded (damaged
+  /// file, or a format the PDF engine cannot read). The letter PDF
+  /// is still complete without them.
+  final int skippedImages;
+
+  const OfficialPdfResult(this.bytes, this.skippedPdfs, [this.skippedImages = 0]);
 }
 
 Future<OfficialPdfResult> buildOfficialLetterPdf(
@@ -86,11 +93,22 @@ Future<OfficialPdfResult> buildOfficialLetterPdf(
     ),
   );
 
-  // Image attachments become full pages after the letter.
+  // Image attachments become full pages after the letter. An image
+  // whose bytes cannot be decoded (damaged file, or a photo format
+  // the PDF engine cannot read) is skipped and counted instead of
+  // failing the whole export: MemoryImage decodes eagerly in its
+  // constructor, so the failure surfaces here, per attachment.
+  var skippedImages = 0;
   for (final a in attachments) {
     final bytes = a.bytes;
     if (!a.isImage || bytes == null) continue;
-    final image = pw.MemoryImage(bytes);
+    final pw.MemoryImage image;
+    try {
+      image = pw.MemoryImage(bytes);
+    } catch (_) {
+      skippedImages++;
+      continue;
+    }
     doc.addPage(
       pw.Page(
         pageFormat: PdfPageFormat.a4,
@@ -125,10 +143,23 @@ Future<OfficialPdfResult> buildOfficialLetterPdf(
     if (merged != null) {
       bytes = merged;
     } else {
-      skipped = pdfParts.length;
+      // The all-at-once merge failed: one unreadable part must not
+      // drop the readable ones, so merge part by part and count
+      // only the parts that cannot be embedded.
+      for (final part in pdfParts) {
+        final step = mergePdfDocuments([
+          bytes,
+          part,
+        ], title: 'Behördenbrief');
+        if (step == null) {
+          skipped++;
+        } else {
+          bytes = step;
+        }
+      }
     }
   }
-  return OfficialPdfResult(bytes, skipped);
+  return OfficialPdfResult(bytes, skipped, skippedImages);
 }
 
 /// File stem per purpose, so the Downloads folder stays readable.

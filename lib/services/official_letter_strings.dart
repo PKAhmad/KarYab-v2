@@ -719,6 +719,23 @@ class OfficialLetterStrings {
         'o olmadan oluşturuldu.',
   );
 
+  static String attachSkippedImage(String lang) => _s(
+    lang,
+    'One picture could not be put into the letter PDF. The '
+        'letter was still made without it.',
+    'Ein Bild konnte nicht in das Brief-PDF eingefügt '
+        'werden. Der Brief wurde trotzdem ohne es erstellt.',
+    'یو انځور د لیک په PDF کې نه شو اېښودل کېدای. لیک بیا '
+        'هم بې له هغه جوړ شو.',
+    'یک عکس نتوانست در PDF نامه قرار گیرد. نامه باز هم '
+        'بدون آن ساخته شد.',
+    'لم يمكن وضع صورة واحدة في ملف PDF الخاص بالرسالة. تم '
+        'إنشاء الرسالة بدونها رغم ذلك.',
+    'ایک تصویر خط کی PDF میں نہیں ڈالی جا سکی۔ خط پھر بھی اس کے بغیر بن گیا۔',
+    'Bir resim mektup PDF dosyasına konulamadı. Mektup yine de '
+        'o olmadan oluşturuldu.',
+  );
+
   // ── Review / send ────────────────────────────────────────────────────
 
   /// Shown under the explanation: the template is help, not advice.
