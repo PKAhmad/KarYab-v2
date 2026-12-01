@@ -3372,37 +3372,44 @@ Future<Uint8List> _buildDeckblattBraunIconSet(
       margin: pw.EdgeInsets.zero,
       build: (context) => pw.Stack(
         children: [
-          pw.Container(
-            width: panelW,
-            height: pageH,
-            color: _brownPanelBg,
-            padding: const pw.EdgeInsets.fromLTRB(20, 56, 16, 24),
-            child: pw.Column(
-              crossAxisAlignment: pw.CrossAxisAlignment.start,
-              children: [
-                avatar,
-                pw.SizedBox(height: 20),
-                if (name.isNotEmpty)
-                  pw.Text(name,
-                      style: pw.TextStyle(
-                          font: fonts.bold, fontSize: 22, color: _brownAccent, height: 1.15)),
-                if (subtitle.isNotEmpty) ...[
-                  pw.SizedBox(height: 8),
-                  pw.Text(subtitle,
-                      style: pw.TextStyle(
-                          font: fonts.regular, fontSize: 10, color: PdfColors.grey700, height: 1.3)),
+          // Every Stack child is Positioned: a plain child
+          // would size the Stack to the panel width alone and
+          // clip the Unterlagen list (right of the panel) away.
+          pw.Positioned(
+            left: 0,
+            top: 0,
+            child: pw.Container(
+              width: panelW,
+              height: pageH,
+              color: _brownPanelBg,
+              padding: const pw.EdgeInsets.fromLTRB(20, 56, 16, 24),
+              child: pw.Column(
+                crossAxisAlignment: pw.CrossAxisAlignment.start,
+                children: [
+                  avatar,
+                  pw.SizedBox(height: 20),
+                  if (name.isNotEmpty)
+                    pw.Text(name,
+                        style: pw.TextStyle(
+                            font: fonts.bold, fontSize: 22, color: _brownAccent, height: 1.15)),
+                  if (subtitle.isNotEmpty) ...[
+                    pw.SizedBox(height: 8),
+                    pw.Text(subtitle,
+                        style: pw.TextStyle(
+                            font: fonts.regular, fontSize: 10, color: PdfColors.grey700, height: 1.3)),
+                  ],
+                  pw.SizedBox(height: 24),
+                  _brownIconContactLine(_brownIconPin(), addressLines, fonts, darkText),
+                  _brownIconContactLine(_brownIconPhone(), phone, fonts, darkText),
+                  _brownIconContactLine(_brownIconMail(), email, fonts, darkText),
+                  if (dob.isNotEmpty)
+                    pw.Padding(
+                      padding: const pw.EdgeInsets.only(bottom: 7),
+                      child: pw.Text('Geboren: $dob',
+                          style: pw.TextStyle(font: fonts.regular, fontSize: 8.7, color: darkText)),
+                    ),
                 ],
-                pw.SizedBox(height: 24),
-                _brownIconContactLine(_brownIconPin(), addressLines, fonts, darkText),
-                _brownIconContactLine(_brownIconPhone(), phone, fonts, darkText),
-                _brownIconContactLine(_brownIconMail(), email, fonts, darkText),
-                if (dob.isNotEmpty)
-                  pw.Padding(
-                    padding: const pw.EdgeInsets.only(bottom: 7),
-                    child: pw.Text('Geboren: $dob',
-                        style: pw.TextStyle(font: fonts.regular, fontSize: 8.7, color: darkText)),
-                  ),
-              ],
+              ),
             ),
           ),
           if (items.isNotEmpty)
