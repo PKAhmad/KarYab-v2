@@ -141,6 +141,33 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
 
   bool get _isRtl => _lang == 'ps' || _lang == 'fa' || _lang == 'ar' || _lang == 'ur';
 
+  // Phase 19: full voice coverage for the low-literacy mode. In
+  // voice mode every option, button and text in this flow is
+  // speakable: fixed texts get a speaker button (_speakBtn),
+  // selectable options and buttons speak their label when tapped
+  // (_speakOnTap), and gate errors are spoken when they appear. The
+  // spoken text is always the exact localized string, so the
+  // pre-recorded lookup in TtsService.speak can hit. Outside voice
+  // mode nothing changes.
+  bool get _voice => widget.voiceMode;
+
+  Widget _speakBtn(String text) {
+    return IconButton(
+      icon: const Icon(
+        Icons.volume_up_rounded,
+        color: KColors.green,
+        size: 20,
+      ),
+      padding: EdgeInsets.zero,
+      constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+      onPressed: () => TtsService().speak(text, _lang),
+    );
+  }
+
+  void _speakOnTap(String text) {
+    if (_voice) TtsService().speak(text, _lang);
+  }
+
   @override
   void initState() {
     super.initState();
@@ -318,12 +345,16 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
         _emailTouched = true;
         _gateError = OfficialLetterStrings.fillOfficeFirst(lang);
       });
+      // Phase 19: a voice-mode user cannot read the gate error, so
+      // it is spoken the moment it appears.
+      _speakOnTap(OfficialLetterStrings.fillOfficeFirst(lang));
       return;
     }
     if (_step == 1 && (!_profileComplete || !_purposeComplete)) {
       setState(
         () => _gateError = OfficialLetterStrings.fillPurposeFirst(lang),
       );
+      _speakOnTap(OfficialLetterStrings.fillPurposeFirst(lang));
       return;
     }
     if (_step == 2 &&
@@ -331,6 +362,7 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
         _documentNames.isEmpty &&
         _attachments.isEmpty) {
       setState(() => _gateError = OfficialLetterStrings.docsNeeded(lang));
+      _speakOnTap(OfficialLetterStrings.docsNeeded(lang));
       return;
     }
     if (_step < 3) {
@@ -375,6 +407,8 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
           OfficialLetterStrings.attachTooMany(lang),
           kind: KSnackKind.error,
         );
+        // Phase 19: error snackbars are spoken in voice mode.
+        _speakOnTap(OfficialLetterStrings.attachTooMany(lang));
         break;
       }
       if (f.size > kMaxOfficialAttachmentBytes) {
@@ -383,6 +417,7 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
           OfficialLetterStrings.attachTooBig(lang),
           kind: KSnackKind.error,
         );
+        _speakOnTap(OfficialLetterStrings.attachTooBig(lang));
         continue;
       }
       var bytes = f.bytes;
@@ -456,6 +491,8 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
         OfficialLetterStrings.attachSkippedPdf(_lang),
         kind: KSnackKind.error,
       );
+      // Phase 19: error snackbars are spoken in voice mode.
+      _speakOnTap(OfficialLetterStrings.attachSkippedPdf(_lang));
     }
     return (pdf: pdf, name: officialLetterPdfFileName(d));
   }
@@ -499,6 +536,9 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
     String pdfName,
   ) async {
     final lang = _lang;
+    // Phase 19: the fallback explanation is spoken in voice mode
+    // when the dialog opens, and its buttons speak their labels.
+    _speakOnTap(OfficialLetterStrings.fallbackBody(lang));
     final go = await showDialog<bool>(
       context: context,
       builder: (ctx) => Directionality(
@@ -508,11 +548,17 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
           content: Text(OfficialLetterStrings.fallbackBody(lang)),
           actions: [
             TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
+              onPressed: () {
+                _speakOnTap(OfficialLetterStrings.back(lang));
+                Navigator.pop(ctx, false);
+              },
               child: Text(OfficialLetterStrings.back(lang)),
             ),
             TextButton(
-              onPressed: () => Navigator.pop(ctx, true),
+              onPressed: () {
+                _speakOnTap(OfficialLetterStrings.fallbackGo(lang));
+                Navigator.pop(ctx, true);
+              },
               child: Text(OfficialLetterStrings.fallbackGo(lang)),
             ),
           ],
@@ -643,7 +689,11 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
             ),
           ),
         ),
-        const SizedBox(width: 44),
+        // Phase 19: the screen title is speakable in voice mode.
+        if (_voice)
+          _speakBtn(OfficialLetterStrings.title(lang))
+        else
+          const SizedBox(width: 44),
       ],
     );
   }
@@ -672,15 +722,23 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          '${OfficialLetterStrings.stepOf(lang, _step + 1, 4)} · '
-          '${_stepName(lang, _step)}',
-          style: TextStyle(
-            fontFamily: karyabFontFamily(lang),
-            color: KColors.textSecondary,
-            fontSize: 13,
-            fontWeight: FontWeight.w700,
-          ),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                '${OfficialLetterStrings.stepOf(lang, _step + 1, 4)} · '
+                '${_stepName(lang, _step)}',
+                style: TextStyle(
+                  fontFamily: karyabFontFamily(lang),
+                  color: KColors.textSecondary,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            // Phase 19: the step name is speakable in voice mode.
+            if (_voice) _speakBtn(_stepName(lang, _step)),
+          ],
         ),
         const SizedBox(height: 8),
         Row(
@@ -729,6 +787,26 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
     Widget? suffixIcon,
     VoidCallback? onBlur,
   }) {
+    // Phase 19: in voice mode every field carries a speaker button
+    // that speaks its label, next to any existing suffix (the
+    // dictation buttons on the question fields keep their place).
+    Widget? effectiveSuffix = suffixIcon;
+    if (_voice) {
+      final speaker = IconButton(
+        icon: const Icon(
+          Icons.volume_up_rounded,
+          color: KColors.green,
+          size: 19,
+        ),
+        onPressed: () => TtsService().speak(label, _lang),
+      );
+      effectiveSuffix = effectiveSuffix == null
+          ? speaker
+          : Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [speaker, effectiveSuffix],
+            );
+    }
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Focus(
@@ -744,7 +822,7 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
             labelText: label,
             hintText: hint,
             errorText: errorText,
-            suffixIcon: suffixIcon,
+            suffixIcon: effectiveSuffix,
             labelStyle: TextStyle(
               fontFamily: karyabFontFamily(lang),
               color: KColors.textSecondary,
@@ -790,6 +868,9 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
               style: _panelText(lang),
             ),
           ),
+          // Phase 19: the date field's label is speakable in voice
+          // mode (the date value itself is user data, not spoken).
+          if (_voice) _speakBtn(label),
           TextButton(
             onPressed: onPick,
             child: Text(
@@ -831,12 +912,19 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
           ),
         ),
         const SizedBox(height: 14),
-        Text(
-          OfficialLetterStrings.whichOffice(lang),
-          style: _panelText(
-            lang,
-            size: 15,
-          ).copyWith(fontWeight: FontWeight.w800),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                OfficialLetterStrings.whichOffice(lang),
+                style: _panelText(
+                  lang,
+                  size: 15,
+                ).copyWith(fontWeight: FontWeight.w800),
+              ),
+            ),
+            if (_voice) _speakBtn(OfficialLetterStrings.whichOffice(lang)),
+          ],
         ),
         const SizedBox(height: 10),
         Wrap(
@@ -876,6 +964,9 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
                       _officeNameCtrl.text = type.germanLabel;
                     }
                   });
+                  // Phase 19: tapping an office option speaks its
+                  // name in voice mode.
+                  _speakOnTap(OfficialLetterStrings.officeType(lang, type));
                 },
               ),
           ],
@@ -907,7 +998,14 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
                     _emailTouched && !isValidOfficeEmail(_officeEmailCtrl.text)
                     ? OfficialLetterStrings.emailInvalid(lang)
                     : null,
-                onBlur: () => setState(() => _emailTouched = true),
+                onBlur: () {
+                  setState(() => _emailTouched = true);
+                  // Phase 19: the inline email error is spoken in
+                  // voice mode when it appears on leaving the field.
+                  if (!isValidOfficeEmail(_officeEmailCtrl.text)) {
+                    _speakOnTap(OfficialLetterStrings.emailInvalid(lang));
+                  }
+                },
               ),
               _field(
                 _officeStreetCtrl,
@@ -919,9 +1017,18 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
                 OfficialLetterStrings.officeCity(lang),
                 lang,
               ),
-              Text(
-                OfficialLetterStrings.officePostalOptional(lang),
-                style: _panelText(lang, size: 12.5),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text(
+                      OfficialLetterStrings.officePostalOptional(lang),
+                      style: _panelText(lang, size: 12.5),
+                    ),
+                  ),
+                  if (_voice)
+                    _speakBtn(OfficialLetterStrings.officePostalOptional(lang)),
+                ],
               ),
               const SizedBox(height: 8),
             ],
@@ -937,12 +1044,19 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          OfficialLetterStrings.purposeTitle(lang),
-          style: _panelText(
-            lang,
-            size: 15,
-          ).copyWith(fontWeight: FontWeight.w800),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                OfficialLetterStrings.purposeTitle(lang),
+                style: _panelText(
+                  lang,
+                  size: 15,
+                ).copyWith(fontWeight: FontWeight.w800),
+              ),
+            ),
+            if (_voice) _speakBtn(OfficialLetterStrings.purposeTitle(lang)),
+          ],
         ),
         const SizedBox(height: 10),
         for (final purpose in OfficialPurpose.values)
@@ -951,7 +1065,12 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
             child: KGlassCard(
               borderRadius: 16,
               padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-              onTap: () => setState(() => _purpose = purpose),
+              onTap: () {
+                setState(() => _purpose = purpose);
+                // Phase 19: tapping a letter-type option speaks its
+                // name in voice mode.
+                _speakOnTap(OfficialLetterStrings.purposeName(lang, purpose));
+              },
               child: Row(
                 children: [
                   Icon(
@@ -974,6 +1093,12 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
                       ),
                     ),
                   ),
+                  if (_voice)
+                    const Icon(
+                      Icons.volume_up_rounded,
+                      color: KColors.green,
+                      size: 19,
+                    ),
                 ],
               ),
             ),
@@ -998,16 +1123,34 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            WorkPermitStrings.yourDataTitle(lang),
-            style: _panelText(
-              lang,
-              size: 15,
-            ).copyWith(fontWeight: FontWeight.w800),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  WorkPermitStrings.yourDataTitle(lang),
+                  style: _panelText(
+                    lang,
+                    size: 15,
+                  ).copyWith(fontWeight: FontWeight.w800),
+                ),
+              ),
+              if (_voice) _speakBtn(WorkPermitStrings.yourDataTitle(lang)),
+            ],
           ),
           const SizedBox(height: 8),
           if (!_profileComplete)
-            Text(WorkPermitStrings.needProfile(lang), style: _panelText(lang))
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Text(
+                    WorkPermitStrings.needProfile(lang),
+                    style: _panelText(lang),
+                  ),
+                ),
+                if (_voice) _speakBtn(WorkPermitStrings.needProfile(lang)),
+              ],
+            )
           else ...[
             _dataLine(p!.fullName),
             if (_dob.isNotEmpty) _dataLine(_dob),
@@ -1042,14 +1185,21 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (_offers.isNotEmpty) ...[
-              Text(
-                WorkPermitStrings.savedOffer(lang),
-                style: TextStyle(
-                  fontFamily: karyabFontFamily(lang),
-                  color: KColors.textSecondary,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                ),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      WorkPermitStrings.savedOffer(lang),
+                      style: TextStyle(
+                        fontFamily: karyabFontFamily(lang),
+                        color: KColors.textSecondary,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  if (_voice) _speakBtn(WorkPermitStrings.savedOffer(lang)),
+                ],
               ),
               const SizedBox(height: 6),
               Container(
@@ -1080,6 +1230,12 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
                         _isAusbildung = _offers[v].isAusbildung;
                       }
                     });
+                    // Phase 19: the fixed "enter manually" entry is
+                    // spoken in voice mode; saved-offer entries are
+                    // the user's own company data and stay unspoken.
+                    if (v < 0) {
+                      _speakOnTap(WorkPermitStrings.enterManually(lang));
+                    }
                   },
                 ),
               ),
@@ -1100,6 +1256,7 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
                     style: _panelText(lang),
                   ),
                 ),
+                if (_voice) _speakBtn(WorkPermitStrings.isAusbildung(lang)),
               ],
             ),
             const SizedBox(height: 4),
@@ -1233,22 +1390,48 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                OfficialLetterStrings.attachmentsTitle(lang),
-                style: _panelText(
-                  lang,
-                  size: 15,
-                ).copyWith(fontWeight: FontWeight.w800),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      OfficialLetterStrings.attachmentsTitle(lang),
+                      style: _panelText(
+                        lang,
+                        size: 15,
+                      ).copyWith(fontWeight: FontWeight.w800),
+                    ),
+                  ),
+                  if (_voice)
+                    _speakBtn(OfficialLetterStrings.attachmentsTitle(lang)),
+                ],
               ),
               const SizedBox(height: 8),
-              Text(
-                OfficialLetterStrings.attachmentsIntro(lang),
-                style: _panelText(lang),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text(
+                      OfficialLetterStrings.attachmentsIntro(lang),
+                      style: _panelText(lang),
+                    ),
+                  ),
+                  if (_voice)
+                    _speakBtn(OfficialLetterStrings.attachmentsIntro(lang)),
+                ],
               ),
               const SizedBox(height: 8),
-              Text(
-                OfficialLetterStrings.attachLimitNote(lang),
-                style: _panelText(lang, size: 12.5),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text(
+                      OfficialLetterStrings.attachLimitNote(lang),
+                      style: _panelText(lang, size: 12.5),
+                    ),
+                  ),
+                  if (_voice)
+                    _speakBtn(OfficialLetterStrings.attachLimitNote(lang)),
+                ],
               ),
             ],
           ),
@@ -1280,7 +1463,12 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
                   ),
                   IconButton(
                     tooltip: OfficialLetterStrings.attachRemove(lang),
-                    onPressed: () => setState(() => _attachments.removeAt(i)),
+                    onPressed: () {
+                      setState(() => _attachments.removeAt(i));
+                      // Phase 19: the remove action speaks its label
+                      // in voice mode.
+                      _speakOnTap(OfficialLetterStrings.attachRemove(lang));
+                    },
                     icon: const Icon(
                       Icons.close_rounded,
                       color: KColors.textSecondary,
@@ -1300,7 +1488,12 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
               borderRadius: 16,
               onTap: _attachments.length >= kMaxOfficialAttachments
                   ? null
-                  : _pickFiles,
+                  : () {
+                      // Phase 19: the attach button speaks its label
+                      // in voice mode before the picker opens.
+                      _speakOnTap(OfficialLetterStrings.attachButton(lang));
+                      _pickFiles();
+                    },
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -1351,6 +1544,10 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
                 ),
               ),
             ),
+            // Phase 19: the heading itself is speakable in voice
+            // mode (the listen button next to it speaks the German
+            // letter, as before).
+            if (_voice) _speakBtn(WorkPermitStrings.letterTitle(lang)),
             _listenButton(letter, 'de', lang),
           ],
         ),
@@ -1374,22 +1571,38 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                WorkPermitStrings.explanationTitle(lang),
-                style: _panelText(
-                  lang,
-                  size: 15,
-                ).copyWith(fontWeight: FontWeight.w800),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      WorkPermitStrings.explanationTitle(lang),
+                      style: _panelText(
+                        lang,
+                        size: 15,
+                      ).copyWith(fontWeight: FontWeight.w800),
+                    ),
+                  ),
+                  if (_voice)
+                    _speakBtn(WorkPermitStrings.explanationTitle(lang)),
+                ],
               ),
               const SizedBox(height: 8),
               Text(explanation, style: _panelText(lang)),
               const SizedBox(height: 6),
-              Text(
-                OfficialLetterStrings.legalNote(lang),
-                style: _panelText(lang, size: 12.5).copyWith(
-                  color: KColors.textSecondary,
-                  fontStyle: FontStyle.italic,
-                ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text(
+                      OfficialLetterStrings.legalNote(lang),
+                      style: _panelText(lang, size: 12.5).copyWith(
+                        color: KColors.textSecondary,
+                        fontStyle: FontStyle.italic,
+                      ),
+                    ),
+                  ),
+                  if (_voice) _speakBtn(OfficialLetterStrings.legalNote(lang)),
+                ],
               ),
               Align(
                 alignment: AlignmentDirectional.centerEnd,
@@ -1427,6 +1640,8 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
             ),
           ),
         ),
+        // Phase 19: the read-confirm label is speakable in voice mode.
+        if (_voice) _speakBtn(WorkPermitStrings.confirmRead(lang)),
       ],
     );
   }
@@ -1460,6 +1675,9 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
               ),
             ),
           ),
+          // Phase 19: the gate error can be replayed in voice mode
+          // (it is also spoken automatically when it appears).
+          if (_voice) _speakBtn(_gateError!),
         ],
       ),
     );
@@ -1474,10 +1692,13 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
 
   // Secondary action button in the kit glass style (same shape as the
   // CV wizard's Back/Skip buttons): 52 high, radius 22, centred label.
+  // Phase 19: when [speakLabel] is set, the button speaks it on tap
+  // in voice mode before running its action.
   Widget _glassButton({
     required String lang,
     required String label,
     required VoidCallback? onTap,
+    String? speakLabel,
   }) {
     return Opacity(
       opacity: onTap == null ? 0.5 : 1,
@@ -1485,7 +1706,12 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
         height: 52,
         child: KGlassCard(
           borderRadius: 22,
-          onTap: onTap,
+          onTap: onTap == null
+              ? null
+              : () {
+                  if (speakLabel != null) _speakOnTap(speakLabel);
+                  onTap();
+                },
           child: Center(
             child: Text(
               label,
@@ -1512,6 +1738,7 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
               lang: lang,
               label: OfficialLetterStrings.back(lang),
               onTap: _back,
+              speakLabel: OfficialLetterStrings.back(lang),
             ),
           ),
           const SizedBox(width: 12),
@@ -1523,7 +1750,13 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
             label: OfficialLetterStrings.continueLabel(lang),
             isRtl: _isRtl,
             isSelected: false,
-            onTap: _next,
+            onTap: () {
+              // Phase 19: Continue speaks its label in voice mode;
+              // if the step gate fails, _next speaks the gate error
+              // instead, which supersedes it.
+              _speakOnTap(OfficialLetterStrings.continueLabel(lang));
+              _next();
+            },
           ),
         ),
       ],
@@ -1543,15 +1776,27 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
             isRtl: _isRtl,
             isSelected: false,
             onTap: () {
-              if (enabled) _sendEmail();
+              if (enabled) {
+                // Phase 19: Send speaks its label in voice mode.
+                _speakOnTap(OfficialLetterStrings.sendEmail(lang));
+                _sendEmail();
+              }
             },
           ),
         ),
         const SizedBox(height: 6),
-        Text(
-          OfficialLetterStrings.sendEmailNote(lang),
-          textAlign: TextAlign.center,
-          style: _panelText(lang, size: 12),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Flexible(
+              child: Text(
+                OfficialLetterStrings.sendEmailNote(lang),
+                textAlign: TextAlign.center,
+                style: _panelText(lang, size: 12),
+              ),
+            ),
+            if (_voice) _speakBtn(OfficialLetterStrings.sendEmailNote(lang)),
+          ],
         ),
         const SizedBox(height: 8),
         Row(
@@ -1561,6 +1806,7 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
                 lang: lang,
                 label: OfficialLetterStrings.back(lang),
                 onTap: _back,
+                speakLabel: OfficialLetterStrings.back(lang),
               ),
             ),
             const SizedBox(width: 10),
@@ -1569,6 +1815,7 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
                 lang: lang,
                 label: WorkPermitStrings.savePdf(lang),
                 onTap: enabled ? _savePdf : null,
+                speakLabel: WorkPermitStrings.savePdf(lang),
               ),
             ),
           ],

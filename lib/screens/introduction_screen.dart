@@ -794,6 +794,13 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
     }
   }
 
+  // Phase 19: the More-menu entries speak their label on tap in
+  // voice mode (the low-literacy mode, ps/fa/ar/ur only - the same
+  // languages that have pre-recorded voice).
+  bool get _menuVoiceActive =>
+      _voiceMode &&
+      (_lang == 'ps' || _lang == 'fa' || _lang == 'ar' || _lang == 'ur');
+
   String get _myLettersLabel {
     switch (_lang) {
       case 'ps':
@@ -840,7 +847,13 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
       backgroundColor: Colors.transparent,
       builder: (ctx) {
         Widget entry(IconData icon, String label, VoidCallback onTap) {
-          return ListTile(
+          // Phase 19: the ListTile gets its own transparent Material
+          // so its tap splash paints over the sheet's decorated
+          // background instead of being hidden behind it (the
+          // framework asserts on the old structure in debug builds).
+          return Material(
+            type: MaterialType.transparency,
+            child: ListTile(
             leading: Icon(icon, color: navy),
             title: Text(
               label,
@@ -851,10 +864,28 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
                 fontWeight: FontWeight.w700,
               ),
             ),
+            // Phase 19: speaker affordance on the entry in voice mode.
+            trailing: _menuVoiceActive
+                ? const Icon(
+                    Icons.volume_up_rounded,
+                    color: KColors.green,
+                    size: 20,
+                  )
+                : null,
             onTap: () {
               Navigator.pop(ctx);
               onTap();
+              // Phase 19 (CEO order): in voice mode the tapped
+              // entry's label is played. It is spoken after the
+              // navigation above, so the route-change stop
+              // (VoiceRouteObserver) cannot cut it; the destination
+              // screen's own voice, if any, supersedes it via the
+              // normal speak() rule.
+              if (_menuVoiceActive) {
+                TtsService().speak(label, _lang);
+              }
             },
+            ),
           );
         }
 

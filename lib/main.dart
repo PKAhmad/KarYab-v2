@@ -8,6 +8,7 @@ import 'constants/app_colors.dart';
 import 'data/karyab_data.dart';
 import 'ui/karyab_ui.dart';
 import 'providers/language_provider.dart';
+import 'services/voice_route_observer.dart';
 import 'screens/welcome_screen.dart';
 import 'screens/education_screen.dart';
 import 'screens/permissions_screen.dart';
@@ -52,7 +53,13 @@ class KarYabApp extends StatelessWidget {
         builder: (context, languageProvider, _) => MaterialApp(
       title: 'KarYab',
       debugShowCheckedModeBanner: false,
-      navigatorObservers: [FirebaseAnalyticsObserver(analytics: FirebaseAnalytics.instance)],
+      // Phase 19: VoiceRouteObserver stops any playing voice on
+      // every route change (the CEO's voice-interrupt rule); the
+      // analytics observer is unaffected.
+      navigatorObservers: [
+        FirebaseAnalyticsObserver(analytics: FirebaseAnalytics.instance),
+        VoiceRouteObserver(),
+      ],
       initialRoute: '/welcome',
       theme: ThemeData(
         brightness: Brightness.dark,

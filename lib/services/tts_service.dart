@@ -120,6 +120,13 @@ class TtsService {
       triggerMuteHint();
       return;
     }
+    // Phase 19 (voice-interrupt rule): this opening stop() is what
+    // makes a new speak() supersede the previous one - it bumps the
+    // request id (discarding any in-flight Azure response) and halts
+    // the audio player itself, so a pre-recorded clip that is still
+    // playing stops immediately instead of finishing its sentence.
+    // Navigation away from a screen stops the voice the same way via
+    // VoiceRouteObserver (voice_route_observer.dart).
     await stop();
     final myRequestId = _requestId;
 
@@ -136,7 +143,12 @@ class TtsService {
         _setPlaying(true);
         await _player.play(AssetSource(asset));
       } catch (_) {
-        _setPlaying(false);
+        // Phase 19: only clear the playing flag while this call is
+        // still the current one. When a newer speak() supersedes
+        // this one, the stop() inside it interrupts this call's
+        // play() future, and that late completion must not clobber
+        // the newer call's playing state.
+        if (myRequestId == _requestId) _setPlaying(false);
       }
       return;
     }
@@ -180,7 +192,10 @@ class TtsService {
       }
     } catch (e) {
       print('TTS exception: $e');
-      _setPlaying(false);
+      // Phase 19: same supersede guard as the pre-recorded path - a
+      // stop() or newer speak() landing mid-request owns the playing
+      // state now.
+      if (myRequestId == _requestId) _setPlaying(false);
     }
   }
 
