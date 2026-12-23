@@ -65,6 +65,44 @@ class KColors {
   static const Color ctaEnd = Color(0xFF07112B);
 }
 
+// ── Direction-safe data text ─────────────────────────────────────────────────
+
+/// Text for left-to-right data (phone numbers, email addresses, PLZ and
+/// German addresses, dates) shown inside right-to-left screens. Without
+/// this, the bidi algorithm reorders the pieces (a phone number showed as
+/// "23456789 0151" on Official Letters step 2, Phase 21 audit). Alignment
+/// still follows the parent; only the character order is pinned.
+class KLtrText extends StatelessWidget {
+  final String text;
+  final TextStyle? style;
+  final TextAlign? textAlign;
+  final int? maxLines;
+  final TextOverflow? overflow;
+
+  const KLtrText(
+    this.text, {
+    super.key,
+    this.style,
+    this.textAlign,
+    this.maxLines,
+    this.overflow,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Text(
+        text,
+        style: style,
+        textAlign: textAlign,
+        maxLines: maxLines,
+        overflow: overflow,
+      ),
+    );
+  }
+}
+
 // ── Background ───────────────────────────────────────────────────────────────
 
 class KOrb extends StatelessWidget {
@@ -476,9 +514,15 @@ class KPrimaryCta extends StatelessWidget {
             onTap: onTap,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: Row(
+              // Phase 21: a real Directionality (not just Row.textDirection)
+              // so directional icons with matchTextDirection flip with the
+              // reading direction. Before, the leading arrow stayed
+              // pointing right in RTL while the trailing arrow pointed
+              // left: two opposite arrows on Continue buttons.
+              child: Directionality(
                 textDirection:
                     isRtl ? TextDirection.rtl : TextDirection.ltr,
+                child: Row(
                 children: [
                   Container(
                     width: 38,
@@ -511,14 +555,15 @@ class KPrimaryCta extends StatelessWidget {
                       padding: EdgeInsets.zero,
                       constraints: const BoxConstraints(),
                     ),
-                  Icon(
-                    isRtl
-                        ? Icons.arrow_back_ios_new_rounded
-                        : Icons.arrow_forward_rounded,
+                  // Forward chevron: flips by itself inside the
+                  // Directionality above (matchTextDirection).
+                  const Icon(
+                    Icons.arrow_forward_rounded,
                     color: KColors.green,
                     size: 22,
                   ),
                 ],
+                ),
               ),
             ),
           ),
@@ -1152,16 +1197,23 @@ class KLiquidProgressBar extends StatelessWidget {
       borderRadius: BorderRadius.circular(height),
       child: Container(
         height: height,
+        // Phase 21: the track was pale green, so a 2-of-7 fill read as
+        // "full" at a glance. A neutral navy track keeps the glass look
+        // but makes the green fill fraction obvious.
         color: onDark
             ? Colors.white.withValues(alpha: 0.16)
-            : KColors.green.withValues(alpha: 0.15),
+            : KColors.navy.withValues(alpha: 0.10),
         child: TweenAnimationBuilder<double>(
           tween: Tween<double>(begin: 0, end: clamped),
           duration:
               reduced ? Duration.zero : const Duration(milliseconds: 450),
           curve: Curves.easeOutCubic,
           builder: (context, v, _) {
-            return Align(
+            // Phase 21: FractionallySizedBox, not Align(widthFactor:).
+            // Under the tight width every caller gives this bar, Align
+            // was forced to full width and the fill always covered the
+            // whole track (2 of 7 guide steps looked complete).
+            return FractionallySizedBox(
               alignment: AlignmentDirectional.centerStart,
               widthFactor: v,
               child: Container(

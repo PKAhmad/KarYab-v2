@@ -2555,6 +2555,64 @@ class _CaptchaGuideSheetState extends State<_CaptchaGuideSheet> {
     }
   }
 
+  // Phase 21: these three were hardcoded English in every language.
+  String get _referenceImageLabel {
+    switch (widget.language) {
+      case 'ps':
+        return 'د بېلګې انځور';
+      case 'fa':
+        return 'تصویر نمونه';
+      case 'ar':
+        return 'صورة مرجعية';
+      case 'ur':
+        return 'حوالہ تصویر';
+      case 'tr':
+        return 'Örnek görsel';
+      case 'de':
+        return 'Beispielbild';
+      default:
+        return 'Reference image';
+    }
+  }
+
+  String get _emailCopiedLabel {
+    switch (widget.language) {
+      case 'ps':
+        return 'بریښنالیک کاپي شو!';
+      case 'fa':
+        return 'ایمیل کپی شد!';
+      case 'ar':
+        return 'تم نسخ البريد الإلكتروني!';
+      case 'ur':
+        return 'ای میل کاپی ہو گئی!';
+      case 'tr':
+        return 'E-posta kopyalandı!';
+      case 'de':
+        return 'E-Mail kopiert!';
+      default:
+        return 'Email copied!';
+    }
+  }
+
+  String get _filesReadyLabel {
+    switch (widget.language) {
+      case 'ps':
+        return 'د نښلولو لپاره چمتو فایلونه:';
+      case 'fa':
+        return 'فایل‌های آماده پیوست:';
+      case 'ar':
+        return 'الملفات الجاهزة للإرفاق:';
+      case 'ur':
+        return 'منسلک کرنے کے لیے تیار فائلیں:';
+      case 'tr':
+        return 'Eklenmeye hazır dosyalar:';
+      case 'de':
+        return 'Dateien bereit zum Anhängen:';
+      default:
+        return 'Files ready to attach:';
+    }
+  }
+
   Future<void> _launchForm() async {
     final url = widget.formUrl.trim();
     if (url.isEmpty) return;
@@ -2869,7 +2927,7 @@ class _CaptchaGuideSheetState extends State<_CaptchaGuideSheet> {
                     errorBuilder: (context, error, stack) => Container(
                       height: 120,
                       color: Colors.grey.shade200,
-                      child: const Center(child: Text('Reference image')),
+                      child: Center(child: Text(_referenceImageLabel)),
                     ),
                   ),
                 ),
@@ -2965,7 +3023,7 @@ class _CaptchaGuideSheetState extends State<_CaptchaGuideSheet> {
                           ClipboardData(text: _emailController.text),
                         );
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Email copied!')),
+                          SnackBar(content: Text(_emailCopiedLabel)),
                         );
                       },
                     ),
@@ -2974,9 +3032,9 @@ class _CaptchaGuideSheetState extends State<_CaptchaGuideSheet> {
                 const SizedBox(height: 12),
 
                 // Files to attach section
-                const Text(
-                  'Files ready to attach:',
-                  style: TextStyle(
+                Text(
+                  _filesReadyLabel,
+                  style: const TextStyle(
                     color: _navy,
                     fontWeight: FontWeight.bold,
                     fontSize: 12,

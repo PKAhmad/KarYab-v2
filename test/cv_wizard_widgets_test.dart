@@ -4,7 +4,7 @@ import 'package:karyab/widgets/cv_wizard.dart';
 import 'package:karyab/widgets/profile_summary_step.dart';
 
 void main() {
-  testWidgets('WizardStepHeader shows step, percent and preview action',
+  testWidgets('WizardStepHeader shows step and preview action',
       (tester) async {
     var previews = 0;
     await tester.pumpWidget(
@@ -15,14 +15,15 @@ void main() {
             section: 'skills',
             stepIndex: 1,
             stepCount: 7,
-            percent: 42,
             onPreview: () => previews++,
           ),
         ),
       ),
     );
     expect(find.text('Skills'), findsOneWidget);
-    expect(find.text('Step 2 of 7 · 42% done'), findsOneWidget);
+    // Phase 21: one progress indication only (the step counter);
+    // the CV completion percent no longer shares the line.
+    expect(find.text('Step 2 of 7'), findsOneWidget);
     await tester.tap(find.text('Preview'));
     expect(previews, 1);
   });

@@ -1573,8 +1573,12 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
             ),
             GestureDetector(
               onTap: _refetch,
-              child: const Icon(
-                Icons.arrow_forward_rounded,
+              // Phase 21: this screen has no RTL Directionality wrap, so
+              // the forward arrow must be picked explicitly.
+              child: Icon(
+                isRtl
+                    ? Icons.arrow_back_rounded
+                    : Icons.arrow_forward_rounded,
                 color: _green,
                 size: 20,
               ),
@@ -2107,7 +2111,14 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
           tooltip: JobsStrings.saveJob(_lang),
           onPressed: () => _toggleSaveJob(job),
         ),
-        const Icon(Icons.arrow_forward_ios_rounded, color: _green, size: 16),
+        // Forward chevron, explicit for RTL (no Directionality wrap here).
+        Icon(
+          isRtl
+              ? Icons.arrow_back_ios_new_rounded
+              : Icons.arrow_forward_ios_rounded,
+          color: _green,
+          size: 16,
+        ),
       ],
     );
   }

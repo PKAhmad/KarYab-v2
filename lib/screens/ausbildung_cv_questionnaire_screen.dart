@@ -531,12 +531,6 @@ class _AusbildungCvQuestionnaireScreenState
     return map;
   }
 
-  int _completionPercent() {
-    final snapshot = <String, dynamic>{};
-    _collectAnswersInto(snapshot);
-    return cvCompletionPercent(snapshot, 'ausbildung');
-  }
-
   // Phase 3: persists the current answers + wizard position into the
   // cv_documents row. No-op for the classic profile-only flow.
   Future<void> _saveDocumentDraft({
@@ -1143,7 +1137,6 @@ class _AusbildungCvQuestionnaireScreenState
                       section: _currentSection,
                       stepIndex: _stepIndex,
                       stepCount: _steps.length,
-                      percent: _completionPercent(),
                       onPreview: _openPreview,
                     ),
                   ),
@@ -1212,9 +1205,13 @@ class _AusbildungCvQuestionnaireScreenState
   }
 
   Widget _buildHeader() {
+    // Phase 21: RTL-aware header (back button at the reading start),
+    // same fix as questionnaire_screen.
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-      child: Row(
+      child: Directionality(
+        textDirection: _isRtl ? TextDirection.rtl : TextDirection.ltr,
+        child: Row(
         children: [
           _NavBtn(
             icon: Icons.arrow_back_ios_new_rounded,
@@ -1246,6 +1243,7 @@ class _AusbildungCvQuestionnaireScreenState
             },
           ),
         ],
+        ),
       ),
     );
   }

@@ -24,10 +24,18 @@ Future<void> showFeedbackSheet(
     context: context,
     backgroundColor: Colors.transparent,
     isScrollControlled: true,
-    builder: (_) => _FeedbackSheet(
-      language: language,
-      screen: screen,
-      service: service ?? FeedbackService(),
+    // Phase 21: sheets are new routes and inherit app-level LTR; wrap in
+    // the UI language's direction so Pashto/Dari/Arabic/Urdu align right.
+    builder: (_) => Directionality(
+      textDirection:
+          (language == 'ps' || language == 'fa' || language == 'ar' || language == 'ur')
+              ? TextDirection.rtl
+              : TextDirection.ltr,
+      child: _FeedbackSheet(
+        language: language,
+        screen: screen,
+        service: service ?? FeedbackService(),
+      ),
     ),
   );
 }

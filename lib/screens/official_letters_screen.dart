@@ -1166,28 +1166,29 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
             )
           else ...[
             _dataLine(p!.fullName),
-            if (_dob.isNotEmpty) _dataLine(_dob),
+            if (_dob.isNotEmpty) _dataLine(_dob, ltr: true),
             if ((p.country ?? '').isNotEmpty) _dataLine(p.country!),
-            _dataLine('${p.street}, ${p.city}'),
-            if (p.phone.isNotEmpty) _dataLine(p.phone),
-            if (p.email.isNotEmpty) _dataLine(p.email),
+            _dataLine('${p.street}, ${p.city}', ltr: true),
+            if (p.phone.isNotEmpty) _dataLine(p.phone, ltr: true),
+            if (p.email.isNotEmpty) _dataLine(p.email, ltr: true),
           ],
         ],
       ),
     );
   }
 
-  Widget _dataLine(String text) {
+  // Phase 21: [ltr] pins character order for phone/email/address/date
+  // lines, which the bidi algorithm reordered inside the RTL panel
+  // (phone showed as "23456789 0151").
+  Widget _dataLine(String text, {bool ltr = false}) {
+    const style = TextStyle(
+      color: KColors.textSecondary,
+      fontSize: 14,
+      height: 1.4,
+    );
     return Padding(
       padding: const EdgeInsets.only(bottom: 2),
-      child: Text(
-        text,
-        style: const TextStyle(
-          color: KColors.textSecondary,
-          fontSize: 14,
-          height: 1.4,
-        ),
-      ),
+      child: ltr ? KLtrText(text, style: style) : Text(text, style: style),
     );
   }
 

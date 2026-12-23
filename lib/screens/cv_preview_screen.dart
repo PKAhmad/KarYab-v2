@@ -17,6 +17,7 @@ import '../providers/language_provider.dart';
 import '../services/analytics_service.dart';
 import '../services/ats_checker.dart';
 import '../services/cv_pdf_generator.dart';
+import '../services/cv_preview_strings.dart';
 import '../services/tts_service.dart';
 import '../utils/navigation_helpers.dart';
 import '../utils/pdf_save_helper.dart';
@@ -482,7 +483,7 @@ class _CvPreviewScreenState extends State<CvPreviewScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _buildTemplateRow(),
+                  _buildTemplateRow(lang),
                   const SizedBox(height: 6),
                   CvStyleRow(
                     language: lang,
@@ -607,14 +608,14 @@ class _CvPreviewScreenState extends State<CvPreviewScreen> {
   // regardless of template (unchanged) — only the generated PDF (download/
   // share/find jobs) actually renders the chosen template's design.
 
-  Widget _buildTemplateRow() {
+  Widget _buildTemplateRow(String lang) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 2, left: 4, right: 4),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            'Template: ${_template.displayName}',
+            CvPreviewStrings.templateLabel(lang, _template.displayName),
             style: const TextStyle(
               color: _muted,
               fontSize: 12,
@@ -623,9 +624,9 @@ class _CvPreviewScreenState extends State<CvPreviewScreen> {
           ),
           GestureDetector(
             onTap: _changeTemplate,
-            child: const Text(
-              'Change',
-              style: TextStyle(
+            child: Text(
+              CvPreviewStrings.change(lang),
+              style: const TextStyle(
                 color: _green,
                 fontSize: 12,
                 fontWeight: FontWeight.w800,

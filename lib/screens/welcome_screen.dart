@@ -7,18 +7,23 @@ import '../services/analytics_service.dart';
 import '../services/tts_service.dart';
 import '../utils/navigation_helpers.dart';
 
-enum AppLanguage { pashto, dari, arabic, urdu, turkish, english }
+enum AppLanguage { pashto, dari, arabic, urdu, turkish, english, german }
 
 class LanguageOption {
   final AppLanguage id;
   final String title;
   final String? nativeTitle;
+
+  /// True when [nativeTitle] is written right-to-left (Pashto, Dari,
+  /// Arabic, Urdu). Turkish and German native names are left-to-right.
+  final bool nativeIsRtl;
   final bool hasVoice;
 
   const LanguageOption({
     required this.id,
     required this.title,
     this.nativeTitle,
+    this.nativeIsRtl = false,
     required this.hasVoice,
   });
 }
@@ -41,24 +46,28 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       id: AppLanguage.pashto,
       title: 'Pashto',
       nativeTitle: 'پښتو',
+      nativeIsRtl: true,
       hasVoice: true,
     ),
     LanguageOption(
       id: AppLanguage.dari,
       title: 'Dari',
       nativeTitle: 'دری',
+      nativeIsRtl: true,
       hasVoice: true,
     ),
     LanguageOption(
       id: AppLanguage.arabic,
       title: 'Arabic',
       nativeTitle: 'العربية',
+      nativeIsRtl: true,
       hasVoice: true,
     ),
     LanguageOption(
       id: AppLanguage.urdu,
       title: 'Urdu',
       nativeTitle: 'اردو',
+      nativeIsRtl: true,
       hasVoice: true,
     ),
     LanguageOption(
@@ -71,6 +80,13 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       id: AppLanguage.english,
       title: 'English',
       nativeTitle: null,
+      hasVoice: false,
+    ),
+    // Phase 21: German is a full UI language but had no card here.
+    LanguageOption(
+      id: AppLanguage.german,
+      title: 'German',
+      nativeTitle: 'Deutsch',
       hasVoice: false,
     ),
   ];
@@ -102,6 +118,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       case AppLanguage.english:
         langCode = 'en';
         break;
+      case AppLanguage.german:
+        langCode = 'de';
+        break;
     }
     AnalyticsService().logLanguageSelected(langCode);
 
@@ -109,7 +128,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     // whether to route through Permissions (first run only) or straight to
     // Introduction, since voiceMode isn't known until the user answers
     // there.
-    if (langCode != 'en' && langCode != 'tr') {
+    if (langCode != 'en' && langCode != 'tr' && langCode != 'de') {
       Navigator.pushNamed(
         context,
         '/education',
@@ -118,7 +137,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       return;
     }
 
-    // English and Turkish skip Education entirely and are treated as "educated" by
+    // English, Turkish and German skip Education entirely and are treated as "educated" by
     // default, so mute voice here too — same default the 'yes' branch in
     // education_screen.dart sets for Pashto/Dari. Permissions (shown once
     // per install) still sits right after Welcome.
@@ -174,7 +193,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                           ),
                           const SizedBox(height: 6),
                           const Text(
-                            'We support Pashto, Dari & English',
+                            'Pashto, Dari, Arabic, Urdu, Turkish, English & German',
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               color: Color(0xFF65738A),
@@ -183,19 +202,35 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                             ),
                           ),
                           const SizedBox(height: 10),
-                          Row(
-                            children: [
-                              for (int i = 0; i < languages.length; i++) ...[
-                                Expanded(
-                                  child: _LanguageCard(
-                                    option: languages[i],
-                                    selected: selectedLanguage == languages[i].id,
-                                    onTap: () => setState(() => selectedLanguage = languages[i].id),
-                                  ),
-                                ),
-                                if (i != languages.length - 1) const SizedBox(width: 10),
-                              ],
-                            ],
+                          // Phase 21: seven cards in one row left each card
+                          // ~43dp wide at 390dp and the Voice badge
+                          // overflowed. Same cards, wrapped four per row
+                          // (the two-column list redesign is Phase 24).
+                          Builder(
+                            builder: (context) {
+                              final available = constraints.maxWidth - 32;
+                              final contentWidth =
+                                  available > 430 ? 430.0 : available;
+                              final cardWidth = (contentWidth - 30) / 4;
+                              return Wrap(
+                                spacing: 10,
+                                runSpacing: 10,
+                                alignment: WrapAlignment.center,
+                                children: [
+                                  for (final option in languages)
+                                    SizedBox(
+                                      width: cardWidth,
+                                      child: _LanguageCard(
+                                        option: option,
+                                        selected:
+                                            selectedLanguage == option.id,
+                                        onTap: () => setState(
+                                            () => selectedLanguage = option.id),
+                                      ),
+                                    ),
+                                ],
+                              );
+                            },
                           ),
                           const SizedBox(height: 10),
                           const _InfoBox(),
@@ -418,12 +453,21 @@ class _HeroFeatures extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Phase 21: Expanded + scale-down labels so the row cannot overflow
+    // on narrow phones or large text scales.
     return const Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
-        _HeroFeature(icon: Icons.work_rounded, label: 'Job Finder'),
-        _HeroFeature(icon: Icons.article_rounded, label: 'CV Generator'),
-        _HeroFeature(icon: Icons.volume_up_rounded, label: 'Voice Support'),
+        Expanded(
+          child: _HeroFeature(icon: Icons.work_rounded, label: 'Job Finder'),
+        ),
+        Expanded(
+          child:
+              _HeroFeature(icon: Icons.article_rounded, label: 'CV Generator'),
+        ),
+        Expanded(
+          child: _HeroFeature(
+              icon: Icons.volume_up_rounded, label: 'Voice Support'),
+        ),
       ],
     );
   }
@@ -449,12 +493,16 @@ class _HeroFeature extends StatelessWidget {
           child: Icon(icon, color: const Color(0xFF4B5B6E), size: 16),
         ),
         const SizedBox(height: 5),
-        Text(
-          label,
-          style: const TextStyle(
-            color: navy,
-            fontSize: 9,
-            fontWeight: FontWeight.w600,
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            label,
+            maxLines: 1,
+            style: const TextStyle(
+              color: navy,
+              fontSize: 9,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
       ],
@@ -481,7 +529,9 @@ class _LanguageCard extends StatelessWidget {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 180),
       curve: Curves.easeOut,
-      height: 116,
+      // Phase 21: was 116; the content column below scale-downs to fit,
+      // so large text scales shrink instead of overflowing.
+      height: 126,
       decoration: BoxDecoration(
         color: selected ? const Color(0xF0F6FFF5) : Colors.white.withValues(alpha: KColors.glassFillAlpha),
         borderRadius: BorderRadius.circular(25),
@@ -516,7 +566,9 @@ class _LanguageCard extends StatelessWidget {
                     child: Icon(Icons.check_rounded, color: Colors.white, size: 23),
                   ),
                 ),
-              Column(
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Container(
@@ -565,7 +617,9 @@ class _LanguageCard extends StatelessWidget {
                   if (option.nativeTitle != null) ...[
                     const SizedBox(height: 3),
                     Directionality(
-                      textDirection: TextDirection.rtl,
+                      textDirection: option.nativeIsRtl
+                          ? TextDirection.rtl
+                          : TextDirection.ltr,
                       child: Text(
                         option.nativeTitle!,
                         style: const TextStyle(
@@ -582,6 +636,7 @@ class _LanguageCard extends StatelessWidget {
                     const _VoiceBadge(),
                   ],
                 ],
+                ),
               ),
             ],
           ),
@@ -604,20 +659,25 @@ class _VoiceBadge extends StatelessWidget {
         color: const Color(0xFFEFFFF0),
         borderRadius: BorderRadius.circular(20),
       ),
-      child: const Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.graphic_eq_rounded, color: green, size: 13),
-          SizedBox(width: 4),
-          Text(
-            'Voice',
-            style: TextStyle(
-              color: green,
-              fontSize: 11,
-              fontWeight: FontWeight.w800,
+      // FittedBox: at large system text scales the badge shrinks instead
+      // of overflowing the card (Phase 21).
+      child: const FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.graphic_eq_rounded, color: green, size: 13),
+            SizedBox(width: 4),
+            Text(
+              'Voice',
+              style: TextStyle(
+                color: green,
+                fontSize: 11,
+                fontWeight: FontWeight.w800,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -643,7 +703,7 @@ class _InfoBox extends StatelessWidget {
           SizedBox(width: 10),
           Expanded(
             child: Text(
-              'Find jobs & build a German CV — fast, free, and in your language.',
+              'Find jobs & build a German CV, fast, free, and in your language.',
               style: TextStyle(
                 color: navy,
                 fontSize: 11,

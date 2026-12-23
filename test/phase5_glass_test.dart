@@ -236,8 +236,20 @@ void main() {
         ),
       );
       await tester.pump(const Duration(milliseconds: 500));
-      final align = tester.widget<Align>(find.byType(Align).first);
-      expect(align.alignment, AlignmentDirectional.centerStart);
+      // Phase 21: FractionallySizedBox replaced Align(widthFactor:),
+      // which rendered full width under tight constraints. Same intent:
+      // half fill, anchored at the directional start (right in RTL).
+      final fraction =
+          tester.widget<FractionallySizedBox>(find.byType(FractionallySizedBox));
+      expect(fraction.alignment, AlignmentDirectional.centerStart);
+      expect(fraction.widthFactor, 0.5);
+      final bar = tester.getRect(find.byType(KLiquidProgressBar));
+      final fill = tester.getRect(find.descendant(
+        of: find.byType(FractionallySizedBox),
+        matching: find.byType(Container),
+      ));
+      expect(fill.width, closeTo(100, 1));
+      expect(fill.right, closeTo(bar.right, 1));
     });
   });
 }

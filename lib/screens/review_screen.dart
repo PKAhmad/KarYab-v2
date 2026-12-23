@@ -461,7 +461,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                     ),
                     const SizedBox(height: 4),
                     if (p.city.isNotEmpty || p.country != null)
-                      Text(
+                      KLtrText(
                         [
                           if (p.city.isNotEmpty) p.city,
                           if (p.country != null && p.country!.isNotEmpty)
@@ -472,17 +472,19 @@ class _ReviewScreenState extends State<ReviewScreen> {
                             fontSize: 13,
                             fontWeight: FontWeight.w500),
                       ),
+                    // Phase 21: phone/email keep LTR character order in
+                    // RTL languages (KLtrText).
                     if (p.phone.isNotEmpty)
                       Padding(
                         padding: const EdgeInsets.only(top: 3),
-                        child: Text(p.phone,
+                        child: KLtrText(p.phone,
                             style: const TextStyle(
                                 color: _muted, fontSize: 12)),
                       ),
                     if (p.email.isNotEmpty)
                       Padding(
                         padding: const EdgeInsets.only(top: 2),
-                        child: Text(p.email,
+                        child: KLtrText(p.email,
                             style: const TextStyle(
                                 color: _muted, fontSize: 12)),
                       ),

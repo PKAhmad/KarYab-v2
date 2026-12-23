@@ -4,9 +4,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../providers/language_provider.dart';
 
-/// Continues the flow after a language has been chosen — English skips the
-/// Education (literate/illiterate) question entirely and goes straight to
-/// Introduction in educated mode; Pashto/Dari go to Education.
+/// Continues the flow after a language has been chosen — English, Turkish
+/// and German (the no-voice languages) skip the Education
+/// (literate/illiterate) question entirely and go straight to
+/// Introduction in educated mode; the voice languages go to Education.
+/// Phase 21: Turkish/German were missing here, so a returning Turkish
+/// user (and any German user) landed on Education after Welcome.
 ///
 /// Shared by welcome_screen.dart (when the permissions onboarding has
 /// already been shown) and permissions_screen.dart (right after the user
@@ -16,7 +19,7 @@ Future<void> proceedAfterLanguageSelection(
   BuildContext context,
   String langCode,
 ) async {
-  if (langCode == 'en') {
+  if (langCode == 'en' || langCode == 'tr' || langCode == 'de') {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('voice_mode', false);
     await prefs.setString('app_language', langCode);
@@ -51,8 +54,8 @@ Future<void> proceedAfterLanguageSelection(
 /// press from Introduction lands on Education, not on whatever screen the
 /// user was deep in when they tapped "home".
 ///
-/// English: Introduction has no Education screen in its flow (welcome_screen
-/// skips straight to it) and uses double-back-to-exit instead of a normal
+/// English/Turkish/German: Introduction has no Education screen in its flow
+/// (welcome_screen skips straight to it) and uses double-back-to-exit instead of a normal
 /// back target, so "home" clears the whole stack down to Introduction alone
 /// rather than inserting an Education screen the user never saw.
 void goHomeToIntroduction(
@@ -62,7 +65,7 @@ void goHomeToIntroduction(
 }) {
   final arguments = {'language': language, 'voiceMode': voiceMode};
 
-  if (language == 'en') {
+  if (language == 'en' || language == 'tr' || language == 'de') {
     Navigator.of(context).pushNamedAndRemoveUntil(
       '/introduction',
       (route) => false,

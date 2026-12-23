@@ -358,10 +358,22 @@ class _GuidesScreenState extends State<GuidesScreen>
                   ],
                 ),
               ),
-              Icon(
-                isRtl
-                    ? Icons.arrow_back_ios_new_rounded
-                    : Icons.arrow_forward_ios_rounded,
+              // Phase 21: forward chevron only. The screen already sits
+              // inside an RTL Directionality and this icon flips itself
+              // (matchTextDirection); picking arrow_back for RTL flipped
+              // it twice and it pointed right in Pashto.
+              if (widgetVoiceMode &&
+                  (lang == 'ps' || lang == 'fa' || lang == 'ar' || lang == 'ur'))
+                IconButton(
+                  onPressed: () => TtsService().speak(track.title, lang),
+                  icon: const Icon(Icons.volume_up_rounded,
+                      color: KColors.green, size: 20),
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(),
+                  visualDensity: VisualDensity.compact,
+                ),
+              const Icon(
+                Icons.arrow_forward_ios_rounded,
                 color: KColors.textSecondary,
                 size: 16,
               ),
@@ -543,10 +555,9 @@ class _GuideTrackScreenState extends State<GuideTrackScreen>
               style: textStyle(14.5, FontWeight.w700, KColors.navy),
             ),
           ),
-          Icon(
-            isRtl
-                ? Icons.arrow_back_ios_new_rounded
-                : Icons.arrow_forward_ios_rounded,
+          // Forward chevron; flips itself in RTL (see track card).
+          const Icon(
+            Icons.arrow_forward_ios_rounded,
             color: KColors.textSecondary,
             size: 15,
           ),

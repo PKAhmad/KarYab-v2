@@ -1119,8 +1119,12 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
             ),
             GestureDetector(
               onTap: _refetch,
-              child: const Icon(
-                Icons.arrow_forward_rounded,
+              // Phase 21: no RTL Directionality wrap on this screen, so
+              // the forward arrow is picked explicitly.
+              child: Icon(
+                isRtl
+                    ? Icons.arrow_back_rounded
+                    : Icons.arrow_forward_rounded,
                 color: _green,
                 size: 20,
               ),
@@ -1639,7 +1643,13 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
             ),
           ),
           const SizedBox(width: 4),
-          const Icon(Icons.arrow_forward_ios_rounded, color: _green, size: 14),
+          Icon(
+            isRtl
+                ? Icons.arrow_back_ios_new_rounded
+                : Icons.arrow_forward_ios_rounded,
+            color: _green,
+            size: 14,
+          ),
         ],
       ),
     );

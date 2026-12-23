@@ -560,12 +560,6 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
     return map;
   }
 
-  int _completionPercent() {
-    final snapshot = <String, dynamic>{};
-    _collectAnswersInto(snapshot);
-    return cvCompletionPercent(snapshot, 'job');
-  }
-
   // Phase 3: persists the current answers + wizard position into the
   // cv_documents row. No-op for the classic profile-only flow.
   Future<void> _saveDocumentDraft({
@@ -707,9 +701,14 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
   // ─────────────────────────────────────────────────────────────────────────────
 
   Widget _buildHeader() {
+    // Phase 21: RTL-aware header like guides/official letters: in Pashto
+    // the back button sits at the reading start (right) and its arrow
+    // flips to point right. Before, it stayed top-left pointing left.
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
-      child: Row(
+      child: Directionality(
+        textDirection: _isRtl ? TextDirection.rtl : TextDirection.ltr,
+        child: Row(
         children: [
           _NavIconBtn(icon: Icons.arrow_back_ios_new_rounded, onTap: _goBack),
           Expanded(
@@ -760,6 +759,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
             },
           ),
         ],
+        ),
       ),
     );
   }
@@ -833,7 +833,6 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
             section: _currentSection,
             stepIndex: _stepIndex.clamp(0, _steps.length - 1),
             stepCount: _steps.length,
-            percent: _completionPercent(),
             onPreview: _openPreview,
           ),
         ),
@@ -3026,7 +3025,10 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
                 ),
               ),
             ),
-            Icon(Icons.chevron_right_rounded,
+            Icon(
+                _isRtl
+                    ? Icons.chevron_left_rounded
+                    : Icons.chevron_right_rounded,
                 color: hasValue ? _green : _muted),
           ],
         ),

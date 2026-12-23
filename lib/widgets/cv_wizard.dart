@@ -4,16 +4,18 @@ import '../ui/karyab_ui.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Wizard chrome shared by both CV questionnaires (Phase 3): a liquid
-// progress header ("Step X of Y" + animated gradient fill + completion %)
-// and a bottom navigation bar (Back / Skip / Continue + Preview access).
+// progress header ("Step X of Y" + animated gradient fill) and a bottom
+// navigation bar (Back / Skip / Continue + Preview access).
 //
-// Localisation follows the app's existing per-screen pattern: Pashto and
-// Dari cases, English as the default (German falls through to English,
-// exactly like the questionnaire screens do today).
+// Phase 21: the header used to also show the CV completion percent next
+// to the step counter while the bar showed step progress, two different
+// numbers that read as one. Only the step indication remains. German
+// strings were added at the same time (German used to fall through to
+// English here).
 // ─────────────────────────────────────────────────────────────────────────────
 
 String wizardText(String lang, String key,
-    {int step = 0, int total = 0, int percent = 0}) {
+    {int step = 0, int total = 0}) {
   switch (key) {
     case 'stepOf':
       switch (lang) {
@@ -27,6 +29,8 @@ String wizardText(String lang, String key,
           return '$total میں سے مرحلہ $step';
         case 'tr':
           return '$total adımın $step. adımı';
+        case 'de':
+          return 'Schritt $step von $total';
         default:
           return 'Step $step of $total';
       }
@@ -42,6 +46,8 @@ String wizardText(String lang, String key,
           return 'واپس';
         case 'tr':
           return 'Geri';
+        case 'de':
+          return 'Zurück';
         default:
           return 'Back';
       }
@@ -57,6 +63,8 @@ String wizardText(String lang, String key,
           return 'آگے بڑھیں';
         case 'tr':
           return 'Devam Edin';
+        case 'de':
+          return 'Weiter';
         default:
           return 'Continue';
       }
@@ -72,6 +80,8 @@ String wizardText(String lang, String key,
           return 'چھوڑ دیں';
         case 'tr':
           return 'Atlayın';
+        case 'de':
+          return 'Überspringen';
         default:
           return 'Skip';
       }
@@ -87,23 +97,10 @@ String wizardText(String lang, String key,
           return 'پیش نظارہ';
         case 'tr':
           return 'Önizleme';
+        case 'de':
+          return 'Vorschau';
         default:
           return 'Preview';
-      }
-    case 'percentDone':
-      switch (lang) {
-        case 'ps':
-          return '$percent٪ ډک شوی';
-        case 'fa':
-          return '$percent٪ تکمیل شده';
-        case 'ar':
-          return '$percent% اكتمل';
-        case 'ur':
-          return '$percent% مکمل';
-        case 'tr':
-          return '%$percent tamamlandı';
-        default:
-          return '$percent% done';
       }
     default:
       return key;
@@ -125,6 +122,8 @@ String wizardSectionTitle(String lang, String section) {
           return 'تعلیم';
         case 'tr':
           return 'Eğitim';
+        case 'de':
+          return 'Bildung';
         default:
           return 'Education';
       }
@@ -141,6 +140,8 @@ String wizardSectionTitle(String lang, String section) {
           return 'مہارتیں';
         case 'tr':
           return 'Beceriler';
+        case 'de':
+          return 'Fähigkeiten';
         default:
           return section == 'esco' ? 'Skills (ESCO)' : 'Skills';
       }
@@ -156,6 +157,8 @@ String wizardSectionTitle(String lang, String section) {
           return 'کام کا تجربہ';
         case 'tr':
           return 'İş deneyimi';
+        case 'de':
+          return 'Berufserfahrung';
         default:
           return 'Work experience';
       }
@@ -171,6 +174,8 @@ String wizardSectionTitle(String lang, String section) {
           return 'اوزار اور کمپیوٹر';
         case 'tr':
           return 'Araçlar ve BT';
+        case 'de':
+          return 'Werkzeuge und IT';
         default:
           return 'Tools and IT';
       }
@@ -186,6 +191,8 @@ String wizardSectionTitle(String lang, String section) {
           return 'زبانیں';
         case 'tr':
           return 'Diller';
+        case 'de':
+          return 'Sprachen';
         default:
           return 'Languages';
       }
@@ -201,6 +208,8 @@ String wizardSectionTitle(String lang, String section) {
           return 'دستیابی';
         case 'tr':
           return 'Müsaitlik';
+        case 'de':
+          return 'Verfügbarkeit';
         default:
           return 'Availability';
       }
@@ -216,6 +225,8 @@ String wizardSectionTitle(String lang, String section) {
           return 'مختصر تعارف';
         case 'tr':
           return 'Profil özeti';
+        case 'de':
+          return 'Profiltext';
         default:
           return 'Profile summary';
       }
@@ -242,14 +253,13 @@ class LiquidProgressBar extends StatelessWidget {
 }
 
 /// Header shown above the current wizard step: step title, step counter,
-/// completion percent, liquid progress, and the always-available Preview
+/// liquid progress tied to the steps, and the always-available Preview
 /// action (opens the live PDF preview of the current draft).
 class WizardStepHeader extends StatelessWidget {
   final String language;
   final String section;
   final int stepIndex;
   final int stepCount;
-  final int percent;
   final VoidCallback onPreview;
 
   const WizardStepHeader({
@@ -258,7 +268,6 @@ class WizardStepHeader extends StatelessWidget {
     required this.section,
     required this.stepIndex,
     required this.stepCount,
-    required this.percent,
     required this.onPreview,
   });
 
@@ -290,8 +299,8 @@ class WizardStepHeader extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        '${wizardText(language, 'stepOf', step: stepIndex + 1, total: stepCount)}'
-                        ' · ${wizardText(language, 'percentDone', percent: percent)}',
+                        wizardText(language, 'stepOf',
+                            step: stepIndex + 1, total: stepCount),
                         style: const TextStyle(
                           color: KColors.textSecondary,
                           fontSize: 12,
@@ -359,9 +368,15 @@ class WizardBottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isRtl =
+        language == 'ps' || language == 'fa' || language == 'ar' || language == 'ur';
+    // Phase 21: RTL-aware order like the Official Letters nav buttons:
+    // Back at the reading start, Continue at the reading end.
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-      child: Row(
+      child: Directionality(
+        textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
+        child: Row(
         children: [
           if (showBack)
             Expanded(
@@ -410,12 +425,13 @@ class WizardBottomBar extends StatelessWidget {
             child: KPrimaryCta(
               icon: Icons.arrow_forward_rounded,
               label: wizardText(language, 'continue'),
-              isRtl: language == 'ps' || language == 'fa' || language == 'ar' || language == 'ur',
+              isRtl: isRtl,
               isSelected: false,
               onTap: onContinue ?? () {},
             ),
           ),
         ],
+        ),
       ),
     );
   }

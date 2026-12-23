@@ -892,7 +892,12 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
         // Overflow fix (Phase 10): ten entries no longer fit a plain
         // Column on shorter phones / larger text scales - cap the
         // height and scroll, same pattern as the template pickers.
-        return Container(
+        // Phase 21: the sheet is a new route and inherited the app-level
+        // LTR direction, so in Pashto the menu stayed left-aligned.
+        // Wrap it in the UI language's direction.
+        return Directionality(
+          textDirection: _isRtl ? TextDirection.rtl : TextDirection.ltr,
+          child: Container(
           decoration: kSheetDecoration,
           constraints: BoxConstraints(
             maxHeight: MediaQuery.of(ctx).size.height * 0.85,
@@ -956,6 +961,7 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
                 ),
               ],
             ),
+          ),
           ),
         );
       },
@@ -1586,7 +1592,7 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
                                               ),
                                               if (_userCity.isNotEmpty) ...[
                                                 const SizedBox(height: 3),
-                                                Text(
+                                                KLtrText(
                                                   '$_userCity, Deutschland',
                                                   style: const TextStyle(
                                                     color:
