@@ -327,4 +327,15 @@ class JobsStrings {
       'لطفا ابتدا چیزی بنویسید.',
       'يرجى كتابة شيء أولا.',
       'براہ کرم پہلے کچھ لکھیں۔', 'Lütfen önce bir şeyler yazın.');
+
+  // Phase 22: word-help glossary on the job detail screen.
+  static String glossaryTitle(String lang) => _s(
+      lang,
+      'Word help',
+      'Worthilfe',
+      'د ټکو مرسته',
+      'کمک واژه‌ها',
+      'مساعدة الكلمات',
+      'الفاظ کی مدد',
+      'Kelime yardımı');
 }

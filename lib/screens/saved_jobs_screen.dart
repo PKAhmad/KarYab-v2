@@ -8,6 +8,7 @@ import '../data/repositories.dart';
 import '../services/job_search_service.dart';
 import '../services/jobs_strings.dart';
 import '../ui/karyab_ui.dart';
+import '../widgets/job_title_text.dart';
 import 'job_posting_navigation.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -294,23 +295,12 @@ class _SavedJobsScreenState extends State<SavedJobsScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        job.company,
-                        style: const TextStyle(
-                          color: _navy,
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        job.title,
-                        style: const TextStyle(
-                            color: _muted, fontSize: 13, height: 1.3),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
+                      // Phase 22: bilingual title, translation leads.
+                      BilingualJobTitle(
+                        title: job.title,
+                        company: job.company,
+                        language: _lang,
+                        isRtl: _isRtl,
                       ),
                       const SizedBox(height: 4),
                       Text(
@@ -755,23 +745,12 @@ class _SavedSearchResultsScreenState extends State<SavedSearchResultsScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        job.company,
-                        style: const TextStyle(
-                          color: _navy,
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        job.title,
-                        style: const TextStyle(
-                            color: _muted, fontSize: 13, height: 1.3),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
+                      // Phase 22: bilingual title, translation leads.
+                      BilingualJobTitle(
+                        title: job.title,
+                        company: job.company,
+                        language: _lang,
+                        isRtl: _isRtl,
                       ),
                       const SizedBox(height: 4),
                       Text(

@@ -10,11 +10,13 @@ import '../data/repositories.dart';
 import '../providers/language_provider.dart';
 import '../services/analytics_service.dart';
 import '../services/job_search_service.dart';
+import '../services/job_terms_dictionary.dart';
 import '../services/jobs_strings.dart';
 import '../services/tts_service.dart';
 import '../utils/location_helpers.dart';
 import '../utils/navigation_helpers.dart';
 import '../ui/karyab_ui.dart';
+import '../widgets/job_title_text.dart';
 
 // ── Data models ───────────────────────────────────────────────────────────────
 
@@ -326,8 +328,9 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
 
   // ── Skill → BA search-term mapping ────────────────────────────────────────
 
-  // Job-type chip labels are always German (Vollzeit/Teilzeit/Minijob),
-  // regardless of app language — these are not translated. No "Alle" option:
+  // Job-type labels keep the German term visible and, since Phase 22,
+  // show the UI-language translation in front of it ("بشپړ وخت · Vollzeit").
+  // No "Alle" option:
   // a specific job type is always selected. 'mjpt' is the Phase 7 merged
   // Minijob lane (arbeitszeit mj + tz, merged and deduped).
   static const _kJobTypes = <(String, String)>[
@@ -1293,12 +1296,15 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
   // logic as the chips they replace — this is a UI-only change.
 
   Widget _buildFilterDropdownRow() {
-    final jobTypeLabel = _kJobTypes
-        .firstWhere(
-          (t) => t.$1 == _selectedJobType,
-          orElse: () => _kJobTypes.first,
-        )
-        .$2;
+    final jobTypeLabel = JobTermsDictionary.bilingualLabel(
+      _kJobTypes
+          .firstWhere(
+            (t) => t.$1 == _selectedJobType,
+            orElse: () => _kJobTypes.first,
+          )
+          .$2,
+      _lang,
+    );
     final categoryLabel = _kCategories
         .firstWhere(
           (c) => c.key == _selectedCategoryKey,
@@ -1357,14 +1363,18 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Flexible(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: _navy,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
+              // Phase 22: bilingual job-type labels are longer; scale
+              // down instead of ellipsising the German term away.
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  style: const TextStyle(
+                    color: _navy,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ),
@@ -1468,7 +1478,8 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
       _kJobTypes.map((t) {
         final selected = t.$1 == _selectedJobType;
         return _sheetOption(
-          label: t.$2, // always German — not translated
+          // Phase 22: translation first, German term kept visible.
+          label: JobTermsDictionary.bilingualLabel(t.$2, _lang),
           selected: selected,
           onTap: () {
             Navigator.pop(context);
@@ -2050,28 +2061,13 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
                 ? CrossAxisAlignment.end
                 : CrossAxisAlignment.start,
             children: [
-              Text(
-                job.company,
-                textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
-                style: const TextStyle(
-                  color: _navy,
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-              const SizedBox(height: 2),
-              Text(
-                job.title,
-                textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
-                style: const TextStyle(
-                  color: _muted,
-                  fontSize: 13,
-                  height: 1.3,
-                ),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
+              // Phase 22: translated title leads, German title under it,
+              // then the company (audit: titles over employer names).
+              BilingualJobTitle(
+                title: job.title,
+                company: job.company,
+                language: _lang,
+                isRtl: isRtl,
               ),
               const SizedBox(height: 4),
               Row(
@@ -2155,39 +2151,14 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
             ),
             const SizedBox(width: 14),
             Expanded(
-              child: Column(
-                crossAxisAlignment: isRtl
-                    ? CrossAxisAlignment.end
-                    : CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    job.company,
-                    textDirection: isRtl
-                        ? TextDirection.rtl
-                        : TextDirection.ltr,
-                    style: const TextStyle(
-                      color: _navy,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    job.title,
-                    textDirection: isRtl
-                        ? TextDirection.rtl
-                        : TextDirection.ltr,
-                    style: const TextStyle(
-                      color: _muted,
-                      fontSize: 13,
-                      height: 1.3,
-                    ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
+              // Phase 22: bilingual title (translation leads, German
+              // under it, then company). Speaker behaviour unchanged.
+              child: BilingualJobTitle(
+                title: job.title,
+                company: job.company,
+                language: _lang,
+                isRtl: isRtl,
+                titleSize: 16,
               ),
             ),
             if (showSpeaker) ...[

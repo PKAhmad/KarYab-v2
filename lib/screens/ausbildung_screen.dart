@@ -14,6 +14,7 @@ import '../services/tts_service.dart';
 import '../utils/location_helpers.dart';
 import '../utils/navigation_helpers.dart';
 import '../ui/karyab_ui.dart';
+import '../widgets/job_title_text.dart';
 
 // ── Data model ────────────────────────────────────────────────────────────────
 
@@ -1578,26 +1579,12 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
                   ? CrossAxisAlignment.end
                   : CrossAxisAlignment.start,
               children: [
-                Text(
-                  job.company,
-                  style: const TextStyle(
-                    color: _navy,
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  job.title,
-                  style: const TextStyle(
-                    color: _muted,
-                    fontSize: 13,
-                    height: 1.3,
-                  ),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
+                // Phase 22: bilingual title, translation leads.
+                BilingualJobTitle(
+                  title: job.title,
+                  company: job.company,
+                  language: _lang,
+                  isRtl: isRtl,
                 ),
                 const SizedBox(height: 4),
                 Row(

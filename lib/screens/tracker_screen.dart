@@ -5,6 +5,7 @@ import '../data/repositories.dart';
 import '../services/job_search_service.dart';
 import '../services/jobs_strings.dart';
 import '../ui/karyab_ui.dart';
+import '../widgets/job_title_text.dart';
 import 'job_posting_navigation.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -302,22 +303,12 @@ class _TrackerScreenState extends State<TrackerScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            app.company,
-            style: const TextStyle(
-              color: _navy,
-              fontSize: 15,
-              fontWeight: FontWeight.w700,
-            ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-          const SizedBox(height: 2),
-          Text(
-            app.jobTitle,
-            style: const TextStyle(color: _muted, fontSize: 13, height: 1.3),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
+          // Phase 22: bilingual title, translation leads.
+          BilingualJobTitle(
+            title: app.jobTitle,
+            company: app.company,
+            language: _lang,
+            isRtl: _isRtl,
           ),
           const SizedBox(height: 8),
           Text(

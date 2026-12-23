@@ -14,6 +14,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../models/user_profile.dart';
 import '../services/analytics_service.dart';
+import '../services/job_terms_dictionary.dart';
 import '../services/jobs_strings.dart';
 import '../services/tts_service.dart';
 import '../utils/navigation_helpers.dart';
@@ -1150,6 +1151,9 @@ class _JobApplyScreenState extends State<JobApplyScreen>
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             _buildJobInfoCard(),
+                            // Phase 22: word-help glossary for the German
+                            // terms in this posting's title/type.
+                            _buildGlossaryCard(),
                             const SizedBox(height: 12),
                             _buildTrackingRow(),
                             const SizedBox(height: 20),
@@ -1357,27 +1361,64 @@ class _JobApplyScreenState extends State<JobApplyScreen>
   // ── Job info card ──────────────────────────────────────────────────────────
 
   Widget _buildJobInfoCard() {
+    // Phase 22: translated title leads, German title under it, then the
+    // company. Unknown titles stay German and prominent.
+    final translated = JobTermsDictionary.occupationTranslation(
+        widget.jobTitle, _language);
     return KGlassSurface(
       borderRadius: 20,
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            widget.companyName,
-            textDirection: TextDirection.ltr,
-            style: const TextStyle(
-              color: _navy,
-              fontSize: 18,
-              fontWeight: FontWeight.w700,
+          if (translated != null) ...[
+            Text(
+              translated,
+              textDirection:
+                  _isRtl ? TextDirection.rtl : TextDirection.ltr,
+              style: const TextStyle(
+                color: _navy,
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+              ),
             ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            widget.jobTitle,
-            textDirection: TextDirection.ltr,
-            style: const TextStyle(color: _muted, fontSize: 14),
-          ),
+            const SizedBox(height: 4),
+            KLtrText(
+              widget.jobTitle,
+              style: const TextStyle(color: _muted, fontSize: 14),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              widget.companyName,
+              textDirection:
+                  _isRtl ? TextDirection.rtl : TextDirection.ltr,
+              style: const TextStyle(
+                color: _muted,
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ] else ...[
+            KLtrText(
+              widget.jobTitle,
+              style: const TextStyle(
+                color: _navy,
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              widget.companyName,
+              textDirection:
+                  _isRtl ? TextDirection.rtl : TextDirection.ltr,
+              style: const TextStyle(
+                color: _muted,
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
           if (widget.jobLocation.isNotEmpty) ...[
             const SizedBox(height: 8),
             Row(
@@ -1396,6 +1437,75 @@ class _JobApplyScreenState extends State<JobApplyScreen>
             ),
           ],
         ],
+      ),
+    );
+  }
+
+  // Phase 22: small glossary of the dictionary terms found in this
+  // posting's title and job type. Not a description translation; unknown
+  // words simply do not appear. Hidden when nothing known is found.
+  Widget _buildGlossaryCard() {
+    final matches = JobTermsDictionary.glossaryFor(
+      '${widget.jobTitle} ${widget.jobType}',
+      _language,
+    );
+    if (matches.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: KGlassSurface(
+        borderRadius: 20,
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.translate_rounded,
+                    color: _green, size: 18),
+                const SizedBox(width: 8),
+                Text(
+                  JobsStrings.glossaryTitle(_language),
+                  style: const TextStyle(
+                    color: _navy,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            for (final m in matches)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        m.translation,
+                        textDirection: _isRtl
+                            ? TextDirection.rtl
+                            : TextDirection.ltr,
+                        style: const TextStyle(
+                          color: _navy,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: KLtrText(
+                        m.german,
+                        style:
+                            const TextStyle(color: _muted, fontSize: 14),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

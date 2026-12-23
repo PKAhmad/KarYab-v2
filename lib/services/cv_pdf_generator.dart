@@ -8,6 +8,7 @@ import 'package:pdf/widgets.dart' as pw;
 
 import '../data/karyab_data.dart';
 import '../models/cv_style.dart';
+import 'job_terms_dictionary.dart';
 import '../models/document_template.dart';
 import '../models/user_profile.dart';
 
@@ -464,12 +465,10 @@ const Map<String, String> _toolsDe = {
   'no_tools': 'Keine Werkzeugerfahrung',
 };
 
-const Map<String, String> _licenseDe = {
-  'german_license': 'Deutscher Führerschein',
-  'foreign_license': 'Ausländischer Führerschein',
-  'want_license': 'Kein Führerschein (möchte erwerben)',
-  'no_license': 'Kein Führerschein',
-};
+// Driving-licence labels live in JobTermsDictionary.licenceLabel
+// (Phase 22): questionnaire keys keep their labels, and a bare licence
+// class from an older/manual profile renders as "Führerschein Klasse B"
+// instead of a lone letter.
 
 const Map<String, String> _eduDe = {
   'primary': 'Grundschule',
@@ -510,7 +509,14 @@ String _skillsText(UserProfile p) {
   if (s == null || s.isEmpty) return '';
   return s
       .split(',')
-      .map((k) => _resolve(k.trim(), _skillDe))
+      .map((k) {
+        final token = k.trim();
+        // Phase 22: a bare licence class typed as a skill ("B") renders
+        // as "Führerschein Klasse B", never as a lone letter.
+        final licence = JobTermsDictionary.licenceLabel(token);
+        if (licence.startsWith('Führerschein Klasse')) return licence;
+        return _resolve(token, _skillDe);
+      })
       .where((s) => s.isNotEmpty)
       .join(', ');
 }
@@ -527,7 +533,7 @@ List<String> _genericSkillsList(
     if (!isAusbildungCv && p.tools != null && !_isNegative(p.tools))
       _resolve(p.tools, _toolsDe),
     if (p.drivingLicense != null && !_isNegative(p.drivingLicense))
-      _resolve(p.drivingLicense, _licenseDe),
+      JobTermsDictionary.licenceLabel(p.drivingLicense),
     if (isAusbildungCv) ...ausbildung.escoSkills,
   ];
 }
@@ -571,7 +577,9 @@ List<_CvJob> _jobs(UserProfile p) {
   return [
     for (var i = 0; i < employers.length; i++)
       _CvJob(
-        i < titles.length ? titles[i] : '',
+        // Phase 22: exact known English titles become their German name
+        // in the document; anything else stays exactly as typed.
+        i < titles.length ? JobTermsDictionary.cvJobTitle(titles[i]) : '',
         employers[i],
         i < durations.length ? durations[i] : '',
       ),
@@ -2175,7 +2183,7 @@ Future<Uint8List> _buildBraunIconSet(
       _resolve(p.tools, _toolsDe),
   ];
   final fuehrerschein = p.drivingLicense != null && !_isNegative(p.drivingLicense)
-      ? [_resolve(p.drivingLicense, _licenseDe)]
+      ? [JobTermsDictionary.licenceLabel(p.drivingLicense)]
       : <String>[];
   final fachkenntnisse = <String>[
     if (!isAusbildungCv) ..._skillsText(p).split(', ').where((s) => s.isNotEmpty),
@@ -2383,7 +2391,7 @@ Future<Uint8List> _buildWeissBraunSchlicht(
       _resolve(p.tools, _toolsDe),
   ];
   final fuehrerschein = p.drivingLicense != null && !_isNegative(p.drivingLicense)
-      ? [_resolve(p.drivingLicense, _licenseDe)]
+      ? [JobTermsDictionary.licenceLabel(p.drivingLicense)]
       : <String>[];
   final fachkenntnisse = <String>[
     if (!isAusbildungCv) ..._skillsText(p).split(', ').where((s) => s.isNotEmpty),

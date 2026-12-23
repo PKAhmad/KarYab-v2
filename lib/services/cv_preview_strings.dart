@@ -47,4 +47,102 @@ class CvPreviewStrings {
 
   static String change(String lang) => _s(lang, 'Change', 'Ändern',
       'بدل کړئ', 'تغییر دهید', 'تغيير', 'تبدیل کریں', 'Değiştirin');
+
+  // Phase 22: clear primary actions (Save PDF / Share PDF / Edit).
+  static String savePdf(String lang) => _s(lang, 'Save PDF', 'PDF speichern',
+      'PDF خوندي کړئ', 'ذخیره PDF', 'حفظ PDF', 'PDF محفوظ کریں', 'PDF kaydet');
+  static String sharePdf(String lang) => _s(lang, 'Share PDF', 'PDF teilen',
+      'PDF شریک کړئ', 'اشتراک PDF', 'مشاركة PDF', 'PDF شیئر کریں', 'PDF paylaş');
+  static String editAnswers(String lang) => _s(
+      lang,
+      'Edit answers',
+      'Antworten bearbeiten',
+      'ځوابونه سمول',
+      'ویرایش پاسخ‌ها',
+      'تعديل الإجابات',
+      'جوابات کی ترمیم کریں',
+      'Yanıtları düzenleyin');
+
+  // Phase 22: "what is inside your CV" summary. Counts and presence only,
+  // generated from the actual profile; nothing is invented.
+  static String summaryTitle(String lang) => _s(
+      lang,
+      'What is inside your CV',
+      'Was in Ihrem Lebenslauf steht',
+      'ستاسو په سي وي کې څه دي',
+      'در رزومه شما چه چیزی است',
+      'ما الذي يحتويه ملفك',
+      'آپ کے CV میں کیا ہے',
+      'CV’nizde neler var');
+  static String summaryName(String lang) => _s(lang, 'Your name', 'Ihr Name',
+      'ستاسو نوم', 'نام شما', 'اسمك', 'آپ کا نام', 'Adınız');
+  static String summaryContact(String lang) => _s(
+      lang,
+      'Phone and email',
+      'Telefon und E-Mail',
+      'ټلیفون او برېښنالیک',
+      'تلفن و ایمیل',
+      'الهاتف والبريد الإلكتروني',
+      'فون اور ای میل',
+      'Telefon ve e-posta');
+  static String summaryAddress(String lang) => _s(lang, 'Your address',
+      'Ihre Adresse', 'ستاسو پته', 'آدرس شما', 'عنوانك', 'آپ کا پتہ', 'Adresiniz');
+  static String summaryPhoto(String lang) => _s(lang, 'Your photo', 'Ihr Foto',
+      'ستاسو انځور', 'عکس شما', 'صورتك', 'آپ کی تصویر', 'Fotoğrafınız');
+  static String summaryEducation(String lang) => _s(
+      lang,
+      'Education',
+      'Bildung',
+      'زده کړې',
+      'تحصیلات',
+      'التعليم',
+      'تعلیم',
+      'Eğitim');
+  static String summaryWork(String lang, int count) => _s(
+      lang,
+      'Work experience: $count ${count == 1 ? 'job' : 'jobs'}',
+      'Berufserfahrung: $count ${count == 1 ? 'Stelle' : 'Stellen'}',
+      'کاري تجربه: $count دندې',
+      'تجربه کاری: $count شغل',
+      'الخبرة العملية: $count وظيفة',
+      'کام کا تجربہ: $count نوکریاں',
+      'İş deneyimi: $count iş');
+  static String summarySkills(String lang) => _s(lang, 'Skills', 'Kenntnisse',
+      'مهارتونه', 'مهارت‌ها', 'المهارات', 'مہارتیں', 'Beceriler');
+  static String summaryLanguages(String lang, int count) => _s(
+      lang,
+      'Languages: $count',
+      'Sprachen: $count',
+      'ژبې: $count',
+      'زبان‌ها: $count',
+      'اللغات: $count',
+      'زبانیں: $count',
+      'Diller: $count');
+  static String summaryLicence(String lang) => _s(
+      lang,
+      'Driving licence',
+      'Führerschein',
+      'د موټر چلولو جواز',
+      'گواهینامه رانندگی',
+      'رخصة قيادة',
+      'ڈرائیونگ لائسنس',
+      'Ehliyet');
+  static String summaryReference(String lang) => _s(
+      lang,
+      'Reference person',
+      'Referenzperson',
+      'حواله ورکوونکی کس',
+      'شخص مرجع',
+      'شخص مرجعي',
+      'حوالہ دینے والا شخص',
+      'Referans kişi');
+  static String summaryNotIncluded(String lang) => _s(
+      lang,
+      'not included',
+      'nicht enthalten',
+      'نه دی شامل',
+      'شامل نیست',
+      'غير مشمول',
+      'شامل نہیں',
+      'dahil değil');
 }

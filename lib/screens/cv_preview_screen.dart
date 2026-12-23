@@ -22,6 +22,7 @@ import '../services/tts_service.dart';
 import '../utils/navigation_helpers.dart';
 import '../utils/pdf_save_helper.dart';
 import '../widgets/ats_check_panel.dart';
+import '../widgets/cv_contents_summary.dart';
 import '../widgets/cv_style_editor.dart';
 import '../widgets/document_template_picker.dart';
 import '../ui/karyab_ui.dart';
@@ -390,6 +391,24 @@ class _CvPreviewScreenState extends State<CvPreviewScreen> {
     }
   }
 
+  // Phase 22: explicit Share action, distinct from Save (audit: Save /
+  // Share / Edit must be three clear actions).
+  Future<void> _sharePdf() async {
+    if (_saving) return;
+    setState(() => _saving = true);
+    try {
+      await _ensureTemplateReady();
+      final bytes =
+          await generateCv(_effectiveProfile, _template, style: _style);
+      await Printing.sharePdf(bytes: bytes, filename: _pdfFilename);
+      _saveCvStatus();
+      AnalyticsService().logCVDownloaded();
+      AnalyticsService().logCVCreated();
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
   void _goHome() {
     final lang = context.read<LanguageProvider>().language;
     goHomeToIntroduction(context, language: lang, voiceMode: false);
@@ -417,17 +436,8 @@ class _CvPreviewScreenState extends State<CvPreviewScreen> {
     );
   }
 
-  String get _editLabel {
-    final lang = context.read<LanguageProvider>().language;
-    switch (lang) {
-      case 'ps': return 'ځوابونه سمول';
-      case 'fa': return 'ویرایش پاسخ‌ها';
-      case 'ar': return 'تعديل الإجابات';
-      case 'ur': return 'جوابات کی ترمیم کریں';
-      case 'tr': return 'Yanıtları Düzenleyin';
-      default:   return 'Edit answers';
-    }
-  }
+  String get _editLabel =>
+      CvPreviewStrings.editAnswers(context.read<LanguageProvider>().language);
 
   Future<void> _saveCvStatus() async {
     try {
@@ -492,6 +502,13 @@ class _CvPreviewScreenState extends State<CvPreviewScreen> {
                   ),
                   const SizedBox(height: 8),
                   _buildCvPreview(),
+                  const SizedBox(height: 12),
+                  // Phase 22: what is inside the CV, in the UI language,
+                  // before the user saves/shares it.
+                  CvContentsSummary(
+                    profile: _effectiveProfile,
+                    language: lang,
+                  ),
                   const SizedBox(height: 12),
                   // CEO order 2026-11-15: the action buttons sit
                   // above the status panel (AtsCheckPanel), inside
@@ -565,6 +582,7 @@ class _CvPreviewScreenState extends State<CvPreviewScreen> {
         : lang == 'ar' ? 'سيرتك الذاتية'
         : lang == 'ur' ? 'آپ کا CV'
         : lang == 'tr' ? 'CV’niz'
+        : lang == 'de' ? 'Ihr Lebenslauf'
         : 'Your CV';
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
@@ -675,17 +693,15 @@ class _CvPreviewScreenState extends State<CvPreviewScreen> {
   // ── Action buttons (in the scroll column, above the status panel) ───────
 
   Widget _buildBottomButtons(String lang, bool showSpeaker) {
-    final downloadLabel = lang == 'ps' ? 'ډاونلوډ کړئ CV '
-        : lang == 'fa' ? 'دانلود CV'
-        : lang == 'ar' ? 'تنزيل CV'
-        : lang == 'ur' ? 'CV ڈاؤن لوڈ کریں'
-        : lang == 'tr' ? 'CV’yi İndirin (PDF)'
-        : 'Download CV (PDF)';
+    // Phase 22: Save PDF / Share PDF / Edit as three clear actions.
+    final downloadLabel = CvPreviewStrings.savePdf(lang);
+    final shareLabel = CvPreviewStrings.sharePdf(lang);
     final jobsLabel = lang == 'ps' ? 'نژدی کارونه وګورئ'
         : lang == 'fa' ? 'کارها را پیدا کنید'
         : lang == 'ar' ? 'ابحث عن وظائف قريبة'
         : lang == 'ur' ? 'قریبی نوکریاں تلاش کریں'
         : lang == 'tr' ? 'Yakınınızdaki işleri bulun'
+        : lang == 'de' ? 'Jobs in der Nähe finden'
         : 'Find Jobs Now';
 
     return Container(
@@ -742,8 +758,43 @@ class _CvPreviewScreenState extends State<CvPreviewScreen> {
               ),
               const SizedBox(height: 10),
 
-              // Find Jobs button
-              Stack(
+              // Share PDF + Find Jobs buttons (Phase 22).
+              Row(
+                children: [
+                  Expanded(
+                    child: SizedBox(
+                      height: 56,
+                      child: KGlassCard(
+                        borderRadius: 22,
+                        onTap: () {
+                          if (!_saving) _sharePdf();
+                        },
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Icon(Icons.share_rounded,
+                                color: _navy, size: 20),
+                            const SizedBox(width: 8),
+                            Flexible(
+                              child: Text(
+                                shareLabel,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: _navy,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Stack(
                 children: [
                   SizedBox(
                     width: double.infinity,
@@ -756,13 +807,17 @@ class _CvPreviewScreenState extends State<CvPreviewScreen> {
                         children: [
                           const Icon(Icons.search_rounded,
                               color: _navy, size: 20),
-                          const SizedBox(width: 10),
-                          Text(
-                            jobsLabel,
-                            style: const TextStyle(
-                              color: _navy,
-                              fontSize: 15,
-                              fontWeight: FontWeight.w800,
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: Text(
+                              jobsLabel,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: _navy,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w800,
+                              ),
                             ),
                           ),
                         ],
@@ -792,6 +847,9 @@ class _CvPreviewScreenState extends State<CvPreviewScreen> {
                         ),
                       ),
                     ),
+                ],
+                    ),
+                  ),
                 ],
               ),
             ],
