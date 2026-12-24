@@ -5,6 +5,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../config/secrets.dart';
 import 'prerecorded_voice.dart';
 
+/// Phase 27 (owner decision 2026-12-24): how a speak request is served.
+/// Fixed UI texts are prerecorded ElevenLabs clips only; a missing clip
+/// stays silent until recorded. Azure TTS is fenced to dynamic texts
+/// (job cards/details, letter explanations with user data, the generated
+/// German letter, typed Other language names, personalised phrase
+/// additions) via [TtsService.speakDynamic].
+enum SpeakRoute { clip, azureDynamic, silent }
+
 class TtsService {
   static final TtsService _instance = TtsService._internal();
   factory TtsService() => _instance;
@@ -44,8 +52,9 @@ class TtsService {
     // Urdu (Phase 15): ur-PK Asad, a male voice, matching the male
     // guidance voices used for ps/fa/ar.
     'ur': 'ur-PK-AsadNeural',
-    // Turkish (Phase 18): tr-TR Emel, used through the Azure fallback
-    // only; Turkish has no pre-recorded voice pack.
+    // Turkish (Phase 18): tr-TR Emel, dynamic texts only (Phase 27
+    // fencing); Turkish has no pre-recorded voice pack and no fixed
+    // voice guidance.
     'tr': 'tr-TR-EmelNeural',
     'en': 'de-DE-KatjaNeural',
     'de': 'de-DE-KatjaNeural',
@@ -115,7 +124,33 @@ class TtsService {
     });
   }
 
-  Future<void> speak(String text, String language) async {
+  /// Pure fencing decision, unit-tested in test/tts_fencing_test.dart.
+  static SpeakRoute resolveRoute({
+    required bool hasClip,
+    required bool dynamic,
+    required bool hasAzureKey,
+  }) {
+    if (hasClip) return SpeakRoute.clip;
+    if (dynamic && hasAzureKey) return SpeakRoute.azureDynamic;
+    return SpeakRoute.silent;
+  }
+
+  static bool get _hasAzureKey => _apiKey.trim().isNotEmpty;
+
+  /// Fixed UI text: prerecorded clip only. No clip means silence until
+  /// the text is recorded (Phase 27 fencing); never an Azure call.
+  Future<void> speak(String text, String language) =>
+      _speak(text, language, dynamic: false);
+
+  /// Dynamic text that cannot be prerecorded (job title/company, letter
+  /// explanation containing user data, generated German letter, typed
+  /// language name, personalised phrase). Clip first if one happens to
+  /// match, then Azure; silently does nothing without a configured key.
+  Future<void> speakDynamic(String text, String language) =>
+      _speak(text, language, dynamic: true);
+
+  Future<void> _speak(String text, String language,
+      {required bool dynamic}) async {
     if (!_soundEnabled) {
       triggerMuteHint();
       return;
@@ -130,54 +165,64 @@ class TtsService {
     await stop();
     final myRequestId = _requestId;
 
-    // Pre-generated clips (Phase 14): a fixed set of ps/fa/ar/ur texts has a
-    // recorded ElevenLabs clip bundled as an asset (see
-    // prerecorded_voice.dart). Play the asset instead of the Azure
-    // round-trip. Any text that misses the lookup (dynamic texts, de/en,
-    // texts from screens not yet recorded) falls through to the Azure
-    // path below, unchanged.
     final asset = prerecordedVoiceAsset(language, text);
-    if (asset != null) {
-      try {
-        if (myRequestId != _requestId) return;
-        _setPlaying(true);
-        await _player.play(AssetSource(asset));
-      } catch (_) {
-        // Phase 19: only clear the playing flag while this call is
-        // still the current one. When a newer speak() supersedes
-        // this one, the stop() inside it interrupts this call's
-        // play() future, and that late completion must not clobber
-        // the newer call's playing state.
-        if (myRequestId == _requestId) _setPlaying(false);
-      }
-      return;
+    final route = resolveRoute(
+      hasClip: asset != null,
+      dynamic: dynamic,
+      hasAzureKey: _hasAzureKey,
+    );
+    switch (route) {
+      case SpeakRoute.silent:
+        return;
+      case SpeakRoute.clip:
+        try {
+          if (myRequestId != _requestId) return;
+          _setPlaying(true);
+          await _player.play(AssetSource(asset!));
+        } catch (_) {
+          // Phase 19: only clear the playing flag while this call is
+          // still the current one (superseded calls must not clobber
+          // the newer call's playing state).
+          if (myRequestId == _requestId) _setPlaying(false);
+        }
+        return;
+      case SpeakRoute.azureDynamic:
+        break;
     }
 
     try {
       final voiceName = _voices[language] ?? _voices['en']!;
-      final langCode  = _langCodes[language] ?? 'de-DE';
+      final langCode = _langCodes[language] ?? 'de-DE';
+      // Dynamic texts carry job titles and user data: XML-escape before
+      // embedding in SSML so &, <, > cannot break or inject markup.
+      final escaped = text
+          .replaceAll('&', '&amp;')
+          .replaceAll('<', '&lt;')
+          .replaceAll('>', '&gt;')
+          .replaceAll('"', '&quot;')
+          .replaceAll("'", '&apos;');
 
       final ssml = "<speak version='1.0' xml:lang='$langCode'>"
           "<voice xml:lang='$langCode' name='$voiceName'>"
-          "<prosody rate='0.80'>$text</prosody>"
+          "<prosody rate='0.80'>$escaped</prosody>"
           "</voice>"
           "</speak>";
 
-      final response = await http.post(
-        Uri.parse(
-            'https://$_region.tts.speech.microsoft.com/cognitiveservices/v1'),
-        headers: {
-          'Ocp-Apim-Subscription-Key': _apiKey,
-          'Content-Type': 'application/ssml+xml',
-          'X-Microsoft-OutputFormat': 'audio-16khz-128kbitrate-mono-mp3',
-          'User-Agent': 'KarYabApp',
-        },
-        body: ssml,
-      );
+      final response = await http
+          .post(
+            Uri.parse(
+                'https://$_region.tts.speech.microsoft.com/cognitiveservices/v1'),
+            headers: {
+              'Ocp-Apim-Subscription-Key': _apiKey,
+              'Content-Type': 'application/ssml+xml',
+              'X-Microsoft-OutputFormat': 'audio-16khz-128kbitrate-mono-mp3',
+              'User-Agent': 'KarYabApp',
+            },
+            body: ssml,
+          )
+          .timeout(const Duration(seconds: 15));
 
-      // A stop() (e.g. from a screen's dispose()) landed while we were
-      // waiting on the network — the request that started this call is no
-      // longer current, so don't start playback.
+      // A stop() landed while waiting on the network: do not start.
       if (myRequestId != _requestId) return;
 
       if (response.statusCode == 200) {
@@ -185,16 +230,12 @@ class TtsService {
         if (myRequestId != _requestId) return;
         _setPlaying(true);
         await _player.play(BytesSource(audioBytes));
-        print('TTS success: ${audioBytes.length} bytes');
       } else {
-        print('TTS error ${response.statusCode}: ${response.body}');
-        _setPlaying(false);
+        if (myRequestId == _requestId) _setPlaying(false);
       }
-    } catch (e) {
-      print('TTS exception: $e');
-      // Phase 19: same supersede guard as the pre-recorded path - a
-      // stop() or newer speak() landing mid-request owns the playing
-      // state now.
+    } catch (_) {
+      // No key, no network, Azure error: dynamic voice degrades
+      // silently; the text itself stays on screen.
       if (myRequestId == _requestId) _setPlaying(false);
     }
   }

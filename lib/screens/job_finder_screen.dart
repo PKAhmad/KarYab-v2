@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../data/karyab_data.dart';
 import '../data/repositories.dart';
@@ -1785,6 +1786,17 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
                   ),
                 ),
               ),
+              const SizedBox(height: 12),
+              // Phase 27: never a dead end. If the in-app search fails,
+              // the official BA Jobsuche is one tap away.
+              TextButton.icon(
+                onPressed: () => launchUrl(
+                  Uri.parse('https://www.arbeitsagentur.de/jobsuche'),
+                  mode: LaunchMode.externalApplication,
+                ),
+                icon: const Icon(Icons.open_in_new_rounded, size: 16),
+                label: Text(JobsStrings.officialJobsuche(_lang)),
+              ),
             ],
           ),
         ),
@@ -2182,16 +2194,16 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
               const SizedBox(width: 10),
               GestureDetector(
                 onTap: () => _lang == 'ar'
-                    ? TtsService().speak(
+                    ? TtsService().speakDynamic(
                         'وظيفة ${job.title} في شركة ${job.company}',
                         'ar',
                       )
                     : _lang == 'ur'
-                    ? TtsService().speak(
+                    ? TtsService().speakDynamic(
                         'کمپنی ${job.company} میں ${job.title} کی ملازمت',
                         'ur',
                       )
-                    : TtsService().speak(
+                    : TtsService().speakDynamic(
                         'د ${job.company} شرکت کې ${job.title} دنده',
                         'ps',
                       ),

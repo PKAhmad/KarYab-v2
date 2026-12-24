@@ -916,7 +916,7 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
                 IconButton(
                   icon: const Icon(Icons.volume_up_rounded, size: 19),
                   color: KColors.navy,
-                  onPressed: () => TtsService().speak(
+                  onPressed: () => TtsService().speakDynamic(
                     fillLetterTokens(phrase.translationFor(lang), values),
                     lang,
                   ),
@@ -1580,7 +1580,7 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
                     icon: const Icon(Icons.volume_up_rounded, size: 19),
                     color: KColors.navy,
                     tooltip: t('listen'),
-                    onPressed: () => TtsService().speak(block.text, 'de'),
+                    onPressed: () => TtsService().speakDynamic(block.text, 'de'),
                   ),
                 if (LetterSection.reorderable.contains(block.id)) ...[
                   IconButton(

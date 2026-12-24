@@ -113,8 +113,9 @@ class CvContentsSummary extends StatelessWidget {
               if (_isRtl)
                 GestureDetector(
                   behavior: HitTestBehavior.opaque,
-                  onTap: () => TtsService().speak(
-                    // Dynamic text (counts): live TTS fallback by design.
+                  onTap: () => TtsService().speakDynamic(
+                    // Dynamic text (counts): Azure path by design
+                    // (Phase 27 fencing).
                     [
                       CvPreviewStrings.summaryTitle(language),
                       for (final (label, included) in rows)

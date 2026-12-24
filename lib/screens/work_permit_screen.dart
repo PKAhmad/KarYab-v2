@@ -360,9 +360,15 @@ class _WorkPermitScreenState extends State<WorkPermitScreen> {
     height: 1.5,
   );
 
-  Widget _listenButton(String text, String speakLang, String lang) {
+  Widget _listenButton(String text, String speakLang, String lang,
+      {bool dynamic = false}) {
     return TextButton.icon(
-      onPressed: () => TtsService().speak(text, speakLang),
+      // Phase 27 fencing: fixed intro text is clip-only; the generated
+      // letter and its explanation contain user data, so they are the
+      // dynamic (Azure) path.
+      onPressed: () => dynamic
+          ? TtsService().speakDynamic(text, speakLang)
+          : TtsService().speak(text, speakLang),
       icon: const Icon(Icons.volume_up_rounded, color: KColors.green, size: 18),
       label: Text(
         WorkPermitStrings.listen(lang),
@@ -601,7 +607,7 @@ class _WorkPermitScreenState extends State<WorkPermitScreen> {
                 ),
               ),
             ),
-            _listenButton(letter, 'de', lang),
+            _listenButton(letter, 'de', lang, dynamic: true),
           ],
         ),
         const SizedBox(height: 8),
@@ -641,7 +647,7 @@ class _WorkPermitScreenState extends State<WorkPermitScreen> {
           Text(explanation, style: _panelText(lang)),
           Align(
             alignment: AlignmentDirectional.centerEnd,
-            child: _listenButton(explanation, lang, lang),
+            child: _listenButton(explanation, lang, lang, dynamic: true),
           ),
         ],
       ),

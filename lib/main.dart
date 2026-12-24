@@ -31,6 +31,9 @@ Future<void> main() async {
   // SharedPreferences profile/documents on first launch. Never throws -
   // on any failure the app keeps using the v1 store (see data/karyab_data.dart).
   await KaryabData.init();
+  // Phase 27: explicit edge-to-edge (enforced by Android 15+ at
+  // targetSdk 35+); screens pad with SafeArea/AppBar insets.
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,

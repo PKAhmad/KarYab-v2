@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../data/karyab_data.dart';
 import '../data/repositories.dart';
@@ -1425,6 +1426,16 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
                     ),
                   ),
                 ),
+              ),
+              const SizedBox(height: 12),
+              // Phase 27: official Jobsuche fallback, same as job finder.
+              TextButton.icon(
+                onPressed: () => launchUrl(
+                  Uri.parse('https://www.arbeitsagentur.de/jobsuche'),
+                  mode: LaunchMode.externalApplication,
+                ),
+                icon: const Icon(Icons.open_in_new_rounded, size: 16),
+                label: Text(JobsStrings.officialJobsuche(_lang)),
               ),
             ],
           ),

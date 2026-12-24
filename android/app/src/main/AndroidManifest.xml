@@ -20,12 +20,21 @@
         android:required="false"/>
     <uses-feature android:name="android.hardware.camera.front"
         android:required="false"/>
+    <!-- Phase 27: allowBackup=false + extraction rules keep the Drift
+         database, generated PDFs, attachments and preferences out of
+         Android cloud backup and device transfer (data stays on the
+         phone). Cleartext traffic off: every endpoint is HTTPS.
+         enableOnBackInvokedCallback opts into predictive back. -->
     <application
         android:label="KarYab"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:requestLegacyExternalStorage="true"
-        android:usesCleartextTraffic="true">
+        android:usesCleartextTraffic="false"
+        android:allowBackup="false"
+        android:fullBackupContent="@xml/full_backup_content"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:enableOnBackInvokedCallback="true">
         <activity
             android:name=".MainActivity"
             android:exported="true"

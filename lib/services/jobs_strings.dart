@@ -338,4 +338,15 @@ class JobsStrings {
       'مساعدة الكلمات',
       'الفاظ کی مدد',
       'Kelime yardımı');
+  // Phase 27: official Jobsuche fallback when the BA search fails, so
+  // the user is never stuck with a dead end.
+  static String officialJobsuche(String lang) => _s(
+      lang,
+      'Open the official Jobsuche',
+      'Offizielle Jobsuche öffnen',
+      'رسمي د کار لټون پرانیزئ',
+      'جستجوی رسمی کار را باز کنید',
+      'افتح بحث الوظائف الرسمي',
+      'سرکاری ملازمت تلاش کھولیں',
+      'Resmi iş aramayı açın');
 }

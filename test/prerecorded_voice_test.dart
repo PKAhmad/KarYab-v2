@@ -59,11 +59,11 @@ void main() {
       });
     });
 
-    test('every asset path follows assets/audio/<lang>/<key>.mp3', () {
+    test('every asset path follows assets/audio/<lang>/<key>.m4a', () {
       kPrerecordedVoice.forEach((lang, byText) {
         for (final asset in byText.values) {
           expect(asset, startsWith('audio/$lang/'));
-          expect(asset, endsWith('.mp3'));
+          expect(asset, endsWith('.m4a'));
         }
       });
     });
@@ -73,15 +73,15 @@ void main() {
     test('hits for a known (language, exact text)', () {
       expect(
         prerecordedVoiceAsset('ps', 'ایا تاسو لوستل او لیکل کولی شئ؟'),
-        'audio/ps/question.mp3',
+        'audio/ps/question.m4a',
       );
       expect(
         prerecordedVoiceAsset('fa', 'آیا می‌توانید بخوانید و بنویسید؟'),
-        'audio/fa/question.mp3',
+        'audio/fa/question.m4a',
       );
       expect(
         prerecordedVoiceAsset('ar', 'هل تستطيع القراءة والكتابة؟'),
-        'audio/ar/question.mp3',
+        'audio/ar/question.m4a',
       );
     });
 
@@ -89,15 +89,15 @@ void main() {
         'guides)', () {
       expect(
         prerecordedVoiceAsset('ps', 'دا تڼۍ کیمرې ته اجازه ورکوي'),
-        'audio/ps/ps_permissions_camera.mp3',
+        'audio/ps/ps_permissions_camera.m4a',
       );
       expect(
         prerecordedVoiceAsset('ps', 'تاسو کوم مهارتونه لری؟'),
-        'audio/ps/ps_questionnaire_q8_skills.mp3',
+        'audio/ps/ps_questionnaire_q8_skills.m4a',
       );
       expect(
         prerecordedVoiceAsset('ps', "McDonald's"),
-        'audio/ps/ps_questionnaire_employer_mcdonald_s.mp3',
+        'audio/ps/ps_questionnaire_employer_mcdonald_s.m4a',
       );
       expect(
         prerecordedVoiceAsset(
@@ -105,7 +105,7 @@ void main() {
             'دا لارښودونه تاسو ته رسمي لار ښيي، ګام پر ګام. یو ګام پس له '
             'بله وکړئ، او کله چې یو ګام خلاص کړئ نو نښه یې کړئ. تاسو هر '
             'ګام اورېدلی شئ.'),
-        'audio/ps/ps_guides_intro.mp3',
+        'audio/ps/ps_guides_intro.m4a',
       );
     });
 
@@ -113,19 +113,19 @@ void main() {
         'guides)', () {
       expect(
         prerecordedVoiceAsset('fa', 'این دکمه اجازه دوربین را می‌دهد'),
-        'audio/fa/fa_permissions_camera.mp3',
+        'audio/fa/fa_permissions_camera.m4a',
       );
       expect(
         prerecordedVoiceAsset('fa', 'چه مهارت‌هایی دارید؟'),
-        'audio/fa/fa_questionnaire_q8_skills.mp3',
+        'audio/fa/fa_questionnaire_q8_skills.m4a',
       );
       expect(
         prerecordedVoiceAsset('fa', 'McDonald\'s'),
-        'audio/fa/fa_questionnaire_employer_mcdonald_s.mp3',
+        'audio/fa/fa_questionnaire_employer_mcdonald_s.m4a',
       );
       expect(
         prerecordedVoiceAsset('fa', 'این راهنماها راه رسمی را به شما نشان می‌دهند، گام به گام. یک گام را بعد از دیگری انجام بدهید، و وقتی یک گام تمام شد آن را علامت بزنید. می‌توانید هر گام را بشنوید.'),
-        'audio/fa/fa_guides_intro.mp3',
+        'audio/fa/fa_guides_intro.m4a',
       );
     });
 
@@ -133,11 +133,11 @@ void main() {
         'guides)', () {
       expect(
         prerecordedVoiceAsset('ar', 'هذا الزر يعطي إذن الكاميرا'),
-        'audio/ar/ar_permissions_camera.mp3',
+        'audio/ar/ar_permissions_camera.m4a',
       );
       expect(
         prerecordedVoiceAsset('ar', 'ما هي المهارات التي لديك؟'),
-        'audio/ar/ar_questionnaire_q8_skills.mp3',
+        'audio/ar/ar_questionnaire_q8_skills.m4a',
       );
       expect(
         prerecordedVoiceAsset(
@@ -152,7 +152,7 @@ void main() {
             'باكستان يأخذ الوسطاء حوالي 300 دولار لتسجيل Goethe B1. المكان '
             'غير مضمون، والشهادة المشتراة لا قيمة لها ويمكن أن تسبب لك '
             'مشاكل كبيرة. التسجيل آمن فقط في الصفحات الرسمية.'),
-        'audio/ar/ar_guides_exam_step_register.mp3',
+        'audio/ar/ar_guides_exam_step_register.m4a',
       );
     });
 
@@ -160,15 +160,15 @@ void main() {
         'questionnaire, guides)', () {
       expect(
         prerecordedVoiceAsset('ur', 'کیا آپ پڑھنا اور لکھنا جانتے ہیں؟'),
-        'audio/ur/ur_education_gate_question.mp3',
+        'audio/ur/ur_education_gate_question.m4a',
       );
       expect(
         prerecordedVoiceAsset('ur', 'یہ بٹن کیمرے کی اجازت دیتا ہے'),
-        'audio/ur/ur_permissions_camera.mp3',
+        'audio/ur/ur_permissions_camera.m4a',
       );
       expect(
         prerecordedVoiceAsset('ur', 'آپ کے پاس کون سی مہارتیں ہیں؟'),
-        'audio/ur/ur_questionnaire_q8_skills.mp3',
+        'audio/ur/ur_questionnaire_q8_skills.m4a',
       );
       expect(
         prerecordedVoiceAsset(
@@ -176,7 +176,7 @@ void main() {
             'یہ رہنمائیں آپ کو سرکاری راستہ دکھاتی ہیں، قدم بہ قدم۔ ایک قدم '
             'کے بعد دوسرا کریں، اور جب کوئی قدم مکمل ہو جائے تو اسے نشان زد '
             'کریں۔ آپ ہر قدم سن سکتے ہیں۔'),
-        'audio/ur/ur_guides_intro.mp3',
+        'audio/ur/ur_guides_intro.m4a',
       );
     });
 
@@ -184,30 +184,30 @@ void main() {
         () {
       expect(
         prerecordedVoiceAsset('ar', 'المرفقات'),
-        'audio/ar/p19_letters_step_attachments.mp3',
+        'audio/ar/p19_letters_step_attachments.m4a',
       );
       expect(
         prerecordedVoiceAsset('ar', 'مكتب الأجانب (Ausländerbehörde)'),
-        'audio/ar/p19_letters_office_type_auslaenderbehoerde.mp3',
+        'audio/ar/p19_letters_office_type_auslaenderbehoerde.m4a',
       );
       expect(
         prerecordedVoiceAsset('ar', 'رجوع'),
-        'audio/ar/p19_letters_back.mp3',
+        'audio/ar/p19_letters_back.m4a',
       );
     });
 
     test('hits for Phase 19 Urdu texts (More menu + Official Letters)', () {
       expect(
         prerecordedVoiceAsset('ur', 'اکاؤنٹ'),
-        'audio/ur/p19_more_menu_account.mp3',
+        'audio/ur/p19_more_menu_account.m4a',
       );
       expect(
         prerecordedVoiceAsset('ur', 'سرکاری خطوط'),
-        'audio/ur/p19_letters_title.mp3',
+        'audio/ur/p19_letters_title.m4a',
       );
       expect(
         prerecordedVoiceAsset('ur', 'مرحلہ 1 شروع کریں'),
-        'audio/ur/p19_letters_fallback_go.mp3',
+        'audio/ur/p19_letters_fallback_go.m4a',
       );
     });
 
@@ -233,14 +233,14 @@ void main() {
     test('hits for the part-time availability option (Phase 16 fix)', () {
       expect(
         prerecordedVoiceAsset('ps', 'تایل سایټ یعنی له څلوېښت ساعتونو کم'),
-        'audio/ps/ps_questionnaire_opt_avail_parttime.mp3',
+        'audio/ps/ps_questionnaire_opt_avail_parttime.m4a',
       );
     });
 
     test('hits despite surrounding whitespace (lookup trims)', () {
       expect(
         prerecordedVoiceAsset('ps', '  ایا تاسو لوستل او لیکل کولی شئ؟ \n'),
-        'audio/ps/question.mp3',
+        'audio/ps/question.m4a',
       );
     });
 
