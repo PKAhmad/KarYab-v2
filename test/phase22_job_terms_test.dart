@@ -40,6 +40,15 @@ void main() {
           'Warehouse worker');
     });
 
+    test('Lagerarbeiter alias translates (self-test 2026-12-24)', () {
+      expect(
+          JobTermsDictionary.occupationTranslation(
+              'Lagerarbeiter (m/w/d)', 'ps'),
+          'د ګودام کارکوونکی');
+      expect(JobTermsDictionary.occupationTranslation('Lagerarbeiter', 'en'),
+          'Warehouse worker');
+    });
+
     test('German UI needs no translation', () {
       expect(JobTermsDictionary.occupationTranslation('Lagermitarbeiter', 'de'),
           isNull);

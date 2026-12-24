@@ -1,61 +1,71 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
 
+/// Analytics is optional and must never break the app: if Firebase
+/// failed to initialise, every call here is a silent no-op instead of
+/// throwing [core/no-app] into unawaited futures (self-test
+/// 2026-12-24).
 class AnalyticsService {
-  static final AnalyticsService _instance =
-      AnalyticsService._internal();
+  static final AnalyticsService _instance = AnalyticsService._internal();
   factory AnalyticsService() => _instance;
   AnalyticsService._internal();
 
-  final FirebaseAnalytics _analytics = FirebaseAnalytics.instance;
-
-  Future<void> logScreen(String screenName) async {
-    await _analytics.logScreenView(screenName: screenName);
+  FirebaseAnalytics? get _analytics {
+    try {
+      return FirebaseAnalytics.instance;
+    } catch (_) {
+      return null;
+    }
   }
 
-  Future<void> logLanguageSelected(String language) async {
-    await _analytics.logEvent(
-      name: 'language_selected',
-      parameters: {'language': language},
-    );
+  Future<void> _guard(Future<void> Function(FirebaseAnalytics a) fn) async {
+    final analytics = _analytics;
+    if (analytics == null) return;
+    try {
+      await fn(analytics);
+    } catch (_) {}
   }
 
-  Future<void> logEducationLevel(bool educated) async {
-    await _analytics.logEvent(
-      name: 'education_level',
-      parameters: {'educated': educated.toString()},
-    );
-  }
+  Future<void> logScreen(String screenName) =>
+      _guard((a) => a.logScreenView(screenName: screenName));
 
-  Future<void> logCVCreated() async {
-    await _analytics.logEvent(name: 'cv_created');
-  }
+  Future<void> logLanguageSelected(String language) => _guard(
+        (a) => a.logEvent(
+          name: 'language_selected',
+          parameters: {'language': language},
+        ),
+      );
 
-  Future<void> logCVDownloaded() async {
-    await _analytics.logEvent(name: 'cv_downloaded');
-  }
+  Future<void> logEducationLevel(bool educated) => _guard(
+        (a) => a.logEvent(
+          name: 'education_level',
+          parameters: {'educated': educated.toString()},
+        ),
+      );
 
-  Future<void> logJobSearch(String city, String category) async {
-    await _analytics.logEvent(
-      name: 'job_search',
-      parameters: {
-        'city': city,
-        'category': category,
-      },
-    );
-  }
+  Future<void> logCVCreated() => _guard((a) => a.logEvent(name: 'cv_created'));
 
-  Future<void> logJobApply(String method) async {
-    await _analytics.logEvent(
-      name: 'job_apply',
-      parameters: {'method': method},
-    );
-  }
+  Future<void> logCVDownloaded() =>
+      _guard((a) => a.logEvent(name: 'cv_downloaded'));
 
-  Future<void> logCoverLetterDownloaded() async {
-    await _analytics.logEvent(name: 'cover_letter_downloaded');
-  }
+  Future<void> logJobSearch(String city, String category) => _guard(
+        (a) => a.logEvent(
+          name: 'job_search',
+          parameters: {
+            'city': city,
+            'category': category,
+          },
+        ),
+      );
 
-  Future<void> logAppOpen() async {
-    await _analytics.logAppOpen();
-  }
+  Future<void> logJobApply(String method) => _guard(
+        (a) => a.logEvent(
+          name: 'job_apply',
+          parameters: {'method': method},
+        ),
+      );
+
+  Future<void> logCoverLetterDownloaded() =>
+      _guard((a) => a.logEvent(name: 'cover_letter_downloaded'));
+
+  Future<void> logAppOpen() => _guard((a) => a.logAppOpen());
 }

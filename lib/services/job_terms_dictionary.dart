@@ -75,6 +75,7 @@ class JobTermsDictionary {
 
   static const List<JobTermEntry> occupations = [
     JobTermEntry('Lagermitarbeiter',
+        aliases: ['Lagerarbeiter'],
         en: 'Warehouse worker',
         ps: 'د ګودام کارکوونکی',
         fa: 'کارگر انبار',
