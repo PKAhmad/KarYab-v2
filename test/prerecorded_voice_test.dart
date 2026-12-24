@@ -20,19 +20,21 @@ void main() {
       // +234 Urdu clips (workspace/karyab/voice/full/ur-list.json).
       // Phase 19: +62 Arabic and +69 Urdu clips (More menu + Official
       // Letters, workspace/karyab/voice/phase19/missing-*.json).
-      expect(kPrerecordedVoice['ps']!.length, 235,
-          reason: 'ps should have 11 pilot + 224 full-pack clips');
-      expect(kPrerecordedVoice['fa']!.length, 232,
-          reason: 'fa should have 11 pilot + 221 full-pack clips');
-      expect(kPrerecordedVoice['ar']!.length, 297,
-          reason: 'ar should have 235 + 62 Phase 19 clips');
-      expect(kPrerecordedVoice['ur']!.length, 303,
-          reason: 'ur should have 234 + 69 Phase 19 clips');
+      // Phase 29: +89 Pashto, +89 Persian, +27 Arabic, +20 Urdu
+      // clips (workspace/karyab/voice/cliprun-2026-12-24/*-list.json).
+      expect(kPrerecordedVoice['ps']!.length, 324,
+          reason: 'ps should have 235 + 89 Phase 29 clips');
+      expect(kPrerecordedVoice['fa']!.length, 321,
+          reason: 'fa should have 232 + 89 Phase 29 clips');
+      expect(kPrerecordedVoice['ar']!.length, 324,
+          reason: 'ar should have 297 + 27 Phase 29 clips');
+      expect(kPrerecordedVoice['ur']!.length, 323,
+          reason: 'ur should have 303 + 20 Phase 29 clips');
       var total = 0;
       kPrerecordedVoice.forEach((lang, byText) {
         total += byText.length;
       });
-      expect(total, 1067);
+      expect(total, 1292);
     });
 
     test('every entry has its asset file present and larger than 1 KB', () {
@@ -211,23 +213,38 @@ void main() {
       );
     });
 
-    test('misses for the 7 Arabic Phase 19 texts without a clip '
-        '(n1-n6 lost downloads, n36 blocked by the ElevenLabs filter)',
-        () {
-      // These stay on the live Azure fallback until the clips are
-      // generated; see PHASE19-CLIPS-REPORT.md.
-      const unwired = <String>[
-        'حساب', // n1 more_menu_account
-        'رسائلي', // n2 more_menu_my_cover_letters
-        'إرسال الملاحظات', // n3 more_menu_send_feedback
-        'رسائل رسمية', // n4 letters_title
-        'مكتب', // n5 letters_step_office
-        'الغرض', // n6 letters_step_purpose
-        'سأدخله بنفسي', // n36 letters_enter_manually
-      ];
-      for (final text in unwired) {
-        expect(prerecordedVoiceAsset('ar', text), isNull, reason: text);
-      }
+    test('hits for Phase 29 texts (all four languages, incl. the 7 '
+        'Arabic texts that had no clip before)', () {
+      // Pashto + Persian Official Letters (silent before Phase 29).
+      expect(
+        prerecordedVoiceAsset('ps', 'رسمي لیکونه'),
+        'audio/ps/p29_letters_title.m4a',
+      );
+      expect(
+        prerecordedVoiceAsset('fa', 'نامه‌های رسمی'),
+        'audio/fa/p29_letters_title.m4a',
+      );
+      expect(
+        prerecordedVoiceAsset('fa', 'سطح زبان آلمانی شما (اختیاری)'),
+        'audio/fa/p29_letters_german_level.m4a',
+      );
+      // The 7 Arabic texts missing since Phase 19.
+      const arabic = <String, String>{
+        'حساب': 'audio/ar/p29_more_menu_account.m4a',
+        'رسائلي': 'audio/ar/p29_more_menu_my_cover_letters.m4a',
+        'إرسال الملاحظات': 'audio/ar/p29_more_menu_send_feedback.m4a',
+        'رسائل رسمية': 'audio/ar/p29_letters_title.m4a',
+        'مكتب': 'audio/ar/p29_letters_step_office.m4a',
+        'الغرض': 'audio/ar/p29_letters_step_purpose.m4a',
+        'سأدخله بنفسي': 'audio/ar/p29_letters_enter_manually.m4a',
+      };
+      arabic.forEach((text, asset) {
+        expect(prerecordedVoiceAsset('ar', text), asset, reason: text);
+      });
+      expect(
+        prerecordedVoiceAsset('ur', 'ترتیبات'),
+        'audio/ur/p29_p26_home_settings.m4a',
+      );
     });
 
     test('hits for the part-time availability option (Phase 16 fix)', () {

@@ -284,7 +284,11 @@ void main() {
         }
         // English is both the native and English name on its card.
         expect(find.text('English'), findsNWidgets(2));
-        expect(find.text('غږ'), findsNWidgets(4));
+        // Phase 28: each voice card's badge is in its own language.
+        expect(find.text('غږ'), findsOneWidget);
+        expect(find.text('صدا'), findsOneWidget);
+        expect(find.text('صوت'), findsOneWidget);
+        expect(find.text('آواز'), findsOneWidget);
       });
     }
 

@@ -100,18 +100,19 @@ void main() {
   });
 
   group('Defect 2: Official Letters voice wiring vs missing clips', () {
-    test('Pashto/Dari letter texts have no clips yet (clip run owed), '
-        'Arabic/Urdu do', () {
-      // The speak() wiring is identical for all languages; ps/fa are
+    test('Pashto/Dari/Arabic/Urdu letter texts all have clips '
+        '(Phase 29 clip run)', () {
+      // The speak() wiring is identical for all languages; ps/fa were
       // silent only because the Phase 19 clips were never generated
       // and fixed texts are clip-or-silence (Phase 27 fencing).
+      // Phase 29 generated and wired all 225 missing clips.
       expect(
         prerecordedVoiceAsset('ps', OfficialLetterStrings.title('ps')),
-        isNull,
+        isNotNull,
       );
       expect(
         prerecordedVoiceAsset('fa', OfficialLetterStrings.title('fa')),
-        isNull,
+        isNotNull,
       );
       expect(
         prerecordedVoiceAsset('ar', OfficialLetterStrings.attachmentsTitle('ar')),

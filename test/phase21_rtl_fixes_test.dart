@@ -88,7 +88,11 @@ void main() {
           findsOneWidget,
         );
         // Four voice languages carry the badge.
-        expect(find.text('غږ'), findsNWidgets(4));
+        // Phase 28: each voice card's badge is in its own language.
+        expect(find.text('غږ'), findsOneWidget);
+        expect(find.text('صدا'), findsOneWidget);
+        expect(find.text('صوت'), findsOneWidget);
+        expect(find.text('آواز'), findsOneWidget);
       });
     }
 
