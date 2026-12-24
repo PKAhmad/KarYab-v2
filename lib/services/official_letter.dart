@@ -307,7 +307,8 @@ List<String> _personBlock(OfficialLetterData d) => [
   'Zu meiner Person:',
   'Name: ${d.senderName}',
   if (d.dateOfBirth.isNotEmpty) 'Geburtsdatum: ${d.dateOfBirth}',
-  if (d.nationality.isNotEmpty) 'Staatsangehörigkeit: ${d.nationality}',
+  if (d.nationality.trim().isNotEmpty)
+    'Staatsangehörigkeit: ${germanNationality(d.nationality)}',
   'Anschrift: ${d.senderStreet}, ${d.senderCity}',
   if (d.phone.isNotEmpty) 'Telefon: ${d.phone}',
   if (d.email.isNotEmpty) 'E-Mail: ${d.email}',
@@ -339,11 +340,11 @@ List<String> _thanksLines(OfficialLetterData d) {
 }
 
 /// The sentence with which appointment letters accept any slot the
-/// office proposes.
-const String _terminFlexLine =
+/// office proposes. Phase 26: the email channel is only offered
+/// when the user actually gave an email address.
+String _terminFlexLine(OfficialLetterData d) =>
     'Ich richte mich gern nach einem Termin, den Sie mir vorschlagen. '
-    'Gern können Sie mir den Termin auch per E-Mail oder per Post '
-    'mitteilen.';
+    '${d.email.isNotEmpty ? 'Gern können Sie mir den Termin auch per E-Mail oder per Post mitteilen.' : 'Gern können Sie mir den Termin auch per Post mitteilen.'}';
 
 String _assemble(OfficialLetterData d, List<String> body) {
   final lines = <String>[
@@ -434,7 +435,7 @@ String _buildPermitExtension(OfficialLetterData d) {
     '',
     ..._personBlock(d),
     '',
-    _terminFlexLine,
+    _terminFlexLine(d),
     '',
     ..._thanksLines(d),
   ]);
@@ -448,7 +449,7 @@ String _buildAppointmentGeneral(OfficialLetterData d) {
     '',
     ..._personBlock(d),
     '',
-    _terminFlexLine,
+    _terminFlexLine(d),
     '',
     ..._thanksLines(d),
   ]);
@@ -470,7 +471,7 @@ String _buildAppointmentRegistration(OfficialLetterData d) {
     '',
     ..._personBlock(d),
     '',
-    _terminFlexLine,
+    _terminFlexLine(d),
     '',
     ..._thanksLines(d),
   ]);
@@ -488,7 +489,7 @@ String _buildAppointmentJob(OfficialLetterData d) {
     '',
     ..._personBlock(d),
     '',
-    _terminFlexLine,
+    _terminFlexLine(d),
     '',
     ..._thanksLines(d),
   ]);

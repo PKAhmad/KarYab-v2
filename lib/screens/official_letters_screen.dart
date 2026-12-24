@@ -1026,19 +1026,26 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
                   style: TextStyle(
                     fontFamily: karyabFontFamily(lang),
                     fontSize: 13.5,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w700,
                     color: _officeType == type ? Colors.white : KColors.navy,
                   ),
                 ),
                 selected: _officeType == type,
-                selectedColor: KColors.green,
-                backgroundColor: Colors.white.withValues(
-                  alpha: KColors.glassFillAlpha,
-                ),
+                // Phase 26 (P1): unselected offices must not look
+                // disabled (the suggestion felt compulsory), and
+                // white text on the bright brand green had weak
+                // contrast. Selected = deep green + checkmark;
+                // unselected = near-solid white glass, navy text,
+                // visible navy border. Glass identity kept.
+                showCheckmark: true,
+                checkmarkColor: Colors.white,
+                selectedColor: KColors.greenDark,
+                backgroundColor: Colors.white.withValues(alpha: 0.85),
                 side: BorderSide(
                   color: _officeType == type
-                      ? KColors.green
-                      : KColors.borderSoft,
+                      ? KColors.greenDark
+                      : KColors.navy.withValues(alpha: 0.45),
+                  width: _officeType == type ? 1.6 : 1.2,
                 ),
                 onSelected: (_) {
                   setState(() {
@@ -1842,18 +1849,26 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
         ],
         Expanded(
           flex: _step > 0 ? 3 : 1,
-          child: KPrimaryCta(
-            icon: Icons.arrow_forward_rounded,
-            label: OfficialLetterStrings.continueLabel(lang),
-            isRtl: _isRtl,
-            isSelected: false,
-            onTap: () {
-              // Phase 19: Continue speaks its label in voice mode;
-              // if the step gate fails, _next speaks the gate error
-              // instead, which supersedes it.
-              _speakOnTap(OfficialLetterStrings.continueLabel(lang));
-              _next();
-            },
+          // Phase 26 (P1): honest visual state. While the step gate
+          // is unmet (e.g. no purpose chosen) Continue looks blocked
+          // instead of fully active. It stays tappable on purpose:
+          // tapping explains what is missing (inline gate error,
+          // spoken in voice mode) instead of doing nothing silently.
+          child: Opacity(
+            opacity: _gateStillFailing ? 0.45 : 1,
+            child: KPrimaryCta(
+              icon: Icons.arrow_forward_rounded,
+              label: OfficialLetterStrings.continueLabel(lang),
+              isRtl: _isRtl,
+              isSelected: false,
+              onTap: () {
+                // Phase 19: Continue speaks its label in voice mode;
+                // if the step gate fails, _next speaks the gate error
+                // instead, which supersedes it.
+                _speakOnTap(OfficialLetterStrings.continueLabel(lang));
+                _next();
+              },
+            ),
           ),
         ),
       ],

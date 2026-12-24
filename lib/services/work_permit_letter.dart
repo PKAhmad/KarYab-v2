@@ -85,6 +85,32 @@ String workPermitSubject(WorkPermitData d) => d.isAusbildung
     ? 'Antrag auf Erlaubnis zur Aufnahme einer Ausbildung'
     : 'Antrag auf Erlaubnis zur Aufnahme einer Beschäftigung';
 
+/// German nationality adjective for the profile's country value.
+/// The country picker stores the English country name ("Afghanistan"),
+/// which read as "Staatsangehörigkeit: Afghanistan" in the letter.
+/// Known countries map to the adjective; anything else (free text the
+/// user typed) is used verbatim; empty stays empty so the line omits.
+String germanNationality(String country) {
+  const map = {
+    'afghanistan': 'afghanisch',
+    'pakistan': 'pakistanisch',
+    'iran': 'iranisch',
+    'iraq': 'irakisch',
+    'irak': 'irakisch',
+    'syria': 'syrisch',
+    'syrien': 'syrisch',
+    'somalia': 'somalisch',
+    'eritrea': 'eritreisch',
+    'turkey': 'türkisch',
+    'türkei': 'türkisch',
+    'ukraine': 'ukrainisch',
+    'germany': 'deutsch',
+    'deutschland': 'deutsch',
+  };
+  final t = country.trim();
+  return map[t.toLowerCase()] ?? t;
+}
+
 /// The full German letter text (subject line included after the address
 /// blocks, as in a normal Geschäftsbrief). Also used verbatim as the
 /// email body, so it stays plain text.
@@ -112,7 +138,8 @@ String buildWorkPermitLetter(WorkPermitData d) {
     'Zu meiner Person:',
     'Name: ${d.senderName}',
     if (d.dateOfBirth.isNotEmpty) 'Geburtsdatum: ${d.dateOfBirth}',
-    'Staatsangehörigkeit: ${d.nationality}',
+    if (d.nationality.trim().isNotEmpty)
+      'Staatsangehörigkeit: ${germanNationality(d.nationality)}',
     'Anschrift: ${d.senderStreet}, ${d.senderCity}',
     if (d.phone.isNotEmpty) 'Telefon: ${d.phone}',
     if (d.email.isNotEmpty) 'E-Mail: ${d.email}',
@@ -138,9 +165,21 @@ String buildWorkPermitLetter(WorkPermitData d) {
         'brauchen, zum Beispiel den Arbeitsvertrag oder die '
         'Stellenbeschreibung.',
     '',
-    'Ich danke Ihnen für Ihre Zeit und Ihre Unterstützung. Für '
-        'Rückfragen erreichen Sie mich gern unter der oben genannten '
-        'Telefonnummer oder per E-Mail.',
+    // Phase 26: only offer contact channels the user actually gave.
+    if (d.phone.isNotEmpty && d.email.isNotEmpty)
+      'Ich danke Ihnen für Ihre Zeit und Ihre Unterstützung. Für '
+          'Rückfragen erreichen Sie mich gern unter der oben genannten '
+          'Telefonnummer oder per E-Mail.'
+    else if (d.phone.isNotEmpty)
+      'Ich danke Ihnen für Ihre Zeit und Ihre Unterstützung. Für '
+          'Rückfragen erreichen Sie mich gern unter der oben genannten '
+          'Telefonnummer.'
+    else if (d.email.isNotEmpty)
+      'Ich danke Ihnen für Ihre Zeit und Ihre Unterstützung. Für '
+          'Rückfragen erreichen Sie mich gern unter der oben genannten '
+          'E-Mail-Adresse.'
+    else
+      'Ich danke Ihnen für Ihre Zeit und Ihre Unterstützung.',
     '',
     'Mit freundlichen Grüßen',
     d.senderName,

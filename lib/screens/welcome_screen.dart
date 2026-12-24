@@ -248,6 +248,27 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF7FAFF),
+      // Phase 26 (P0): Continue is always visible in a sticky bottom
+      // bar. Before, it sat at the end of the scroll column below
+      // the fold, so a low-literacy user could pick a language and
+      // not see how to proceed.
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+          child: Center(
+            heightFactor: 1,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 430),
+              child: _ContinueButton(
+                label: _continueLabel,
+                rtl: _selected.nativeIsRtl,
+                onTap: _onContinue,
+              ),
+            ),
+          ),
+        ),
+      ),
       body: Stack(
         children: [
           const KBackgroundGlow(),
@@ -263,7 +284,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                       child: Column(
                         children: [
                           const SizedBox(height: 8),
-                          const _HeroGlassCard(),
+                          // Phase 26: hero text follows the selected
+                          // language immediately, like the heading.
+                          _HeroGlassCard(lang: _langCode),
                           const SizedBox(height: 14),
                           // Phase 24: heading follows the selected
                           // language immediately.
@@ -284,13 +307,18 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                             ),
                           ),
                           const SizedBox(height: 6),
-                          const Text(
-                            'Pashto, Dari, Arabic, Urdu, Turkish, English & German',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: Color(0xFF65738A),
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500,
+                          Directionality(
+                            textDirection: _selected.nativeIsRtl
+                                ? TextDirection.rtl
+                                : TextDirection.ltr,
+                            child: Text(
+                              _WelcomeStrings.languagesLine(_langCode),
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                color: Color(0xFF65738A),
+                                fontSize: 14,
+                                fontWeight: FontWeight.w500,
+                              ),
                             ),
                           ),
                           const SizedBox(height: 10),
@@ -315,6 +343,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                                         option: option,
                                         selected:
                                             selectedLanguage == option.id,
+                                        voiceBadgeLabel:
+                                            _WelcomeStrings.voiceBadge(
+                                                _langCode),
                                         onTap: () => setState(
                                             () => selectedLanguage = option.id),
                                       ),
@@ -343,7 +374,10 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                             ),
                           ],
                           const SizedBox(height: 10),
-                          const _InfoBox(),
+                          _InfoBox(
+                            text: _WelcomeStrings.infoBox(_langCode),
+                            rtl: _selected.nativeIsRtl,
+                          ),
                           // Phase 25: onboarding trust note, shown
                           // once, in the selected language.
                           if (!_trustNoteSeen) ...[
@@ -379,31 +413,34 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                               ),
                             ),
                           ],
-                          const SizedBox(height: 10),
-                          _ContinueButton(
-                            label: _continueLabel,
-                            rtl: _selected.nativeIsRtl,
-                            onTap: _onContinue,
-                          ),
-                          const SizedBox(height: 8),
+                          const SizedBox(height: 14),
                           const _PageDots(),
                           const SizedBox(height: 12),
-                          RichText(
-                            textAlign: TextAlign.center,
-                            text: const TextSpan(
-                              style: TextStyle(
-                                color: navy,
-                                fontSize: 11,
-                                fontWeight: FontWeight.w500,
-                                letterSpacing: -0.1,
-                              ),
-                              children: [
-                                TextSpan(text: 'Your Job. Your CV. '),
-                                TextSpan(
-                                  text: 'Your Future.',
-                                  style: TextStyle(color: green),
+                          Directionality(
+                            textDirection: _selected.nativeIsRtl
+                                ? TextDirection.rtl
+                                : TextDirection.ltr,
+                            child: RichText(
+                              textAlign: TextAlign.center,
+                              text: TextSpan(
+                                style: const TextStyle(
+                                  color: navy,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w500,
+                                  letterSpacing: -0.1,
                                 ),
-                              ],
+                                children: [
+                                  TextSpan(
+                                    text: _WelcomeStrings.taglineStart(
+                                        _langCode),
+                                  ),
+                                  TextSpan(
+                                    text: _WelcomeStrings.taglineEnd(
+                                        _langCode),
+                                    style: const TextStyle(color: green),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ],
@@ -426,22 +463,28 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 class _HeroGlassCard extends StatelessWidget {
   static const Color navy = Color(0xFF091733);
 
-  const _HeroGlassCard();
+  /// Phase 26: selected UI language; hero text localises on selection.
+  final String lang;
+
+  const _HeroGlassCard({required this.lang});
+
+  bool get _rtl =>
+      lang == 'ps' || lang == 'fa' || lang == 'ar' || lang == 'ur';
 
   @override
   Widget build(BuildContext context) {
-    return const Stack(
+    return Stack(
       clipBehavior: Clip.none,
       alignment: Alignment.topCenter,
       children: [
         KGlassSurface(
           borderRadius: 36,
-          padding: EdgeInsets.fromLTRB(14, 50, 14, 14),
+          padding: const EdgeInsets.fromLTRB(14, 50, 14, 14),
           child: Column(
             children: [
-              _KarYabWordMark(),
-              SizedBox(height: 5),
-              Directionality(
+              const _KarYabWordMark(),
+              const SizedBox(height: 5),
+              const Directionality(
                 textDirection: TextDirection.rtl,
                 child: Text(
                   'کاریاب',
@@ -453,24 +496,28 @@ class _HeroGlassCard extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(height: 8),
-              _HeroDivider(),
-              SizedBox(height: 8),
-              Text(
-                'Find jobs and build your German CV',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: navy,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w500,
+              const SizedBox(height: 8),
+              const _HeroDivider(),
+              const SizedBox(height: 8),
+              Directionality(
+                textDirection:
+                    _rtl ? TextDirection.rtl : TextDirection.ltr,
+                child: Text(
+                  _WelcomeStrings.heroSubtitle(lang),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: navy,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ),
-              SizedBox(height: 12),
-              _HeroFeatures(),
+              const SizedBox(height: 12),
+              _HeroFeatures(lang: lang),
             ],
           ),
         ),
-        Positioned(
+        const Positioned(
           top: -22,
           child: _LogoTile(),
         ),
@@ -598,26 +645,40 @@ class _HeroDivider extends StatelessWidget {
 }
 
 class _HeroFeatures extends StatelessWidget {
-  const _HeroFeatures();
+  final String lang;
+
+  const _HeroFeatures({required this.lang});
 
   @override
   Widget build(BuildContext context) {
     // Phase 21: Expanded + scale-down labels so the row cannot overflow
     // on narrow phones or large text scales.
-    return const Row(
-      children: [
-        Expanded(
-          child: _HeroFeature(icon: Icons.work_rounded, label: 'Job Finder'),
-        ),
-        Expanded(
-          child:
-              _HeroFeature(icon: Icons.article_rounded, label: 'CV Generator'),
-        ),
-        Expanded(
-          child: _HeroFeature(
-              icon: Icons.volume_up_rounded, label: 'Voice Support'),
-        ),
-      ],
+    // Phase 26: labels follow the selected language.
+    final rtl = lang == 'ps' || lang == 'fa' || lang == 'ar' || lang == 'ur';
+    return Directionality(
+      textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+      child: Row(
+        children: [
+          Expanded(
+            child: _HeroFeature(
+              icon: Icons.work_rounded,
+              label: _WelcomeStrings.jobFinder(lang),
+            ),
+          ),
+          Expanded(
+            child: _HeroFeature(
+              icon: Icons.article_rounded,
+              label: _WelcomeStrings.cvGenerator(lang),
+            ),
+          ),
+          Expanded(
+            child: _HeroFeature(
+              icon: Icons.volume_up_rounded,
+              label: _WelcomeStrings.voiceSupport(lang),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -668,11 +729,16 @@ class _LanguageCard extends StatelessWidget {
 
   final LanguageOption option;
   final bool selected;
+
+  /// Phase 26: Voice badge wording in the currently selected UI
+  /// language (it stayed English before, even in Pashto).
+  final String voiceBadgeLabel;
   final VoidCallback onTap;
 
   const _LanguageCard({
     required this.option,
     required this.selected,
+    required this.voiceBadgeLabel,
     required this.onTap,
   });
 
@@ -750,7 +816,9 @@ class _LanguageCard extends StatelessWidget {
                           ),
                           if (option.hasVoice) ...[
                             const SizedBox(width: 6),
-                            const Flexible(child: _VoiceBadge()),
+                            Flexible(
+                              child: _VoiceBadge(label: voiceBadgeLabel),
+                            ),
                           ],
                         ],
                       ),
@@ -777,7 +845,9 @@ class _LanguageCard extends StatelessWidget {
 class _VoiceBadge extends StatelessWidget {
   static const Color green = Color(0xFF169C1F);
 
-  const _VoiceBadge();
+  final String label;
+
+  const _VoiceBadge({required this.label});
 
   @override
   Widget build(BuildContext context) {
@@ -787,17 +857,17 @@ class _VoiceBadge extends StatelessWidget {
         color: const Color(0xFFEFFFF0),
         borderRadius: BorderRadius.circular(20),
       ),
-      child: const FittedBox(
+      child: FittedBox(
         fit: BoxFit.scaleDown,
         alignment: Alignment.centerLeft,
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.graphic_eq_rounded, color: green, size: 12),
-            SizedBox(width: 3),
+            const Icon(Icons.graphic_eq_rounded, color: green, size: 12),
+            const SizedBox(width: 3),
             Text(
-              'Voice',
-              style: TextStyle(
+              label,
+              style: const TextStyle(
                 color: green,
                 fontSize: 10.5,
                 fontWeight: FontWeight.w800,
@@ -872,33 +942,40 @@ class _VoiceGuidanceRow extends StatelessWidget {
 class _InfoBox extends StatelessWidget {
   static const Color navy = Color(0xFF091733);
 
-  const _InfoBox();
+  final String text;
+  final bool rtl;
+
+  const _InfoBox({required this.text, required this.rtl});
 
   @override
   Widget build(BuildContext context) {
-    return const KGlassSurface(
+    return KGlassSurface(
       borderRadius: 20,
-      padding: EdgeInsets.fromLTRB(10, 8, 8, 8),
-      child: Row(
-        children: [
-          CircleAvatar(
-            radius: 18,
-            backgroundColor: Color(0xFFEAFBE9),
-            child: Icon(Icons.groups_rounded, color: Color(0xFF147C20), size: 20),
-          ),
-          SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              'Find jobs & build a German CV, fast, free, and in your language.',
-              style: TextStyle(
-                color: navy,
-                fontSize: 11,
-                height: 1.34,
-                fontWeight: FontWeight.w500,
+      padding: const EdgeInsets.fromLTRB(10, 8, 8, 8),
+      child: Directionality(
+        textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+        child: Row(
+          children: [
+            const CircleAvatar(
+              radius: 18,
+              backgroundColor: Color(0xFFEAFBE9),
+              child:
+                  Icon(Icons.groups_rounded, color: Color(0xFF147C20), size: 20),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                text,
+                style: const TextStyle(
+                  color: navy,
+                  fontSize: 11,
+                  height: 1.34,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -1013,3 +1090,139 @@ class _PageDots extends StatelessWidget {
 }
 
 
+
+/// Phase 26: welcome promo/instructional strings in all 7 UI
+/// languages. Before, the hero, feature labels, Voice badges, info
+/// box and tagline stayed English after selecting Pashto/Dari/etc.
+/// The language cards keep their English secondary name on purpose:
+/// it identifies each language before the user can read the UI.
+class _WelcomeStrings {
+  const _WelcomeStrings._();
+
+  static String _s(
+    String lang, {
+    required String en,
+    required String de,
+    required String ps,
+    required String fa,
+    required String ar,
+    required String ur,
+    required String tr,
+  }) {
+    switch (lang) {
+      case 'de':
+        return de;
+      case 'ps':
+        return ps;
+      case 'fa':
+        return fa;
+      case 'ar':
+        return ar;
+      case 'ur':
+        return ur;
+      case 'tr':
+        return tr;
+      default:
+        return en;
+    }
+  }
+
+  static String heroSubtitle(String lang) => _s(
+        lang,
+        en: 'Find jobs and build your German CV',
+        de: 'Jobs finden und Ihren deutschen Lebenslauf erstellen',
+        ps: 'کارونه ومومئ او خپل الماني CV جوړ کړئ',
+        fa: 'کار پیدا کنید و CV آلمانی خود را بسازید',
+        ar: 'ابحث عن عمل وأنشئ سيرتك الذاتية الألمانية',
+        ur: 'ملازمتیں تلاش کریں اور اپنا جرمن CV بنائیں',
+        tr: 'İş bulun ve Almanca CV oluşturun',
+      );
+
+  static String jobFinder(String lang) => _s(
+        lang,
+        en: 'Job Finder',
+        de: 'Jobsuche',
+        ps: 'د کار موندونکی',
+        fa: 'جستجوی کار',
+        ar: 'البحث عن عمل',
+        ur: 'ملازمت تلاش',
+        tr: 'İş Bulma',
+      );
+
+  static String cvGenerator(String lang) => _s(
+        lang,
+        en: 'CV Generator',
+        de: 'Lebenslauf',
+        ps: 'CV جوړونکی',
+        fa: 'سازنده CV',
+        ar: 'إنشاء السيرة',
+        ur: 'CV بنائیں',
+        tr: 'CV Oluşturma',
+      );
+
+  static String voiceSupport(String lang) => _s(
+        lang,
+        en: 'Voice Support',
+        de: 'Sprachhilfe',
+        ps: 'غږیز ملاتړ',
+        fa: 'پشتیبانی صوتی',
+        ar: 'الدعم الصوتي',
+        ur: 'آواز کی مدد',
+        tr: 'Sesli Destek',
+      );
+
+  static String voiceBadge(String lang) => _s(
+        lang,
+        en: 'Voice',
+        de: 'Sprache',
+        ps: 'غږ',
+        fa: 'صدا',
+        ar: 'صوت',
+        ur: 'آواز',
+        tr: 'Ses',
+      );
+
+  static String languagesLine(String lang) => _s(
+        lang,
+        en: 'Pashto, Dari, Arabic, Urdu, Turkish, English & German',
+        de: 'Paschtu, Dari, Arabisch, Urdu, Türkisch, Englisch und Deutsch',
+        ps: 'پښتو، دري، عربي، اردو، ترکي، انګلیسي او جرمني',
+        fa: 'پشتو، دری، عربی، اردو، ترکی، انگلیسی و آلمانی',
+        ar: 'البشتو، الداري، العربية، الأردية، التركية، الإنجليزية والألمانية',
+        ur: 'پشتو، دری، عربی، اردو، ترکی، انگریزی اور جرمن',
+        tr: 'Peştuca, Darice, Arapça, Urduca, Türkçe, İngilizce ve Almanca',
+      );
+
+  static String infoBox(String lang) => _s(
+        lang,
+        en: 'Find jobs & build a German CV, fast, free, and in your language.',
+        de: 'Jobs finden und einen deutschen Lebenslauf erstellen, schnell, kostenlos und in Ihrer Sprache.',
+        ps: 'کارونه ومومئ او الماني CV جوړ کړئ، ژر، وړیا او په خپله ژبه.',
+        fa: 'کار پیدا کنید و CV آلمانی بسازید، سریع، رایگان و به زبان خودتان.',
+        ar: 'ابحث عن عمل وأنشئ سيرة ذاتية ألمانية، بسرعة ومجانا وبلغتك.',
+        ur: 'ملازمتیں تلاش کریں اور جرمن CV بنائیں، جلدی، مفت اور اپنی زبان میں۔',
+        tr: 'İş bulun ve Almanca CV oluşturun, hızlı, ücretsiz ve kendi dilinizde.',
+      );
+
+  static String taglineStart(String lang) => _s(
+        lang,
+        en: 'Your Job. Your CV. ',
+        de: 'Ihr Job. Ihr Lebenslauf. ',
+        ps: 'ستاسو کار. ستاسو CV. ',
+        fa: 'کار شما. CV شما. ',
+        ar: 'عملك. سيرتك الذاتية. ',
+        ur: 'آپ کی ملازمت۔ آپ کا CV۔ ',
+        tr: 'İşiniz. CV\'niz. ',
+      );
+
+  static String taglineEnd(String lang) => _s(
+        lang,
+        en: 'Your Future.',
+        de: 'Ihre Zukunft.',
+        ps: 'ستاسو راتلونکی.',
+        fa: 'آینده شما.',
+        ar: 'مستقبلك.',
+        ur: 'آپ کا مستقبل۔',
+        tr: 'Geleceğiniz.',
+      );
+}

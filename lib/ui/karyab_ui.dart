@@ -595,11 +595,15 @@ class KPrimaryCta extends StatelessWidget {
                     ),
                   // Forward chevron: flips by itself inside the
                   // Directionality above (matchTextDirection).
-                  const Icon(
-                    Icons.arrow_forward_rounded,
-                    color: KColors.green,
-                    size: 22,
-                  ),
+                  // Phase 26: when the leading icon already IS the
+                  // forward arrow (Continue buttons), the trailing
+                  // chevron made two arrows on one button; show one.
+                  if (icon != Icons.arrow_forward_rounded)
+                    const Icon(
+                      Icons.arrow_forward_rounded,
+                      color: KColors.green,
+                      size: 22,
+                    ),
                 ],
                 ),
               ),

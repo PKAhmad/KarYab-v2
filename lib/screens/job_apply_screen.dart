@@ -154,8 +154,10 @@ class _JobApplyScreenState extends State<JobApplyScreen>
   @override
   void dispose() {
     _highlightController.dispose();
-    TtsService().stop();
+    // Phase 26: unregister before stop(); stop notifies
+    // listeners and setState during dispose asserts.
     TtsService().removeListener(_onSoundChange);
+    TtsService().stop();
     super.dispose();
   }
 

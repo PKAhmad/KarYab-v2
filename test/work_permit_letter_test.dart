@@ -29,7 +29,7 @@ void main() {
           'einer Beschäftigung'));
       expect(letter, contains('Ahmad Ahmadi'));
       expect(letter, contains('Geburtsdatum: 03.04.1995'));
-      expect(letter, contains('Staatsangehörigkeit: Afghanistan'));
+      expect(letter, contains('Staatsangehörigkeit: afghanisch'));
       expect(letter, contains('Anschrift: Musterstraße 12, 10115 Berlin'));
       expect(letter, contains('Ausländerbehörde Berlin'));
       expect(letter, contains('Beispiel GmbH'));

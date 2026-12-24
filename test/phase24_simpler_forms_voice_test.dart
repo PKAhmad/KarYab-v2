@@ -284,7 +284,7 @@ void main() {
         }
         // English is both the native and English name on its card.
         expect(find.text('English'), findsNWidgets(2));
-        expect(find.text('Voice'), findsNWidgets(4));
+        expect(find.text('غږ'), findsNWidgets(4));
       });
     }
 

@@ -84,11 +84,11 @@ void main() {
         expect(find.text('German'), findsOneWidget);
         expect(find.text('Deutsch'), findsOneWidget);
         expect(
-          find.text('Pashto, Dari, Arabic, Urdu, Turkish, English & German'),
+          find.text('پښتو، دري، عربي، اردو، ترکي، انګلیسي او جرمني'),
           findsOneWidget,
         );
         // Four voice languages carry the badge.
-        expect(find.text('Voice'), findsNWidgets(4));
+        expect(find.text('غږ'), findsNWidgets(4));
       });
     }
 
@@ -278,7 +278,7 @@ void main() {
   });
 
   group('Arrows and wizard chrome (Phase 21)', () {
-    testWidgets('KPrimaryCta RTL: both arrows inside RTL Directionality',
+    testWidgets('KPrimaryCta RTL: single arrow inside RTL Directionality',
         (tester) async {
       await tester.pumpWidget(
         MaterialApp(
@@ -294,8 +294,9 @@ void main() {
         ),
       );
       final arrows = find.byIcon(Icons.arrow_forward_rounded);
-      expect(arrows, findsNWidgets(2));
-      for (var i = 0; i < 2; i++) {
+      // Phase 26: one arrow only (the trailing chevron duplicated it).
+      expect(arrows, findsOneWidget);
+      for (var i = 0; i < 1; i++) {
         final directionality = tester.widget<Directionality>(
           find
               .ancestor(of: arrows.at(i), matching: find.byType(Directionality))

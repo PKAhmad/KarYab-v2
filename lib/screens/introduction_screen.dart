@@ -112,8 +112,10 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
 
   @override
   void dispose() {
-    TtsService().stop();
+    // Phase 26: unregister before stop(); stop notifies
+    // listeners and setState during dispose asserts.
     TtsService().removeListener(_onSoundChange);
+    TtsService().stop();
     super.dispose();
   }
 

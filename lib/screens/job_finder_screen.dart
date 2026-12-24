@@ -490,8 +490,10 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
   @override
   void dispose() {
     _hasAutoPlayed = false;
-    TtsService().stop();
+    // Phase 26: unregister before stop(); stop notifies
+    // listeners and setState during dispose asserts.
     TtsService().removeListener(_onSoundChange);
+    TtsService().stop();
     _cityCtrl.dispose();
     _searchCtrl.dispose();
     _cityFocus.dispose();
@@ -853,37 +855,45 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
     }
   }
 
+  // Phase 26 (P1): this button opens the "How would you like to
+  // apply?" preparation screen; it submits nothing. The old label
+  // ("Apply" / غوښتنلیک) implied direct submission, so the label
+  // now says exactly what happens: see the ways to apply.
   String get _applyLabel {
     switch (_lang) {
       case 'ps':
-        return 'غوښتنلیک';
+        return 'د غوښتنلیک لارې وګورئ';
       case 'fa':
-        return 'ثبت نام';
+        return 'مشاهده راه‌های درخواست';
       case 'ar':
-        return 'تقديم الطلب';
+        return 'عرض طرق التقديم';
       case 'ur':
-        return 'درخواست دیں';
+        return 'درخواست کے طریقے دیکھیں';
       case 'tr':
-        return 'Başvurun';
+        return 'Başvuru yollarını görün';
+      case 'de':
+        return 'Bewerbungswege ansehen';
       default:
-        return 'Apply';
+        return 'See how to apply';
     }
   }
 
   String get _searchHint {
     switch (_lang) {
       case 'ps':
-        return 'کار ولټوئ...';
+        return 'دنده ولټوئ، لکه ګودام...';
       case 'fa':
-        return 'جستجوی کار...';
+        return 'جستجوی شغل، مثل انبار...';
       case 'ar':
-        return 'ابحث عن عمل...';
+        return 'ابحث عن مهنة، مثل مستودع...';
       case 'ur':
-        return 'ملازمت تلاش کریں...';
+        return 'پیشہ تلاش کریں، جیسے گودام...';
       case 'tr':
-        return 'İş arayın...';
+        return 'Meslek arayın, örn. depo...';
+      case 'de':
+        return 'Beruf suchen, z. B. Lager...';
       default:
-        return 'Search jobs...';
+        return 'Search occupation, e.g. warehouse...';
     }
   }
 
@@ -1077,10 +1087,12 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
                   _buildHeader(showSpeaker),
                   const SizedBox(height: 8),
                   _buildLocationCard(),
-                  if (!widget.voiceMode) ...[
-                    const SizedBox(height: 10),
-                    _buildSearchBar(isRtl),
-                  ],
+                  // Phase 26 (P1): occupation search is visible in
+                  // voice mode too. Before, voice-mode users could
+                  // only browse by location/category; the search
+                  // field existed but was hidden from them.
+                  const SizedBox(height: 10),
+                  _buildSearchBar(isRtl),
                   const SizedBox(height: 10),
                   _buildFilterDropdownRow(),
                   if (_skillFiltered) ...[
@@ -1545,7 +1557,7 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
     );
   }
 
-  // ── Search bar (educated only) ─────────────────────────────────────────────
+  // ── Search bar (all modes since Phase 26) ─────────────────────────────────────────────
 
   Widget _buildSearchBar(bool isRtl) {
     return Padding(

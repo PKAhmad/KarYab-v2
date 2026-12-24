@@ -798,60 +798,58 @@ class _CvPreviewScreenState extends State<CvPreviewScreen> {
                   ),
                   const SizedBox(width: 10),
                   Expanded(
-                    child: Stack(
-                children: [
-                  SizedBox(
-                    width: double.infinity,
-                    height: 56,
-                    child: KGlassCard(
-                      borderRadius: 22,
-                      onTap: () => _findJobs(lang),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(Icons.search_rounded,
-                              color: _navy, size: 20),
-                          const SizedBox(width: 8),
-                          Flexible(
-                            child: Text(
-                              jobsLabel,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: _navy,
-                                fontSize: 15,
-                                fontWeight: FontWeight.w800,
+                    // Phase 26 (P1): the speaker used to be an overlay
+                    // positioned over the centred search icon + label,
+                    // so the icons overlapped. It now sits inline in
+                    // the row with its own space and tap target.
+                    child: SizedBox(
+                      width: double.infinity,
+                      height: 56,
+                      child: KGlassCard(
+                        borderRadius: 22,
+                        onTap: () => _findJobs(lang),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            if (showSpeaker) ...[
+                              GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onTap: () => TtsService().speak(
+                                  lang == 'ps'
+                                      ? 'نژدی کارونه وګورئ'
+                                      : lang == 'ar'
+                                          ? 'ابحث عن وظائف قريبة'
+                                          : lang == 'ur'
+                                              ? 'قریبی نوکریاں تلاش کریں'
+                                              : 'کارها را پیدا کنید',
+                                  lang,
+                                ),
+                                child: const Padding(
+                                  padding: EdgeInsets.all(6),
+                                  child: Icon(Icons.volume_up_rounded,
+                                      color: _navy, size: 18),
+                                ),
+                              ),
+                              const SizedBox(width: 2),
+                            ],
+                            const Icon(Icons.search_rounded,
+                                color: _navy, size: 20),
+                            const SizedBox(width: 8),
+                            Flexible(
+                              child: Text(
+                                jobsLabel,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: _navy,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w800,
+                                ),
                               ),
                             ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  if (showSpeaker)
-                    PositionedDirectional(
-                      start: 16,
-                      top: 0,
-                      bottom: 0,
-                      child: Center(
-                        child: GestureDetector(
-                          behavior: HitTestBehavior.opaque,
-                          onTap: () => TtsService().speak(
-                            lang == 'ps'
-                                ? 'نژدی کارونه وګورئ'
-                                : lang == 'ar'
-                                    ? 'ابحث عن وظائف قريبة'
-                                    : lang == 'ur'
-                                        ? 'قریبی نوکریاں تلاش کریں'
-                                        : 'کارها را پیدا کنید',
-                            lang,
-                          ),
-                          child: const Icon(Icons.volume_up_rounded,
-                              color: _navy, size: 18),
+                          ],
                         ),
                       ),
-                    ),
-                ],
                     ),
                   ),
                 ],

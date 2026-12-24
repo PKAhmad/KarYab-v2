@@ -1,3 +1,4 @@
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app_database.dart';
@@ -82,7 +83,9 @@ abstract final class KaryabData {
   /// guide progress, app meta) and every SharedPreferences key
   /// except the three pure settings the user needs to keep using
   /// the app in their language: app_language, voice_mode,
-  /// sound_enabled. The user's own files outside the app (e.g. an
+  /// sound_enabled. Phase 26: also deletes the app's temporary
+  /// files (generated letter/CV PDFs live in the temp directory for
+  /// sharing). The user's own files outside the app (e.g. an
   /// uploaded CV PDF in their downloads) are theirs and are not
   /// touched; only the app's reference to them is deleted.
   static Future<void> deleteAllData() async {
@@ -104,6 +107,21 @@ abstract final class KaryabData {
       final value = entry.value;
       if (value is String) await prefs.setString(entry.key, value);
       if (value is bool) await prefs.setBool(entry.key, value);
+    }
+    // Phase 26: generated PDFs for sharing live in the app temp
+    // directory; "delete all" must not leave them behind.
+    try {
+      final tempDir = await getTemporaryDirectory();
+      await for (final entity in tempDir.list()) {
+        try {
+          await entity.delete(recursive: true);
+        } catch (_) {
+          // Best effort per file; one locked file must not stop
+          // the rest of the deletion.
+        }
+      }
+    } catch (_) {
+      // No temp directory available (tests/web): nothing to clear.
     }
   }
 

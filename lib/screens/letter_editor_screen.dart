@@ -1192,18 +1192,40 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
   Widget _formField(String label, TextEditingController ctrl) {
     // Phase 17: persistent label line above the field (same fix as
     // _dialogField above) so the title is visible before tapping.
+    // Phase 26 (P1): in voice mode each field label gets a speaker
+    // control like the other screens, so unfamiliar fields can be
+    // heard instead of only read.
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            label,
-            style: const TextStyle(
-              color: KColors.navy,
-              fontSize: 12.5,
-              fontWeight: FontWeight.w700,
-            ),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  label,
+                  style: const TextStyle(
+                    color: KColors.navy,
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              if (widget.voiceMode)
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => TtsService().speak(label, _lang),
+                  child: const Padding(
+                    padding: EdgeInsets.all(4),
+                    child: Icon(
+                      Icons.volume_up_rounded,
+                      color: KColors.greenDark,
+                      size: 18,
+                    ),
+                  ),
+                ),
+            ],
           ),
           const SizedBox(height: 4),
           TextField(
@@ -1228,6 +1250,41 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
       children: [
+        // Phase 26 (P1): one plain instruction at the top, with a
+        // speaker control in voice mode (the audit found none here).
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Text(
+                  t('setupInstruction'),
+                  style: const TextStyle(
+                    color: KColors.navy,
+                    fontSize: 13.5,
+                    height: 1.4,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              if (widget.voiceMode)
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () =>
+                      TtsService().speak(t('setupInstruction'), _lang),
+                  child: const Padding(
+                    padding: EdgeInsets.all(4),
+                    child: Icon(
+                      Icons.volume_up_rounded,
+                      color: KColors.greenDark,
+                      size: 20,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
         if (_presets.isNotEmpty) ...[
           Text(
             t('presetsLabel'),
@@ -1626,6 +1683,16 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
         return pick('پوښتنلیک', 'نامه پوششی', 'Cover letter', 'رسالة التغطية', 'کور لیٹر', 'Ön Yazı');
       case 'setupTitle':
         return pick('نوی لیک', 'نامه جدید', 'New letter', 'رسالة جديدة', 'نیا خط', 'Yeni Mektup');
+      case 'setupInstruction':
+        return pick(
+          'د شرکت او دندې معلومات ډک کړئ. KarYab به ستاسو لپاره الماني لیک جوړ کړي.',
+          'مشخصات شرکت و شغل را پر کنید. KarYab نامه آلمانی را برای شما می‌سازد.',
+          'Fill in the company and job details. KarYab will build the German letter for you.',
+          'املأ بيانات الشركة والوظيفة. سيعد KarYab الرسالة الألمانية لك.',
+          'کمپنی اور ملازمت کی تفصیلات بھریں۔ KarYab آپ کے لیے جرمن خط بنائے گا۔',
+          'Şirket ve iş bilgilerini doldurun. KarYab Almanca mektubu sizin için hazırlayacak.',
+          'Füllen Sie die Firmen- und Jobdaten aus. KarYab erstellt den deutschen Brief für Sie.',
+        );
       case 'jobDetails':
         return pick('د دندې معلومات', 'مشخصات شغل', 'Job details', 'تفاصيل الوظيفة', 'نوکری کی تفصیلات', 'İş Bilgileri');
       case 'company':

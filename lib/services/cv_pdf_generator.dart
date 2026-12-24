@@ -541,6 +541,27 @@ List<String> _genericSkillsList(
   ];
 }
 
+// German display names for the language codes the questionnaire
+// stores. Phase 26: the plain list fallback printed the raw codes
+// ("pashto", "urdu") into the German CV when no CEFR map existed.
+const Map<String, String> _languageDe = {
+  'pashto': 'Paschtu',
+  'dari': 'Dari',
+  'persian': 'Persisch',
+  'arabic': 'Arabisch',
+  'urdu': 'Urdu',
+  'turkish': 'Türkisch',
+  'german': 'Deutsch',
+  'english': 'Englisch',
+  'ps': 'Paschtu',
+  'fa': 'Dari',
+  'ar': 'Arabisch',
+  'ur': 'Urdu',
+  'tr': 'Türkisch',
+  'de': 'Deutsch',
+  'en': 'Englisch',
+};
+
 // One entry per language, preferring the CEFR-level map (educated flow);
 // falls back to the plain language list (uneducated flow / older profiles)
 // with a null level.
@@ -552,7 +573,7 @@ List<MapEntry<String, String?>> _langEntries(UserProfile p) {
   }
   return p.languages
       .where((l) => l.trim().isNotEmpty)
-      .map((l) => MapEntry(l.trim(), null))
+      .map((l) => MapEntry(_resolve(l.trim(), _languageDe), null))
       .toList();
 }
 
@@ -2558,12 +2579,10 @@ Future<Uint8List> _buildWeissBraunSchlicht(
 // templates below so subject/body phrasing differs only in wording/
 // typography per template, never in what real data it draws from (name,
 // contact, target position, skills, most-recent job, Bildung) - never
-// placeholder/lorem-ipsum text. The one exception is the recipient
-// (Firma/Empfänger) block: no target-company field exists anywhere in the
-// data model (confirmed - Anschreiben is generated with no extra
-// questionnaire step), so it renders bracketed placeholder lines the user
-// fills in by hand, same as any blank German Bewerbung letter template - the
-// same "[Platzhalter]" convention is reused below for a missing {beruf}.
+// placeholder/lorem-ipsum text. Phase 26 removed the last bracketed
+// placeholders ("[Position]", "[Unternehmen]", "[Straße, PLZ Ort]"):
+// missing position/company/address now omit the line or use general
+// honest wording, per the standing missing-data rule.
 //
 // Each section (Betreff, opening, skills, closing) has exactly 2 fixed
 // German phrasing variants; the caller passes in a single shared `Random`
@@ -2576,7 +2595,14 @@ Future<Uint8List> _buildWeissBraunSchlicht(
 // ─────────────────────────────────────────────────────────────────────────────
 
 String _anschreibenSubject(String position, bool isAusbildungCv, Random rng) {
-  final beruf = position.trim().isNotEmpty ? position.trim() : '[Position]';
+  // Phase 26: no bracket placeholder in a finished document. With
+  // no known position the subject stays general and honest.
+  final beruf = position.trim();
+  if (beruf.isEmpty) {
+    return isAusbildungCv
+        ? 'Bewerbung um einen Ausbildungsplatz'
+        : 'Bewerbung';
+  }
   final variants = isAusbildungCv
       ? [
           'Bewerbung um einen Ausbildungsplatz als $beruf',
@@ -2606,7 +2632,7 @@ List<String> _anschreibenBody(
   bool isAusbildungCv,
   Random rng,
 ) {
-  final beruf = position.trim().isNotEmpty ? position.trim() : '[Position]';
+  final beruf = position.trim();
   final jobs = [..._jobs(p), ...ausbildung.jobs];
 
   // 1) Opening paragraph — 2 variants with prior Berufserfahrung/Praktika,
@@ -2619,16 +2645,40 @@ List<String> _anschreibenBody(
         : (latest.title.isNotEmpty ? latest.title : latest.company);
   }
   final String opening;
-  if (letzterJob.isNotEmpty) {
+  if (letzterJob.isNotEmpty && beruf.isNotEmpty) {
     final variants = [
       'mit großem Interesse habe ich Ihre Stellenausschreibung gelesen und bewerbe mich hiermit als $beruf. Durch meine bisherige Erfahrung als $letzterJob konnte ich bereits wertvolle praktische Kenntnisse in diesem Bereich sammeln.',
       'Ihre Ausschreibung hat mein Interesse sofort geweckt, da sie genau zu meinem bisherigen beruflichen Werdegang passt. Ich bewerbe mich hiermit als $beruf und bringe Erfahrung aus meiner Tätigkeit als $letzterJob mit.',
     ];
     opening = variants[rng.nextInt(variants.length)];
-  } else {
+  } else if (letzterJob.isNotEmpty) {
+    // Phase 26: experience known, target position unknown. General
+    // wording, no "[Position]" placeholder.
     final variants = [
-      'mit großem Interesse habe ich von der Möglichkeit erfahren, mich bei Ihnen als $beruf zu bewerben. Auch wenn ich noch am Anfang meines beruflichen Weges stehe, bin ich hoch motiviert und lernbereit.',
-      'ich bewerbe mich hiermit um einen Ausbildungsplatz als $beruf. Der Beruf entspricht genau meinen Interessen, und ich freue mich darauf, mein Wissen in der Praxis anzuwenden und weiter auszubauen.',
+      'mit großem Interesse habe ich Ihre Stellenausschreibung gelesen und bewerbe mich hiermit bei Ihnen. Durch meine bisherige Erfahrung als $letzterJob konnte ich bereits wertvolle praktische Kenntnisse sammeln.',
+      'Ihre Ausschreibung hat mein Interesse sofort geweckt, da sie genau zu meinem bisherigen beruflichen Werdegang passt. Ich bringe Erfahrung aus meiner Tätigkeit als $letzterJob mit.',
+    ];
+    opening = variants[rng.nextInt(variants.length)];
+  } else if (isAusbildungCv) {
+    final variants = [
+      beruf.isNotEmpty
+          ? 'mit großem Interesse habe ich von der Möglichkeit erfahren, mich bei Ihnen als $beruf zu bewerben. Auch wenn ich noch am Anfang meines beruflichen Weges stehe, bin ich hoch motiviert und lernbereit.'
+          : 'mit großem Interesse habe ich von der Möglichkeit erfahren, mich bei Ihnen um einen Ausbildungsplatz zu bewerben. Auch wenn ich noch am Anfang meines beruflichen Weges stehe, bin ich hoch motiviert und lernbereit.',
+      beruf.isNotEmpty
+          ? 'ich bewerbe mich hiermit um einen Ausbildungsplatz als $beruf. Der Beruf entspricht genau meinen Interessen, und ich freue mich darauf, mein Wissen in der Praxis anzuwenden und weiter auszubauen.'
+          : 'ich bewerbe mich hiermit um einen Ausbildungsplatz. Ich freue mich darauf, mein Wissen in der Praxis anzuwenden und weiter auszubauen.',
+    ];
+    opening = variants[rng.nextInt(variants.length)];
+  } else {
+    // Phase 26: a job application must not claim an Ausbildungsplatz
+    // (the old second variant did, for every user without a job).
+    final variants = [
+      beruf.isNotEmpty
+          ? 'mit großem Interesse habe ich von der Möglichkeit erfahren, mich bei Ihnen als $beruf zu bewerben. Auch wenn ich noch am Anfang meines beruflichen Weges stehe, bin ich hoch motiviert und lernbereit.'
+          : 'mit großem Interesse habe ich von der Möglichkeit erfahren, mich bei Ihnen zu bewerben. Auch wenn ich noch am Anfang meines beruflichen Weges stehe, bin ich hoch motiviert und lernbereit.',
+      beruf.isNotEmpty
+          ? 'ich bewerbe mich hiermit als $beruf bei Ihnen. Ich bin hoch motiviert, zuverlässig und freue mich darauf, meine Kenntnisse in der Praxis einzubringen und weiter auszubauen.'
+          : 'ich bewerbe mich hiermit bei Ihnen. Ich bin hoch motiviert, zuverlässig und freue mich darauf, meine Kenntnisse in der Praxis einzubringen und weiter auszubauen.',
     ];
     opening = variants[rng.nextInt(variants.length)];
   }
@@ -2715,7 +2765,7 @@ Future<Uint8List> _buildAnschreibenBlauMinimal(UserProfile p, _AusbildungData au
   final rng = _letterRng();
   final subject = texts?.subject ?? _anschreibenSubject(position, isAusbildungCv, rng);
   final body = texts?.body ?? _anschreibenBody(p, ausbildung, position, isAusbildungCv, rng);
-  final companyLine = companyName.isNotEmpty ? companyName : '[Unternehmen]';
+  final companyLine = companyName;
 
   doc.addPage(
     pw.Page(
@@ -2745,10 +2795,9 @@ Future<Uint8List> _buildAnschreibenBlauMinimal(UserProfile p, _AusbildungData au
             ),
           ),
           pw.SizedBox(height: 34),
-          pw.Text(companyLine,
-              style: pw.TextStyle(font: fonts.regular, fontSize: 10, color: PdfColors.black)),
-          pw.Text('[Straße, PLZ Ort]',
-              style: pw.TextStyle(font: fonts.regular, fontSize: 10, color: PdfColors.black)),
+          if (companyLine.isNotEmpty)
+            pw.Text(companyLine,
+                  style: pw.TextStyle(font: fonts.regular, fontSize: 10, color: PdfColors.black)),
           pw.SizedBox(height: 26),
           pw.Align(
               alignment: pw.Alignment.centerRight,
@@ -2795,7 +2844,7 @@ Future<Uint8List> _buildAnschreibenBeigeEleganz(UserProfile p, _AusbildungData a
   final rng = _letterRng();
   final subject = texts?.subject ?? _anschreibenSubject(position, isAusbildungCv, rng);
   final body = texts?.body ?? _anschreibenBody(p, ausbildung, position, isAusbildungCv, rng);
-  final companyLine = companyName.isNotEmpty ? companyName : '[Unternehmen]';
+  final companyLine = companyName;
   final pageW = PdfPageFormat.a4.width;
 
   doc.addPage(
@@ -2857,10 +2906,9 @@ Future<Uint8List> _buildAnschreibenBeigeEleganz(UserProfile p, _AusbildungData a
                   ),
                 ),
                 pw.SizedBox(height: 44),
-                pw.Text(companyLine,
-                    style: pw.TextStyle(font: fonts.regular, fontSize: 10, color: PdfColors.black)),
-                pw.Text('[Straße, PLZ Ort]',
-                    style: pw.TextStyle(font: fonts.regular, fontSize: 10, color: PdfColors.black)),
+                if (companyLine.isNotEmpty)
+                  pw.Text(companyLine,
+                        style: pw.TextStyle(font: fonts.regular, fontSize: 10, color: PdfColors.black)),
                 pw.SizedBox(height: 20),
                 pw.Text(_anschreibenDate(),
                     style: pw.TextStyle(font: fonts.regular, fontSize: 9.5, color: PdfColors.grey600)),
@@ -2909,7 +2957,7 @@ Future<Uint8List> _buildAnschreibenBoldHeadlineGrau(UserProfile p, _AusbildungDa
   final rng = _letterRng();
   final subject = texts?.subject ?? _anschreibenSubject(position, isAusbildungCv, rng);
   final body = texts?.body ?? _anschreibenBody(p, ausbildung, position, isAusbildungCv, rng);
-  final companyLine = companyName.isNotEmpty ? companyName : '[Unternehmen]';
+  final companyLine = companyName;
 
   final nameParts = p.fullName.trim().split(RegExp(r'\s+'));
   final firstLine = nameParts.isNotEmpty ? nameParts.first : p.fullName;
@@ -2941,10 +2989,9 @@ Future<Uint8List> _buildAnschreibenBoldHeadlineGrau(UserProfile p, _AusbildungDa
             ],
           ),
           pw.SizedBox(height: 32),
-          pw.Text(companyLine,
-              style: pw.TextStyle(font: fonts.regular, fontSize: 10, color: PdfColors.black)),
-          pw.Text('[Straße, PLZ Ort]',
-              style: pw.TextStyle(font: fonts.regular, fontSize: 10, color: PdfColors.black)),
+          if (companyLine.isNotEmpty)
+            pw.Text(companyLine,
+                  style: pw.TextStyle(font: fonts.regular, fontSize: 10, color: PdfColors.black)),
           pw.SizedBox(height: 22),
           pw.Align(
               alignment: pw.Alignment.centerRight,
@@ -2992,7 +3039,7 @@ Future<Uint8List> _buildAnschreibenBraunIconSet(UserProfile p, _AusbildungData a
   final rng = _letterRng();
   final subject = texts?.subject ?? _anschreibenSubject(position, isAusbildungCv, rng);
   final body = texts?.body ?? _anschreibenBody(p, ausbildung, position, isAusbildungCv, rng);
-  final companyLine = companyName.isNotEmpty ? companyName : '[Unternehmen]';
+  final companyLine = companyName;
 
   final pageW = PdfPageFormat.a4.width;
   final pageH = PdfPageFormat.a4.height;
@@ -3038,10 +3085,9 @@ Future<Uint8List> _buildAnschreibenBraunIconSet(UserProfile p, _AusbildungData a
             child: pw.Column(
               crossAxisAlignment: pw.CrossAxisAlignment.start,
               children: [
-                pw.Text(companyLine,
-                    style: pw.TextStyle(font: fonts.regular, fontSize: 10, color: PdfColors.black)),
-                pw.Text('[Straße, PLZ Ort]',
-                    style: pw.TextStyle(font: fonts.regular, fontSize: 10, color: PdfColors.black)),
+                if (companyLine.isNotEmpty)
+                  pw.Text(companyLine,
+                        style: pw.TextStyle(font: fonts.regular, fontSize: 10, color: PdfColors.black)),
                 pw.SizedBox(height: 22),
                 pw.Align(
                     alignment: pw.Alignment.centerRight,
@@ -3091,7 +3137,7 @@ Future<Uint8List> _buildAnschreibenGrauSchlicht(UserProfile p, _AusbildungData a
   final rng = _letterRng();
   final subject = texts?.subject ?? _anschreibenSubject(position, isAusbildungCv, rng);
   final body = texts?.body ?? _anschreibenBody(p, ausbildung, position, isAusbildungCv, rng);
-  final companyLine = companyName.isNotEmpty ? companyName : '[Unternehmen]';
+  final companyLine = companyName;
   // Explicit bounded width (page width minus this function's own 48+48
   // left/right margin) instead of `double.infinity` - a pw.Container with
   // width: double.infinity becomes a *tight* infinite-width constraint, and
@@ -3156,10 +3202,9 @@ Future<Uint8List> _buildAnschreibenGrauSchlicht(UserProfile p, _AusbildungData a
             ),
           ),
           pw.SizedBox(height: 30),
-          pw.Text(companyLine,
-              style: pw.TextStyle(font: fonts.regular, fontSize: 10, color: PdfColors.black)),
-          pw.Text('[Straße, PLZ Ort]',
-              style: pw.TextStyle(font: fonts.regular, fontSize: 10, color: PdfColors.black)),
+          if (companyLine.isNotEmpty)
+            pw.Text(companyLine,
+                  style: pw.TextStyle(font: fonts.regular, fontSize: 10, color: PdfColors.black)),
           pw.SizedBox(height: 22),
           pw.Align(
               alignment: pw.Alignment.centerRight,
@@ -3212,7 +3257,7 @@ Future<Uint8List> _buildAnschreibenWeissBraunSchlicht(UserProfile p, _Ausbildung
   final rng = _letterRng();
   final subject = texts?.subject ?? _anschreibenSubject(position, isAusbildungCv, rng);
   final body = texts?.body ?? _anschreibenBody(p, ausbildung, position, isAusbildungCv, rng);
-  final companyLine = companyName.isNotEmpty ? companyName : '[Unternehmen]';
+  final companyLine = companyName;
 
   final pageW = PdfPageFormat.a4.width;
   final pageH = PdfPageFormat.a4.height;
@@ -3284,10 +3329,9 @@ Future<Uint8List> _buildAnschreibenWeissBraunSchlicht(UserProfile p, _Ausbildung
             child: pw.Column(
               crossAxisAlignment: pw.CrossAxisAlignment.start,
               children: [
-                pw.Text(companyLine,
-                    style: pw.TextStyle(font: fonts.bold, fontSize: 11, color: _brownAccent)),
-                pw.Text('[Straße, PLZ Ort]',
-                    style: pw.TextStyle(font: fonts.regular, fontSize: 10, color: PdfColors.black)),
+                if (companyLine.isNotEmpty)
+                  pw.Text(companyLine,
+                        style: pw.TextStyle(font: fonts.bold, fontSize: 11, color: _brownAccent)),
                 pw.SizedBox(height: 26),
                 pw.Text(subject,
                     style: pw.TextStyle(font: fonts.bold, fontSize: 12, color: _brownAccent)),
