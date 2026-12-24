@@ -113,7 +113,8 @@ class CvContentsSummary extends StatelessWidget {
               if (_isRtl)
                 GestureDetector(
                   behavior: HitTestBehavior.opaque,
-                  onTap: () => TtsService().speakDynamic(
+                  onTap: () => speakDynamicWithFeedback(
+                    context,
                     // Dynamic text (counts): Azure path by design
                     // (Phase 27 fencing).
                     [
@@ -123,6 +124,7 @@ class CvContentsSummary extends StatelessWidget {
                             ? label
                             : '$label: ${CvPreviewStrings.summaryNotIncluded(language)}',
                     ].join('. '),
+                    language,
                     language,
                   ),
                   child: const Padding(

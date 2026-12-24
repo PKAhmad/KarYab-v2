@@ -617,7 +617,7 @@ class _GuideStepScreenState extends State<GuideStepScreen>
       _spokeOnce = true;
       final text = _spokenText;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        TtsService().speak(text, lang).catchError((_) {});
+        TtsService().speak(text, lang).catchError((_) => false);
       });
     }
   }

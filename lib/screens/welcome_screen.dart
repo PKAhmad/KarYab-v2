@@ -56,6 +56,25 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   LanguageOption get _selected =>
       languages.firstWhere((o) => o.id == selectedLanguage);
 
+  static String _codeFor(AppLanguage id) {
+    switch (id) {
+      case AppLanguage.pashto:
+        return 'ps';
+      case AppLanguage.dari:
+        return 'fa';
+      case AppLanguage.arabic:
+        return 'ar';
+      case AppLanguage.urdu:
+        return 'ur';
+      case AppLanguage.turkish:
+        return 'tr';
+      case AppLanguage.english:
+        return 'en';
+      case AppLanguage.german:
+        return 'de';
+    }
+  }
+
   String get _langCode {
     switch (selectedLanguage) {
       case AppLanguage.pashto:
@@ -343,9 +362,19 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                                         option: option,
                                         selected:
                                             selectedLanguage == option.id,
+                                        // Phase 28 (CEO phone test): the
+                                        // badge belongs to the card, so
+                                        // it is written in that card's
+                                        // own language and never changes
+                                        // when another language is
+                                        // selected. Before, every card's
+                                        // badge switched to the selected
+                                        // language, so the writing on
+                                        // all language cards changed
+                                        // together.
                                         voiceBadgeLabel:
                                             _WelcomeStrings.voiceBadge(
-                                                _langCode),
+                                                _codeFor(option.id)),
                                         onTap: () => setState(
                                             () => selectedLanguage = option.id),
                                       ),
@@ -730,8 +759,8 @@ class _LanguageCard extends StatelessWidget {
   final LanguageOption option;
   final bool selected;
 
-  /// Phase 26: Voice badge wording in the currently selected UI
-  /// language (it stayed English before, even in Pashto).
+  /// Phase 28: Voice badge wording in this card's own language,
+  /// stable regardless of the selected UI language.
   final String voiceBadgeLabel;
   final VoidCallback onTap;
 

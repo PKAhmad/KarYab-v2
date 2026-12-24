@@ -16,6 +16,14 @@
         android:maxSdkVersion="29"/>
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32"/>
+    <!-- Phase 28: package visibility for the offline device TTS
+         fallback (dynamic texts when Azure is unavailable). Without
+         this query Android 11+ hides TTS engines from the app. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE"/>
+        </intent>
+    </queries>
     <uses-feature android:name="android.hardware.camera"
         android:required="false"/>
     <uses-feature android:name="android.hardware.camera.front"

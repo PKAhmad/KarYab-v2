@@ -16,6 +16,7 @@ import '../models/user_profile.dart';
 import '../services/analytics_service.dart';
 import '../services/job_terms_dictionary.dart';
 import '../services/jobs_strings.dart';
+import '../services/application_email_send.dart';
 import '../services/tts_service.dart';
 import '../utils/navigation_helpers.dart';
 import 'letter_editor_screen.dart';
@@ -875,6 +876,28 @@ class _JobApplyScreenState extends State<JobApplyScreen>
   }
 
   Future<void> _openEmail(BuildContext context) async {
+    // Phase 28 (CEO phone test): same sending experience as Official
+    // Letters. The mail app opens with the company email in To,
+    // subject, body and the CV/cover-letter PDFs attached; the user
+    // just presses Send. Before this was a mailto link, which cannot
+    // carry attachments.
+    _preCoverLetterToTemp();
+    final attachmentPaths = <String>[];
+    for (final key in ['temp_cover_path', 'temp_cv_path']) {
+      final path = await KaryabData.profile.getString(key) ?? '';
+      if (path.isNotEmpty && await File(path).exists()) {
+        attachmentPaths.add(path);
+      }
+    }
+    final outcome = await ApplicationMailer().compose(
+      recipient: widget.companyEmail,
+      subject: 'Bewerbung: ${widget.jobTitle} - ${widget.companyName}',
+      body: _coverLetterPlainText,
+      attachmentPaths: attachmentPaths,
+    );
+    if (outcome == ApplicationSendOutcome.composed) return;
+    // Fallback only when the mail plugin cannot compose: mailto keeps
+    // the recipient, but cannot attach the PDFs.
     final subject = Uri.encodeComponent(
       'Bewerbung: ${widget.jobTitle} - ${widget.companyName}',
     );
@@ -2827,6 +2850,18 @@ class _CaptchaGuideSheetState extends State<_CaptchaGuideSheet> {
 
       if (mounted) setState(() => _isGenerating = false);
 
+      // Phase 28 (CEO phone test): compose like Official Letters so
+      // Gmail opens with the typed company email in To, subject, body
+      // and both PDFs attached. The share sheet cannot set a
+      // recipient, which is why the email never appeared in Gmail.
+      final outcome = await ApplicationMailer().compose(
+        recipient: email,
+        subject: subject,
+        body: body,
+        attachmentPaths: [for (final f in xfiles) f.path],
+      );
+      if (outcome == ApplicationSendOutcome.composed) return;
+      // Fallback only when the mail plugin cannot compose.
       await Share.shareXFiles(xfiles, subject: subject, text: body);
 
       if (!mounted) return;
@@ -3357,6 +3392,19 @@ class _GmailInstructionSheetState extends State<_GmailInstructionSheet> {
         'Anbei: Lebenslauf und Anschreiben.\n\n'
         'Mit freundlichen Grüßen,\n${widget.userName}';
 
+    // Phase 28: compose with recipient + attachments like Official
+    // Letters; mailto (no attachments) only as fallback.
+    final docs = await _docsFuture;
+    final outcome = await ApplicationMailer().compose(
+      recipient: widget.email,
+      subject: subject,
+      body: body,
+      attachmentPaths: [
+        if (docs['cover'] != null) docs['cover']!.path,
+        if (docs['cv'] != null) docs['cv']!.path,
+      ],
+    );
+    if (outcome == ApplicationSendOutcome.composed) return;
     final mailtoUrl =
         'mailto:${widget.email}'
         '?subject=${Uri.encodeComponent(subject)}'

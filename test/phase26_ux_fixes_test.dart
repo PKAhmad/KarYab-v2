@@ -139,11 +139,16 @@ void main() {
       }
     });
 
-    testWidgets('promo, features and Voice badges localise immediately',
+    testWidgets('promo and features localise immediately; card badges '
+        'stay in each card own language (Phase 28 CEO phone test)',
         (tester) async {
       await pumpWelcome(tester, height: 1000);
-      // Default Pashto: no English promo left behind.
-      expect(find.text('غږ'), findsNWidgets(4));
+      // Default Pashto: no English promo left behind. Each voice
+      // card badge is written in that card's own language.
+      expect(find.text('غږ'), findsOneWidget);
+      expect(find.text('صدا'), findsOneWidget);
+      expect(find.text('صوت'), findsOneWidget);
+      expect(find.text('آواز'), findsOneWidget);
       expect(find.text('Voice'), findsNothing);
       expect(find.text('Voice Support'), findsNothing);
       expect(find.text('Job Finder'), findsNothing);
@@ -152,17 +157,22 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Deutsch'));
       await tester.pumpAndSettle();
-      expect(find.text('Sprache'), findsNWidgets(4));
+      // Headings/features/Continue follow the selection, but the
+      // language cards themselves never change.
       expect(find.text('Sprachhilfe'), findsOneWidget);
       expect(find.text('Jobsuche'), findsOneWidget);
       expect(find.text('Weiter'), findsOneWidget);
-      expect(find.text('غږ'), findsNothing);
+      expect(find.text('غږ'), findsOneWidget);
+      expect(find.text('صدا'), findsOneWidget);
+      expect(find.text('پښتو'), findsOneWidget);
+      expect(find.text('العربية'), findsOneWidget);
 
       await tester.ensureVisible(find.text('دری'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('دری'));
       await tester.pumpAndSettle();
-      expect(find.text('صدا'), findsNWidgets(4));
+      expect(find.text('صدا'), findsOneWidget);
+      expect(find.text('غږ'), findsOneWidget);
       expect(find.text('پشتیبانی صوتی'), findsOneWidget);
       expect(find.text('ادامه'), findsOneWidget);
     });

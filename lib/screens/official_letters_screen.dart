@@ -836,8 +836,11 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
       // Phase 27 fencing: fixed intro text is clip-only; the generated
       // letter and its explanation contain user data, so they are the
       // dynamic (Azure) path.
+      // Phase 28: dynamic letter/explanation reading falls back to
+      // the offline device voice and reports honestly when the phone
+      // has no voice for the language.
       onPressed: () => dynamic
-          ? TtsService().speakDynamic(text, speakLang)
+          ? speakDynamicWithFeedback(context, text, speakLang, lang)
           : TtsService().speak(text, speakLang),
       icon: const Icon(Icons.volume_up_rounded, color: KColors.green, size: 18),
       label: Text(
