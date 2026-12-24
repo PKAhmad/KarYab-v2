@@ -401,11 +401,11 @@ String _targetPosition(UserProfile p, _AusbildungData ausbildung, bool isAusbild
     return ausbildung.targetOccupation;
   }
   if (!isAusbildungCv && p.workType != null && p.workType!.isNotEmpty) {
-    return _resolve(p.workType, _workTypeDe);
+    return _positionTitle(p.workType);
   }
   return ausbildung.targetOccupation.isNotEmpty
       ? ausbildung.targetOccupation
-      : (p.workType != null ? _resolve(p.workType, _workTypeDe) : '');
+      : _positionTitle(p.workType);
 }
 
 // "Anlagen" (attachments) list for Anschreiben/Deckblatt - only lists
@@ -457,6 +457,41 @@ const Map<String, String> _workTypeDe = {
   'kitchen': 'Küche / Gastronomie',
   'driving': 'Fahrertätigkeit',
 };
+
+// Person (job-title) forms of the same work types, for "als"
+// constructions ("Bewerbung als ...", "bewerbe mich als ..."). The
+// field nouns above are grammatically wrong there: nobody applies
+// "als Gebäudereinigung" (self-test 2026-12-24). Aligned with
+// letter_model.dart's _workTypeLabelsDe where the wording matches.
+const Map<String, String> _workTypeTitleDe = {
+  'construction': 'Fachkraft im Baugewerbe',
+  'cleaning': 'Gebäudereiniger',
+  'kitchen': 'Küchenhilfe',
+  'driving': 'Fahrer',
+};
+
+// Free-text work types that name a field instead of a person, mapped
+// to the person form. Anything else the user typed is their own job
+// title and stays verbatim; a title is never invented for them.
+const Map<String, String> _fieldNounTitleDe = {
+  'gebäudereinigung': 'Gebäudereiniger',
+  'reinigung': 'Reinigungskraft',
+  'baugewerbe': 'Fachkraft im Baugewerbe',
+  'bauarbeiten': 'Bauarbeiter',
+  'küche': 'Küchenhilfe',
+  'gastronomie': 'Küchenhilfe',
+  'küche / gastronomie': 'Küchenhilfe',
+  'fahrertätigkeit': 'Fahrer',
+};
+
+/// Job-title form of a stored workType value, safe after "als".
+String _positionTitle(String? workType) {
+  final raw = (workType ?? '').trim();
+  if (raw.isEmpty) return '';
+  return _workTypeTitleDe[raw] ??
+      _fieldNounTitleDe[raw.toLowerCase()] ??
+      raw;
+}
 
 const Map<String, String> _toolsDe = {
   'power_tools': 'Elektrowerkzeuge',
@@ -882,11 +917,47 @@ pw.Widget _brownIconMail({double size = 11, PdfColor? color}) {
   );
 }
 
+/// Email broken into clean lines for the narrow sidebar/panel columns
+/// (~30 characters at 8.7pt). The pdf package otherwise breaks a long
+/// address mid-word ("...@exam/ple.com", self-test 2026-12-24).
+/// Short addresses return unchanged, so normal layouts do not move.
+/// Long ones break after the "@", then at "." boundaries; a segment
+/// with no dot in reach is hard-broken only as a last resort.
+String _emailLines(String email, {int maxChars = 30}) {
+  final value = email.trim();
+  if (value.length <= maxChars) return value;
+  final at = value.indexOf('@');
+  if (at <= 0) return value;
+  final parts = <String>[
+    ..._breakAtDots(value.substring(0, at + 1), maxChars),
+    ..._breakAtDots(value.substring(at + 1), maxChars),
+  ];
+  return parts.join('\n');
+}
+
+List<String> _breakAtDots(String segment, int maxChars) {
+  final lines = <String>[];
+  var rest = segment;
+  while (rest.length > maxChars) {
+    // Break after the last dot that still fits, keeping the dot at
+    // the end of the line so the address reads in order.
+    final dot = rest.lastIndexOf('.', maxChars - 1);
+    final cut = dot > 0 ? dot + 1 : maxChars;
+    lines.add(rest.substring(0, cut));
+    rest = rest.substring(cut);
+  }
+  if (rest.isNotEmpty) lines.add(rest);
+  return lines;
+}
+
 // One "[icon]  LABEL: value" contact row, used by all three Braun Icon-Set
 // documents (CV sidebar, Anschreiben sender block, Deckblatt panel).
 pw.Widget _brownIconContactLine(
     pw.Widget icon, String value, _Fonts fonts, PdfColor textColor) {
   if (value.isEmpty) return pw.SizedBox();
+  // Phone/address values never contain "@"; an email gets clean line
+  // breaks instead of a mid-word split in the narrow panel.
+  final text = value.contains('@') ? _emailLines(value) : value;
   return pw.Padding(
     padding: const pw.EdgeInsets.only(bottom: 7),
     child: pw.Row(
@@ -895,7 +966,7 @@ pw.Widget _brownIconContactLine(
         icon,
         pw.SizedBox(width: 7),
         pw.Expanded(
-          child: pw.Text(value,
+          child: pw.Text(text,
               style: pw.TextStyle(font: fonts.regular, fontSize: 8.7, color: textColor)),
         ),
       ],
@@ -1250,7 +1321,7 @@ Future<Uint8List> _buildDarkSidebar(
                     // Item 5 — sidebar restricted to Kontakt + Sprachen only.
                     sidebarHeader('Kontakt'),
                     sidebarLabeledLine('TELEFON', p.phone),
-                    sidebarLabeledLine('E-MAIL', p.email),
+                    sidebarLabeledLine('E-MAIL', _emailLines(p.email)),
                     sidebarLabeledLine(
                         'ADRESSE', p.fullAddress == '—' ? '' : p.fullAddress),
                     if (langEntries.isNotEmpty) ...[
@@ -1596,7 +1667,7 @@ Future<Uint8List> _buildNavyHeader(
                     // Item 5 — sidebar restricted to Kontakt + Sprachen only.
                     sidebarHeader('KONTAKT'),
                     sidebarLabeledLine('TELEFON', p.phone),
-                    sidebarLabeledLine('E-MAIL', p.email),
+                    sidebarLabeledLine('E-MAIL', _emailLines(p.email)),
                     sidebarLabeledLine(
                         'ADRESSE', p.fullAddress == '—' ? '' : p.fullAddress),
                     if (langEntries.isNotEmpty) ...[
@@ -1928,7 +1999,7 @@ Future<Uint8List> _buildBlueTriangle(
                     // ("Über mich" and "Fähigkeiten" moved to the main body).
                     sidebarHeader('Kontakt'),
                     sidebarLabeledLine('TELEFON', p.phone),
-                    sidebarLabeledLine('E-MAIL', p.email),
+                    sidebarLabeledLine('E-MAIL', _emailLines(p.email)),
                     sidebarLabeledLine(
                         'ADRESSE', p.fullAddress == '—' ? '' : p.fullAddress),
                     if (langEntries.isNotEmpty) ...[

@@ -6,6 +6,7 @@ import '../ui/karyab_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/language_provider.dart';
+import '../services/cv_preview_strings.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // CV template picker — a bottom sheet shown before CV generation so the user
@@ -55,14 +56,16 @@ Future<DocumentTemplate> showDocumentTemplatePicker(
     backgroundColor: Colors.transparent,
     builder: (_) => KDirectionality(
         language: _languageOf(context),
-        child: _DocumentTemplateSheet(initial: current)),
+        child: _DocumentTemplateSheet(
+            initial: current, language: _languageOf(context))),
   );
   return result ?? current;
 }
 
 class _DocumentTemplateSheet extends StatefulWidget {
   final DocumentTemplate initial;
-  const _DocumentTemplateSheet({required this.initial});
+  final String language;
+  const _DocumentTemplateSheet({required this.initial, required this.language});
 
   @override
   State<_DocumentTemplateSheet> createState() =>
@@ -101,15 +104,15 @@ class _DocumentTemplateSheetState extends State<_DocumentTemplateSheet> {
           children: [
             const Center(child: KSheetHandle()),
             const SizedBox(height: 16),
-            const Text(
-              'Choose a CV Template',
-              style: TextStyle(
+            Text(
+              CvPreviewStrings.chooseCvTemplate(widget.language),
+              style: const TextStyle(
                   color: _navy, fontSize: 17, fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 3),
-            const Text(
-              'You can change this anytime',
-              style: TextStyle(color: _muted, fontSize: 12),
+            Text(
+              CvPreviewStrings.changeAnytime(widget.language),
+              style: const TextStyle(color: _muted, fontSize: 12),
             ),
             const SizedBox(height: 14),
             // 3 columns x 2 rows fits all 5 templates without scrolling
@@ -286,14 +289,16 @@ Future<AnschreibenTemplate> showAnschreibenTemplatePicker(
     backgroundColor: Colors.transparent,
     builder: (_) => KDirectionality(
         language: _languageOf(context),
-        child: _AnschreibenTemplateSheet(initial: current)),
+        child: _AnschreibenTemplateSheet(
+            initial: current, language: _languageOf(context))),
   );
   return result ?? current;
 }
 
 class _AnschreibenTemplateSheet extends StatefulWidget {
   final AnschreibenTemplate initial;
-  const _AnschreibenTemplateSheet({required this.initial});
+  final String language;
+  const _AnschreibenTemplateSheet({required this.initial, required this.language});
 
   @override
   State<_AnschreibenTemplateSheet> createState() =>
@@ -325,15 +330,15 @@ class _AnschreibenTemplateSheetState extends State<_AnschreibenTemplateSheet> {
             children: [
               const Center(child: KSheetHandle()),
               const SizedBox(height: 16),
-              const Text(
-                'Choose an Anschreiben Template',
-                style: TextStyle(
+              Text(
+                CvPreviewStrings.chooseCoverLetterTemplate(widget.language),
+                style: const TextStyle(
                     color: _navy, fontSize: 17, fontWeight: FontWeight.w800),
               ),
               const SizedBox(height: 3),
-              const Text(
-                'You can change this anytime',
-                style: TextStyle(color: _muted, fontSize: 12),
+              Text(
+                CvPreviewStrings.changeAnytime(widget.language),
+                style: const TextStyle(color: _muted, fontSize: 12),
               ),
               const SizedBox(height: 14),
               // 3 columns x 2 rows fits all 5 templates without scrolling
@@ -469,14 +474,16 @@ Future<DeckblattTemplate> showDeckblattTemplatePicker(
     backgroundColor: Colors.transparent,
     builder: (_) => KDirectionality(
         language: _languageOf(context),
-        child: _DeckblattTemplateSheet(initial: current)),
+        child: _DeckblattTemplateSheet(
+            initial: current, language: _languageOf(context))),
   );
   return result ?? current;
 }
 
 class _DeckblattTemplateSheet extends StatefulWidget {
   final DeckblattTemplate initial;
-  const _DeckblattTemplateSheet({required this.initial});
+  final String language;
+  const _DeckblattTemplateSheet({required this.initial, required this.language});
 
   @override
   State<_DeckblattTemplateSheet> createState() =>
@@ -505,15 +512,15 @@ class _DeckblattTemplateSheetState extends State<_DeckblattTemplateSheet> {
             children: [
               const Center(child: KSheetHandle()),
               const SizedBox(height: 16),
-              const Text(
-                'Choose a Deckblatt Template',
-                style: TextStyle(
+              Text(
+                CvPreviewStrings.chooseDeckblattTemplate(widget.language),
+                style: const TextStyle(
                     color: _navy, fontSize: 17, fontWeight: FontWeight.w800),
               ),
               const SizedBox(height: 3),
-              const Text(
-                'You can change this anytime',
-                style: TextStyle(color: _muted, fontSize: 12),
+              Text(
+                CvPreviewStrings.changeAnytime(widget.language),
+                style: const TextStyle(color: _muted, fontSize: 12),
               ),
               const SizedBox(height: 16),
               GridView.count(

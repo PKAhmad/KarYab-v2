@@ -213,6 +213,13 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: true,
+      // Phase 24 pattern (self-test 2026-12-24): mirror the layout
+      // and flip the Continue arrow in RTL languages, like the
+      // questionnaire. Manual textDirection on individual texts
+      // stays correct; see _PermissionCard for the one alignment
+      // that depended on the old ambient LTR.
+      child: KDirectionality(
+      language: widget.language,
       child: Scaffold(
         backgroundColor: const Color(0xFFF7FAFF),
         body: Stack(
@@ -330,6 +337,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
           ],
         ),
       ),
+      ),
     );
   }
 }
@@ -383,8 +391,11 @@ class _PermissionCard extends StatelessWidget {
           const SizedBox(width: 14),
           Expanded(
             child: Column(
-              crossAxisAlignment:
-                  isRtl ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+              // Start follows the ambient direction (RTL inside
+              // KDirectionality), so text hugs the reading-start
+              // edge in both directions. The old end-for-RTL relied
+              // on the ambient direction being LTR.
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   title,

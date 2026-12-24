@@ -48,6 +48,52 @@ class CvPreviewStrings {
   static String change(String lang) => _s(lang, 'Change', 'Ändern',
       'بدل کړئ', 'تغییر دهید', 'تغيير', 'تبدیل کریں', 'Değiştirin');
 
+  // Template picker sheets (self-test 2026-12-24: the sheet titles
+  // were hardcoded English inside every UI language). The CEO's
+  // English "Template" picker button and "Cover Letter" entry label
+  // are different controls and stay untouched; "Deckblatt" stays an
+  // untranslated document term, as elsewhere in the app.
+  static String chooseCvTemplate(String lang) => _s(
+        lang,
+        'Choose a CV Template',
+        'Lebenslauf-Vorlage wählen',
+        'د سي وي قالب وټاکئ',
+        'قالب رزومه را انتخاب کنید',
+        'اختر قالب السيرة الذاتية',
+        'CV ٹیمپلیٹ منتخب کریں',
+        'CV şablonu seçin',
+      );
+  static String chooseCoverLetterTemplate(String lang) => _s(
+        lang,
+        'Choose a Cover Letter Template',
+        'Anschreiben-Vorlage wählen',
+        'د پوښتنلیک لیک قالب وټاکئ',
+        'قالب نامه پوششی را انتخاب کنید',
+        'اختر قالب رسالة التغطية',
+        'کور لیٹر ٹیمپلیٹ منتخب کریں',
+        'Ön yazı şablonu seçin',
+      );
+  static String chooseDeckblattTemplate(String lang) => _s(
+        lang,
+        'Choose a Deckblatt Template',
+        'Deckblatt-Vorlage wählen',
+        'د Deckblatt قالب وټاکئ',
+        'قالب Deckblatt را انتخاب کنید',
+        'اختر قالب Deckblatt',
+        'Deckblatt ٹیمپلیٹ منتخب کریں',
+        'Deckblatt şablonu seçin',
+      );
+  static String changeAnytime(String lang) => _s(
+        lang,
+        'You can change this anytime',
+        'Sie können dies jederzeit ändern',
+        'تاسو کولی شئ دا هر وخت بدل کړئ',
+        'می‌توانید این را هر زمان تغییر دهید',
+        'يمكنك تغيير هذا في أي وقت',
+        'آپ اسے کسی بھی وقت بدل سکتے ہیں',
+        'Bunu istediğiniz zaman değiştirebilirsiniz',
+      );
+
   // Phase 22: clear primary actions (Save PDF / Share PDF / Edit).
   static String savePdf(String lang) => _s(lang, 'Save PDF', 'PDF speichern',
       'PDF خوندي کړئ', 'ذخیره PDF', 'حفظ PDF', 'PDF محفوظ کریں', 'PDF kaydet');

@@ -176,6 +176,13 @@ class _EducationScreenState extends State<EducationScreen> {
       onPopInvokedWithResult: (didPop, result) {
         TtsService().stop();
       },
+      // Phase 24 pattern (self-test 2026-12-24): without this the
+      // screen laid out LTR in Pashto, back button top-left pointing
+      // left and Continue arrow pointing right, unlike the
+      // questionnaire. KDirectionality mirrors Rows and flips the
+      // matchTextDirection arrows.
+      child: KDirectionality(
+      language: _lang,
       child: Scaffold(
       backgroundColor: const Color(0xFFF7FAFF),
       body: Stack(
@@ -367,6 +374,7 @@ class _EducationScreenState extends State<EducationScreen> {
             ),
           ),
         ],
+      ),
       ),
       ),
     );
