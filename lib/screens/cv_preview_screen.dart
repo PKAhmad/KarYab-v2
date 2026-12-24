@@ -479,7 +479,10 @@ class _CvPreviewScreenState extends State<CvPreviewScreen> {
   Widget build(BuildContext context) {
     final lang        = context.watch<LanguageProvider>().language;
     final showSpeaker = lang == 'ps' || lang == 'fa' || lang == 'ar' || lang == 'ur';
-    final body = SafeArea(
+    // Phase 24 Directionality sweep.
+    final body = KDirectionality(
+      language: lang,
+      child: SafeArea(
       top: !widget.embedded,
       child: Column(
         children: [
@@ -528,6 +531,7 @@ class _CvPreviewScreenState extends State<CvPreviewScreen> {
             ),
           ),
         ],
+      ),
       ),
     );
 
@@ -825,8 +829,8 @@ class _CvPreviewScreenState extends State<CvPreviewScreen> {
                     ),
                   ),
                   if (showSpeaker)
-                    Positioned(
-                      right: 16,
+                    PositionedDirectional(
+                      start: 16,
                       top: 0,
                       bottom: 0,
                       child: Center(

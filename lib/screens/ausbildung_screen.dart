@@ -488,6 +488,9 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
         'jobTitle': job.title,
         'companyName': job.company,
         'companyAddress': addrParts.join(', '),
+        'companyStreet': job.strasseHausnummer,
+        'companyPlz': job.plz,
+        'companyCity': job.ort,
         'jobLocation': job.locationDisplay,
         'formUrl':
             'https://www.arbeitsagentur.de/jobsuche/jobdetail/${job.refnr}',
@@ -1237,7 +1240,9 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
-      builder: (ctx) => Container(
+      builder: (ctx) => KDirectionality(
+        language: _lang,
+        child: Container(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
         constraints: BoxConstraints(
           maxHeight: MediaQuery.of(ctx).size.height * 0.7,
@@ -1265,7 +1270,7 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 

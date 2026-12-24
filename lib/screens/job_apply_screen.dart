@@ -25,6 +25,12 @@ import 'letter_editor_screen.dart';
 class JobApplyScreen extends StatefulWidget {
   final String jobTitle;
   final String companyName;
+
+  /// Employer address parts from the posting, when it carries them
+  /// (Phase 24 cover-letter autofill). Empty when unknown.
+  final String companyStreet;
+  final String companyPlz;
+  final String companyCity;
   final String jobLocation;
   final String formUrl;
   final String companyPhone;
@@ -46,6 +52,9 @@ class JobApplyScreen extends StatefulWidget {
     super.key,
     required this.jobTitle,
     required this.companyName,
+    this.companyStreet = '',
+    this.companyPlz = '',
+    this.companyCity = '',
     required this.jobLocation,
     required this.formUrl,
     this.companyPhone = '',
@@ -847,7 +856,9 @@ class _JobApplyScreenState extends State<JobApplyScreen>
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (ctx) => _CaptchaGuideSheet(
+      builder: (ctx) => KDirectionality(
+        language: _language,
+        child: _CaptchaGuideSheet(
         formUrl: widget.formUrl,
         jobTitle: widget.jobTitle,
         companyName: widget.companyName,
@@ -857,7 +868,7 @@ class _JobApplyScreenState extends State<JobApplyScreen>
         language: _language,
         jobType: widget.jobType,
         jobLocation: widget.jobLocation,
-      ),
+      )),
     );
   }
 
@@ -1115,6 +1126,9 @@ class _JobApplyScreenState extends State<JobApplyScreen>
           prefill: LetterPrefill(
             jobTitle: widget.jobTitle,
             companyName: widget.companyName,
+            companyStreet: widget.companyStreet,
+            companyPlz: widget.companyPlz,
+            companyCity: widget.companyCity,
             jobLocation: widget.jobLocation,
             referenceNumber: widget.refnr,
             isAusbildung: true,

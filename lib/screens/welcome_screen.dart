@@ -41,6 +41,90 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 
   AppLanguage selectedLanguage = AppLanguage.pashto;
 
+  /// Phase 24: explicit voice-guidance choice for voice languages,
+  /// default ON. Persisted to the existing voice_mode/sound_enabled
+  /// settings on Continue; the education answer can still force
+  /// voice on for users who cannot read (see education_screen).
+  bool _voiceGuidance = true;
+
+  LanguageOption get _selected =>
+      languages.firstWhere((o) => o.id == selectedLanguage);
+
+  String get _langCode {
+    switch (selectedLanguage) {
+      case AppLanguage.pashto:
+        return 'ps';
+      case AppLanguage.dari:
+        return 'fa';
+      case AppLanguage.arabic:
+        return 'ar';
+      case AppLanguage.urdu:
+        return 'ur';
+      case AppLanguage.turkish:
+        return 'tr';
+      case AppLanguage.english:
+        return 'en';
+      case AppLanguage.german:
+        return 'de';
+    }
+  }
+
+  /// Continue label in the selected language, localised immediately
+  /// on selection (Phase 24). Same wording as the letters flow, so
+  /// existing voice clips match where they exist.
+  String get _continueLabel {
+    switch (_langCode) {
+      case 'ps':
+        return 'مخکې';
+      case 'fa':
+        return 'ادامه';
+      case 'ar':
+        return 'متابعة';
+      case 'ur':
+        return 'آگے بڑھیں';
+      case 'tr':
+        return 'Devam edin';
+      case 'de':
+        return 'Weiter';
+      default:
+        return 'Continue';
+    }
+  }
+
+  String get _chooseLanguageLabel {
+    switch (_langCode) {
+      case 'ps':
+        return 'خپله ژبه وټاکئ';
+      case 'fa':
+        return 'زبان خود را انتخاب کنید';
+      case 'ar':
+        return 'اختر لغتك';
+      case 'ur':
+        return 'اپنی زبان منتخب کریں';
+      case 'tr':
+        return 'Dilinizi seçin';
+      case 'de':
+        return 'Wählen Sie Ihre Sprache';
+      default:
+        return 'Choose your language';
+    }
+  }
+
+  String get _voiceGuidanceLabel {
+    switch (_langCode) {
+      case 'ps':
+        return 'د غږ لارښوونه';
+      case 'fa':
+        return 'راهنمایی صوتی';
+      case 'ar':
+        return 'الإرشاد الصوتي';
+      case 'ur':
+        return 'آواز کی رہنمائی';
+      default:
+        return 'Voice guidance';
+    }
+  }
+
   static const List<LanguageOption> languages = [
     LanguageOption(
       id: AppLanguage.pashto,
@@ -98,41 +182,25 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   }
 
   Future<void> _onContinue() async {
-    String langCode;
-    switch (selectedLanguage) {
-      case AppLanguage.pashto:
-        langCode = 'ps';
-        break;
-      case AppLanguage.dari:
-        langCode = 'fa';
-        break;
-      case AppLanguage.arabic:
-        langCode = 'ar';
-        break;
-      case AppLanguage.urdu:
-        langCode = 'ur';
-        break;
-      case AppLanguage.turkish:
-        langCode = 'tr';
-        break;
-      case AppLanguage.english:
-        langCode = 'en';
-        break;
-      case AppLanguage.german:
-        langCode = 'de';
-        break;
-    }
+    final langCode = _langCode;
     AnalyticsService().logLanguageSelected(langCode);
 
-    // Pashto/Dari always go to Education first; Education itself decides
-    // whether to route through Permissions (first run only) or straight to
-    // Introduction, since voiceMode isn't known until the user answers
-    // there.
+    // Voice languages always go to Education first; Education itself
+    // decides whether to route through Permissions (first run only)
+    // or straight to Introduction. Phase 24: the explicit voice
+    // choice made here is persisted to the existing settings and
+    // passed along; an education answer of "cannot read" can still
+    // force voice on there.
     if (langCode != 'en' && langCode != 'tr' && langCode != 'de') {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('voice_mode', _voiceGuidance);
+      await prefs.setString('app_language', langCode);
+      TtsService().setSoundEnabled(_voiceGuidance);
+      if (!mounted) return;
       Navigator.pushNamed(
         context,
         '/education',
-        arguments: {'language': langCode},
+        arguments: {'language': langCode, 'voiceMode': _voiceGuidance},
       );
       return;
     }
@@ -180,15 +248,22 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                           const SizedBox(height: 8),
                           const _HeroGlassCard(),
                           const SizedBox(height: 14),
-                          const Text(
-                            'Choose your language',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: navy,
-                              fontSize: 22,
-                              height: 1.1,
-                              letterSpacing: -0.4,
-                              fontWeight: FontWeight.w800,
+                          // Phase 24: heading follows the selected
+                          // language immediately.
+                          Directionality(
+                            textDirection: _selected.nativeIsRtl
+                                ? TextDirection.rtl
+                                : TextDirection.ltr,
+                            child: Text(
+                              _chooseLanguageLabel,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                color: navy,
+                                fontSize: 22,
+                                height: 1.1,
+                                letterSpacing: -0.4,
+                                fontWeight: FontWeight.w800,
+                              ),
                             ),
                           ),
                           const SizedBox(height: 6),
@@ -202,20 +277,19 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                             ),
                           ),
                           const SizedBox(height: 10),
-                          // Phase 21: seven cards in one row left each card
-                          // ~43dp wide at 390dp and the Voice badge
-                          // overflowed. Same cards, wrapped four per row
-                          // (the two-column list redesign is Phase 24).
+                          // Phase 24: two-column language list with
+                          // large native names (the Phase 21 card row
+                          // made names tiny and the Voice badge
+                          // overflow).
                           Builder(
                             builder: (context) {
                               final available = constraints.maxWidth - 32;
                               final contentWidth =
                                   available > 430 ? 430.0 : available;
-                              final cardWidth = (contentWidth - 30) / 4;
+                              final cardWidth = (contentWidth - 10) / 2;
                               return Wrap(
                                 spacing: 10,
                                 runSpacing: 10,
-                                alignment: WrapAlignment.center,
                                 children: [
                                   for (final option in languages)
                                     SizedBox(
@@ -232,10 +306,33 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                               );
                             },
                           ),
+                          // Phase 24: explicit voice-guidance choice,
+                          // only for voice languages.
+                          if (_selected.hasVoice) ...[
+                            const SizedBox(height: 10),
+                            _VoiceGuidanceRow(
+                              label: _voiceGuidanceLabel,
+                              rtl: _selected.nativeIsRtl,
+                              value: _voiceGuidance,
+                              onChanged: (v) {
+                                setState(() => _voiceGuidance = v);
+                                if (v) {
+                                  TtsService()
+                                      .speak(_voiceGuidanceLabel, _langCode);
+                                } else {
+                                  TtsService().stop();
+                                }
+                              },
+                            ),
+                          ],
                           const SizedBox(height: 10),
                           const _InfoBox(),
                           const SizedBox(height: 10),
-                          _ContinueButton(onTap: _onContinue),
+                          _ContinueButton(
+                            label: _continueLabel,
+                            rtl: _selected.nativeIsRtl,
+                            onTap: _onContinue,
+                          ),
                           const SizedBox(height: 8),
                           const _PageDots(),
                           const SizedBox(height: 12),
@@ -510,6 +607,9 @@ class _HeroFeature extends StatelessWidget {
   }
 }
 
+/// Phase 24: one row of the two-column language list. Large native
+/// name first, English name under it, voice badge for voice
+/// languages, clear selected state.
 class _LanguageCard extends StatelessWidget {
   static const Color navy = Color(0xFF091733);
   static const Color green = Color(0xFF39EA2B);
@@ -526,22 +626,25 @@ class _LanguageCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final native = option.nativeTitle ?? option.title;
     return AnimatedContainer(
       duration: const Duration(milliseconds: 180),
       curve: Curves.easeOut,
-      // Phase 21: was 116; the content column below scale-downs to fit,
-      // so large text scales shrink instead of overflowing.
-      height: 126,
+      constraints: const BoxConstraints(minHeight: 76),
       decoration: BoxDecoration(
-        color: selected ? const Color(0xF0F6FFF5) : Colors.white.withValues(alpha: KColors.glassFillAlpha),
-        borderRadius: BorderRadius.circular(25),
+        color: selected
+            ? const Color(0xF0F6FFF5)
+            : Colors.white.withValues(alpha: KColors.glassFillAlpha),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: selected ? green : Colors.white.withValues(alpha: 0.80),
           width: selected ? 1.8 : 1.2,
         ),
         boxShadow: [
           BoxShadow(
-            color: selected ? green.withValues(alpha: 0.17) : Colors.black.withValues(alpha: 0.06),
+            color: selected
+                ? green.withValues(alpha: 0.17)
+                : Colors.black.withValues(alpha: 0.06),
             blurRadius: selected ? 24 : 16,
             offset: const Offset(0, 12),
           ),
@@ -550,95 +653,68 @@ class _LanguageCard extends StatelessWidget {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(25),
+          borderRadius: BorderRadius.circular(20),
           onTap: onTap,
-          child: Stack(
-            clipBehavior: Clip.none,
-            alignment: Alignment.center,
-            children: [
-              if (selected)
-                const Positioned(
-                  top: -8,
-                  right: -4,
-                  child: CircleAvatar(
-                    radius: 17,
-                    backgroundColor: green,
-                    child: Icon(Icons.check_rounded, color: Colors.white, size: 23),
-                  ),
-                ),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: selected ? const Color(0xFFE9FFE6) : const Color(0xFFF7F9FC),
-                      boxShadow: [
-                        BoxShadow(
-                          color: selected ? green.withValues(alpha: 0.22) : Colors.black.withValues(alpha: 0.05),
-                          blurRadius: 18,
-                          offset: const Offset(0, 8),
-                        ),
-                      ],
-                    ),
-                    child: option.hasVoice
-                        ? Icon(
-                            Icons.volume_up_rounded,
-                            color: selected ? green : const Color(0xFF0E7A20),
-                            size: 22,
-                          )
-                        : const Text(
-                            'A',
-                            style: TextStyle(
-                              color: navy,
-                              fontSize: 24,
-                              height: 1,
-                              fontWeight: FontWeight.w800,
-                            ),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 10, 12, 10),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Directionality(
+                        textDirection: option.nativeIsRtl
+                            ? TextDirection.rtl
+                            : TextDirection.ltr,
+                        child: Text(
+                          native,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: navy,
+                            fontSize: 21,
+                            height: 1.15,
+                            fontWeight: FontWeight.w800,
                           ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    option.title,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: navy,
-                      fontSize: 13,
-                      height: 1,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: -0.3,
-                    ),
-                  ),
-                  if (option.nativeTitle != null) ...[
-                    const SizedBox(height: 3),
-                    Directionality(
-                      textDirection: option.nativeIsRtl
-                          ? TextDirection.rtl
-                          : TextDirection.ltr,
-                      child: Text(
-                        option.nativeTitle!,
-                        style: const TextStyle(
-                          color: Color(0xFF40516A),
-                          fontSize: 11,
-                          height: 1,
-                          fontWeight: FontWeight.w600,
                         ),
                       ),
-                    ),
-                  ],
-                  if (option.hasVoice) ...[
-                    const SizedBox(height: 6),
-                    const _VoiceBadge(),
-                  ],
-                ],
+                      const SizedBox(height: 2),
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              option.title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: Color(0xFF40516A),
+                                fontSize: 12.5,
+                                height: 1.1,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                          if (option.hasVoice) ...[
+                            const SizedBox(width: 6),
+                            const Flexible(child: _VoiceBadge()),
+                          ],
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+                const SizedBox(width: 6),
+                Icon(
+                  selected
+                      ? Icons.check_circle_rounded
+                      : Icons.radio_button_unchecked_rounded,
+                  color: selected ? green : const Color(0xFFB9C4D4),
+                  size: 22,
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -654,27 +730,85 @@ class _VoiceBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
         color: const Color(0xFFEFFFF0),
         borderRadius: BorderRadius.circular(20),
       ),
-      // FittedBox: at large system text scales the badge shrinks instead
-      // of overflowing the card (Phase 21).
       child: const FittedBox(
         fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.graphic_eq_rounded, color: green, size: 13),
-            SizedBox(width: 4),
+            Icon(Icons.graphic_eq_rounded, color: green, size: 12),
+            SizedBox(width: 3),
             Text(
               'Voice',
               style: TextStyle(
                 color: green,
-                fontSize: 11,
+                fontSize: 10.5,
                 fontWeight: FontWeight.w800,
               ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Phase 24: voice-guidance on/off choice shown after a voice
+/// language is selected. Speaker icon + label in that language +
+/// switch; default ON.
+class _VoiceGuidanceRow extends StatelessWidget {
+  static const Color navy = Color(0xFF091733);
+  static const Color green = Color(0xFF39EA2B);
+
+  final String label;
+  final bool rtl;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  const _VoiceGuidanceRow({
+    required this.label,
+    required this.rtl,
+    required this.value,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return KGlassSurface(
+      borderRadius: 20,
+      padding: const EdgeInsets.fromLTRB(14, 6, 8, 6),
+      child: Directionality(
+        textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+        child: Row(
+          children: [
+            Icon(
+              value
+                  ? Icons.volume_up_rounded
+                  : Icons.volume_off_rounded,
+              color: value ? const Color(0xFF0E7A20) : const Color(0xFF65738A),
+              size: 24,
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                label,
+                style: const TextStyle(
+                  color: navy,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+            Switch(
+              value: value,
+              onChanged: onChanged,
+              activeThumbColor: Colors.white,
+              activeTrackColor: green,
             ),
           ],
         ),
@@ -721,9 +855,15 @@ class _InfoBox extends StatelessWidget {
 class _ContinueButton extends StatelessWidget {
   static const Color green = Color(0xFF39EA2B);
 
+  final String label;
+  final bool rtl;
   final VoidCallback onTap;
 
-  const _ContinueButton({required this.onTap});
+  const _ContinueButton({
+    required this.label,
+    required this.rtl,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -755,21 +895,31 @@ class _ContinueButton extends StatelessWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(34),
           onTap: onTap,
-          child: const Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                'Continue',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -0.3,
+          // Phase 24: label in the selected language; the arrow
+          // flips with reading direction (matchTextDirection).
+          child: Directionality(
+            textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -0.3,
+                    ),
+                  ),
                 ),
-              ),
-              SizedBox(width: 34),
-              Icon(Icons.arrow_forward_rounded, color: green, size: 33),
-            ],
+                const SizedBox(width: 34),
+                const Icon(Icons.arrow_forward_rounded,
+                    color: green, size: 33),
+              ],
+            ),
           ),
         ),
       ),

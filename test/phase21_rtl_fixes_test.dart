@@ -17,7 +17,6 @@ import 'package:karyab/screens/introduction_screen.dart';
 import 'package:karyab/screens/official_letters_screen.dart';
 import 'package:karyab/screens/welcome_screen.dart';
 import 'package:karyab/services/cv_preview_strings.dart';
-import 'package:karyab/services/official_letter_strings.dart';
 import 'package:karyab/ui/karyab_ui.dart';
 import 'package:karyab/widgets/cv_wizard.dart';
 import 'package:provider/provider.dart';
@@ -164,17 +163,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Step 1 gate: office email field is the second text field.
-      await tester.enterText(
-        find.byType(TextField).at(1),
-        'post@auslaenderbehoerde-berlin.de',
-      );
-      await tester.tap(
-        find.text(OfficialLetterStrings.continueLabel('ps')),
-      );
-      await tester.pumpAndSettle();
-
-      // Step 2 shows the profile data lines.
+      // Phase 24: the profile data panel is on the purpose step
+      // (step 1), so no office-email setup is needed first.
       expect(find.text('0151 23456789'), findsOneWidget);
       expect(find.text('Musterstraße 12, 10115 Berlin'), findsOneWidget);
       for (final data in ['0151 23456789', 'Musterstraße 12, 10115 Berlin']) {

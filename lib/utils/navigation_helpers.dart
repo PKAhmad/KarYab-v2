@@ -36,12 +36,17 @@ Future<void> proceedAfterLanguageSelection(
     return;
   }
 
+  // Phase 24: respect the persisted voice choice instead of forcing
+  // voice on; default ON for voice languages when never chosen.
+  final prefs = await SharedPreferences.getInstance();
+  final voiceChoice = prefs.getBool('voice_mode') ?? true;
+  if (!context.mounted) return;
   Navigator.pushNamed(
     context,
     '/education',
     arguments: {
       'language': langCode,
-      'voiceMode': true,
+      'voiceMode': voiceChoice,
     },
   );
 }

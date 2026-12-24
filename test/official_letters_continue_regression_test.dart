@@ -11,7 +11,8 @@ import 'package:karyab/screens/official_letters_screen.dart';
 import 'package:provider/provider.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Phase 13 regression tests for the CEO's phone report: in Official
+// Phase 13 regression tests for the CEO's phone report, updated for
+// the Phase 24 purpose-first order (office is step 2): in Official
 // Letters, after picking one or two options and tapping Continue, the
 // button "did not go further". Reproduction of the dead button: a
 // failed Continue tap (office email still empty) answered with a
@@ -81,25 +82,32 @@ void main() {
         await pumpScreen(tester);
         expect(find.textContaining('Step 1 of 4'), findsOneWidget);
 
-        // One option selection, exactly what the CEO described: pick
-        // an office, then tap Continue with the email still empty.
-        await tester.tap(find.text('Jobcenter'));
+        // Phase 24 order: purpose first, then the office step.
+        await tester.tap(find.text('Integration course permission'));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Continue'));
         await tester.pumpAndSettle();
-        expect(find.textContaining('Step 1 of 4'), findsOneWidget);
+        expect(find.textContaining('Step 2 of 4'), findsOneWidget);
+
+        // One option selection, exactly what the CEO described: pick
+        // an office, then tap Continue with the email still empty.
+        await tester.tap(find.textContaining('Jobcenter'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Continue'));
+        await tester.pumpAndSettle();
+        expect(find.textContaining('Step 2 of 4'), findsOneWidget);
 
         // The user now types a correct email and taps Continue again
         // AT ONCE, without waiting for anything to disappear. Before
         // the fix this tap landed on the error SnackBar floating over
-        // the button and the flow stayed on step 1: the dead button.
+        // the button and the flow stayed on the office step.
         await tester.enterText(
           find.widgetWithText(TextField, 'Email address of the office'),
           'post@jobcenter-berlin.de',
         );
         await tester.tap(find.text('Continue'));
         await tester.pumpAndSettle();
-        expect(find.textContaining('Step 2 of 4'), findsOneWidget);
+        expect(find.textContaining('Step 3 of 4'), findsOneWidget);
       },
     );
 
@@ -107,6 +115,11 @@ void main() {
       tester,
     ) async {
       await pumpScreen(tester);
+      await tester.tap(find.text('Integration course permission'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Step 2 of 4'), findsOneWidget);
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
       // Before the fix an EMPTY email produced no inline error (the

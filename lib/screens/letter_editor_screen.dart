@@ -39,6 +39,12 @@ import '../utils/pdf_save_helper.dart';
 class LetterPrefill {
   final String jobTitle;
   final String companyName;
+
+  /// Employer street + house number and postal code, when the saved
+  /// posting actually carries them (Phase 24). Empty stays empty;
+  /// nothing is guessed.
+  final String companyStreet;
+  final String companyPlz;
   final String companyCity;
   final String jobLocation;
   final String referenceNumber;
@@ -47,6 +53,8 @@ class LetterPrefill {
   const LetterPrefill({
     this.jobTitle = '',
     this.companyName = '',
+    this.companyStreet = '',
+    this.companyPlz = '',
     this.companyCity = '',
     this.jobLocation = '',
     this.referenceNumber = '',
@@ -149,6 +157,8 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
       final prefill = widget.prefill;
       if (prefill != null) {
         _companyCtrl.text = prefill.companyName;
+        _streetCtrl.text = prefill.companyStreet;
+        _plzCtrl.text = prefill.companyPlz;
         _cityCtrl.text = prefill.companyCity;
         _titleCtrl.text = prefill.jobTitle;
         _locationCtrl.text = prefill.jobLocation;
@@ -334,7 +344,9 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
     if (jobs == null || refnr.isEmpty || !mounted) return;
     final yes = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => KDirectionality(
+        language: _lang,
+        child: AlertDialog(
         title: Text(JobsStrings.myApplications(_lang)),
         content: Text(JobsStrings.letterAppliedBody(_lang)),
         actions: [
@@ -347,7 +359,7 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
             child: Text(JobsStrings.yes(_lang)),
           ),
         ],
-      ),
+      )),
     );
     if (yes != true) return;
     var app = await jobs.applicationByRefnr(refnr);
@@ -427,13 +439,14 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
                       Expanded(flex: 2, child: _dialogField(city, t('city'))),
                     ],
                   ),
-                  _dialogField(contact, t('contactPerson')),
+                  _dialogField(
+                      contact, '${t('contactPerson')} (${t('optional')})'),
                   _salutationPicker(
                     salutation,
                     (v) => setLocal(() => salutation = v),
                   ),
                   _dialogField(title, t('jobTitle')),
-                  _dialogField(ref, t('reference')),
+                  _dialogField(ref, '${t('reference')} (${t('optional')})'),
                   CheckboxListTile(
                     value: updateBetreff,
                     onChanged: (v) =>
@@ -1252,7 +1265,8 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
                   Expanded(flex: 2, child: _formField(t('city'), _cityCtrl)),
                 ],
               ),
-              _formField(t('contactPerson'), _contactCtrl),
+              _formField('${t('contactPerson')} (${t('optional')})',
+                  _contactCtrl),
               _salutationPicker(
                 _salutation,
                 (v) => setState(() => _salutation = v),
@@ -1269,26 +1283,54 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
             children: [
               _formField(t('jobTitle'), _titleCtrl),
               _formField(t('jobLocation'), _locationCtrl),
-              _formField(t('reference'), _refCtrl),
-              Text(
-                t('toneLabel'),
-                style: const TextStyle(
-                  color: KColors.navy,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              const SizedBox(height: 6),
-              Wrap(
-                spacing: 8,
-                children: [
-                  for (final tone in LetterTone.all)
-                    ChoiceChip(
-                      label: Text(t('tone_$tone')),
-                      selected: _tone == tone,
-                      onSelected: (_) => setState(() => _tone = tone),
+              _formField('${t('reference')} (${t('optional')})', _refCtrl),
+              // Phase 24: formal tone is the automatic default; the
+              // tone choice lives in a collapsed advanced section so
+              // the setup form asks only what a newcomer must answer.
+              Theme(
+                data: Theme.of(context)
+                    .copyWith(dividerColor: Colors.transparent),
+                child: ExpansionTile(
+                  tilePadding: EdgeInsets.zero,
+                  childrenPadding: const EdgeInsets.only(bottom: 8),
+                  title: Text(
+                    t('advanced'),
+                    style: const TextStyle(
+                      color: KColors.navy,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w800,
                     ),
-                ],
+                  ),
+                  children: [
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(
+                        t('toneLabel'),
+                        style: const TextStyle(
+                          color: KColors.navy,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Wrap(
+                        spacing: 8,
+                        children: [
+                          for (final tone in LetterTone.all)
+                            ChoiceChip(
+                              label: Text(t('tone_$tone')),
+                              selected: _tone == tone,
+                              onSelected: (_) =>
+                                  setState(() => _tone = tone),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
               SwitchListTile(
                 value: _isAusbildung,
@@ -1558,7 +1600,9 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
   // ── Strings ─────────────────────────────────────────────────────────────
 
   String t(String key) {
-    String pick(String ps, String fa, String en, String ar, String ur, String tr) {
+    String pick(String ps, String fa, String en, String ar, String ur,
+        String tr,
+        [String? de]) {
       switch (_lang) {
         case 'ps':
           return ps;
@@ -1570,6 +1614,8 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
           return ur;
         case 'tr':
           return tr;
+        case 'de':
+          return de ?? en;
         default:
           return en;
       }
@@ -1683,7 +1729,14 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
       case 'tone_confident':
         return pick('ډاډه', 'مطمئن', 'Confident', 'واثق', 'پراعتماد', 'Kendinden Emin');
       case 'toneLabel':
-        return pick('ډول', 'لحن', 'Tone', 'الأسلوب', 'لہجہ', 'Üslup');
+        return pick('ډول', 'لحن', 'Tone', 'الأسلوب', 'لہجہ', 'Üslup', 'Ton');
+      case 'optional':
+        return pick('اختیاري', 'اختیاری', 'optional', 'اختياري', 'اختیاری',
+            'isteğe bağlı', 'optional');
+      case 'advanced':
+        return pick('نور انتخابونه', 'گزینه‌های بیشتر', 'More options',
+            'خيارات إضافية', 'مزید اختیارات', 'Diğer seçenekler',
+            'Weitere Optionen');
       case 'sector_general':
         return pick('عمومي', 'عمومی', 'General', 'عام', 'عام', 'Genel');
       case 'sector_warehouse':

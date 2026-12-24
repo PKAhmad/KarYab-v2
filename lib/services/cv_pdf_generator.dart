@@ -494,6 +494,9 @@ const Map<String, String> _schulabschlussDe = {
 // negative line item — same rule cv_preview_screen.dart already applies.
 const Set<String> _negativeSentinels = {
   'no_tools', 'no_license', 'never', 'no_ref', 'kein_abschluss',
+  // Phase 24 education answers that must omit the section, never
+  // print as a qualification.
+  'none', 'unknown',
 };
 
 bool _isNegative(String? value) =>
@@ -616,6 +619,7 @@ String _profileSummary(UserProfile p, bool isAusbildungCv,
 String _educationText(UserProfile p, bool isAusbildungCv) {
   if (isAusbildungCv) return '';
   if (p.educationLevel == null || p.educationLevel!.isEmpty) return '';
+  if (_isNegative(p.educationLevel)) return '';
   return _eduDe[p.educationLevel] ?? p.educationLevel!;
 }
 

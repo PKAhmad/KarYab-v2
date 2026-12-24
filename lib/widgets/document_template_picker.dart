@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import '../data/karyab_data.dart';
 import '../models/document_template.dart';
 import '../ui/karyab_ui.dart';
+import 'package:provider/provider.dart';
+
+import '../providers/language_provider.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // CV template picker — a bottom sheet shown before CV generation so the user
@@ -18,6 +21,17 @@ import '../ui/karyab_ui.dart';
 // aren't interchangeable and every other private widget in this codebase is
 // already duplicated per-context rather than shared through a generic type.
 // ─────────────────────────────────────────────────────────────────────────────
+
+/// UI language for sheet direction. The app root provides
+/// [LanguageProvider]; standalone harnesses may not, so fall back to
+/// English instead of failing to open the picker.
+String _languageOf(BuildContext context) {
+  try {
+    return context.read<LanguageProvider>().language;
+  } on ProviderNotFoundException {
+    return 'en';
+  }
+}
 
 Future<DocumentTemplate> loadSelectedDocumentTemplate(String prefsKey) async {
   return DocumentTemplateInfo.fromStorageKey(
@@ -39,7 +53,9 @@ Future<DocumentTemplate> showDocumentTemplatePicker(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    builder: (_) => _DocumentTemplateSheet(initial: current),
+    builder: (_) => KDirectionality(
+        language: _languageOf(context),
+        child: _DocumentTemplateSheet(initial: current)),
   );
   return result ?? current;
 }
@@ -268,7 +284,9 @@ Future<AnschreibenTemplate> showAnschreibenTemplatePicker(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    builder: (_) => _AnschreibenTemplateSheet(initial: current),
+    builder: (_) => KDirectionality(
+        language: _languageOf(context),
+        child: _AnschreibenTemplateSheet(initial: current)),
   );
   return result ?? current;
 }
@@ -449,7 +467,9 @@ Future<DeckblattTemplate> showDeckblattTemplatePicker(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    builder: (_) => _DeckblattTemplateSheet(initial: current),
+    builder: (_) => KDirectionality(
+        language: _languageOf(context),
+        child: _DeckblattTemplateSheet(initial: current)),
   );
   return result ?? current;
 }

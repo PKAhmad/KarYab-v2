@@ -69,55 +69,31 @@ class OfficialLetterStrings {
     'Bir daireye yazın, belgelerinizi ekleyin, mektubu PDF olarak gönderin',
   );
 
-  /// What the module does and who sends the letter.
+  /// What the module does and who sends the letter. Phase 24:
+  /// shortened (the audit found the office step too text-heavy) and
+  /// reordered for the purpose-first flow.
   static String intro(String lang) => _s(
     lang,
-    'Sometimes you must write to an office: for a work permission, '
-        'an appointment, an integration course, or to send '
-        'documents. Here you choose the office and what you need, '
-        'and KarYab writes a correct German letter with your data. '
-        'You can attach your papers, for example the forms of the '
-        'Agentur für Arbeit. You read the letter, and you send it '
-        'yourself from your own email.',
-    'Manchmal müssen Sie an ein Amt schreiben: für eine '
-        'Arbeitserlaubnis, einen Termin, einen Integrationskurs '
-        'oder um Unterlagen zu senden. Hier wählen Sie das Amt und '
-        'Ihr Anliegen, und KarYab schreibt einen korrekten '
-        'deutschen Brief mit Ihren Daten. Sie können Ihre '
-        'Unterlagen anhängen, zum Beispiel die Formulare der '
-        'Agentur für Arbeit. Sie lesen den Brief und senden ihn '
-        'selbst aus Ihrer eigenen E-Mail.',
-    'کله کله باید یوه دفتر ته لیک ولیکئ: د کار د اجازې لپاره، د '
-        'وخت لپاره، د ادغام کورس لپاره، یا د سندونو د استولو '
-        'لپاره. دلته تاسو دفتر او خپله اړتیا ټاکئ، او KarYab ستاسو '
-        'په معلوماتو یو سم الماني لیک لیکي. تاسو کولای شئ خپل '
-        'کاغذونه ورسره ونښلوئ، لکه د کار ادارې (Agentur für Arbeit) '
-        'فورمې. تاسو لیک لولئ او پخپله یې له خپل برېښنالیک څخه '
-        'استوئ.',
-    'گاهی باید به یک اداره نامه بنویسید: برای اجازه کار، یک قرار، '
-        'دوره ادغام، یا برای فرستادن مدارک. اینجا اداره و نیاز '
-        'خود را انتخاب می‌کنید و KarYab یک نامه درست آلمانی با '
-        'اطلاعات شما می‌نویسد. می‌توانید مدارک خود را پیوست کنید، '
-        'مثلاً فرم‌های اداره کار (Agentur für Arbeit). نامه را '
-        'می‌خوانید و خودتان از ایمیل خودتان می‌فرستید.',
-    'أحيانا يجب أن تكتب إلى مكتب: من أجل تصريح العمل، أو موعد، '
-        'أو دورة الاندماج، أو لإرسال مستندات. هنا تختار المكتب وما '
-        'تحتاجه، ويكتب KarYab رسالة ألمانية صحيحة ببياناتك. يمكنك '
-        'إرفاق أوراقك، مثلا نماذج وكالة العمل (Agentur für Arbeit). '
-        'تقرأ الرسالة وترسلها بنفسك من بريدك الإلكتروني.',
-    'کبھی آپ کو کسی دفتر کو خط لکھنا پڑتا ہے: کام کی اجازت کے لیے، '
-        'ملاقات کے وقت کے لیے، انٹیگریشن کورس کے لیے، یا دستاویزات '
-        'بھیجنے کے لیے۔ یہاں آپ دفتر اور اپنی ضرورت منتخب کرتے ہیں، '
-        'اور KarYab آپ کے ڈیٹا کے ساتھ ایک درست جرمن خط لکھتا ہے۔ '
-        'آپ اپنے کاغذات منسلک کر سکتے ہیں، مثال کے طور پر Agentur '
-        'für Arbeit کے فارم۔ آپ خط پڑھتے ہیں اور اسے خود اپنی ای '
-        'میل سے بھیجتے ہیں۔',
-    'Bazen bir daireye yazmanız gerekir: çalışma izni için, bir '
-        'randevu için, bir uyum kursu için veya belge göndermek için. '
-        'Burada daireyi ve ihtiyacınızı seçersiniz ve KarYab, '
-        'verilerinizle doğru bir Almanca mektup yazar. Belgelerinizi '
-        'ekleyebilirsiniz, örneğin Agentur für Arbeit formlarını. Mektubu '
-        'siz okursunuz ve kendi e-postanızdan kendiniz gönderirsiniz.',
+    'KarYab writes a correct German letter with your data. You '
+        'read it and send it yourself from your own email. You can '
+        'attach your papers.',
+    'KarYab schreibt einen korrekten deutschen Brief mit Ihren '
+        'Daten. Sie lesen ihn und senden ihn selbst aus Ihrer '
+        'eigenen E-Mail. Ihre Unterlagen können Sie anhängen.',
+    'KarYab ستاسو په معلوماتو یو سم الماني لیک لیکي. تاسو یې لولئ '
+        'او پخپله یې له خپل برېښنالیک څخه استوئ. تاسو کولای شئ خپل '
+        'کاغذونه ورسره ونښلوئ.',
+    'KarYab یک نامه درست آلمانی با اطلاعات شما می‌نویسد. آن را '
+        'می‌خوانید و خودتان از ایمیل خودتان می‌فرستید. می‌توانید '
+        'مدارک خود را پیوست کنید.',
+    'يكتب KarYab رسالة ألمانية صحيحة ببياناتك. تقرأها وترسلها '
+        'بنفسك من بريدك الإلكتروني. يمكنك إرفاق أوراقك.',
+    'KarYab آپ کے ڈیٹا کے ساتھ ایک درست جرمن خط لکھتا ہے۔ آپ اسے '
+        'پڑھتے ہیں اور خود اپنی ای میل سے بھیجتے ہیں۔ آپ اپنے کاغذات '
+        'منسلک کر سکتے ہیں۔',
+    'KarYab, verilerinizle doğru bir Almanca mektup yazar. Mektubu '
+        'siz okursunuz ve kendi e-postanızdan kendiniz gönderirsiniz. '
+        'Belgelerinizi ekleyebilirsiniz.',
   );
 
   static String stepOf(String lang, int step, int total) => _s(
@@ -161,6 +137,20 @@ class OfficialLetterStrings {
 
   static String whichOffice(String lang) =>
       _s(lang, 'Which office?', 'Welches Amt?', 'کوم دفتر؟', 'کدام اداره؟', 'أي مكتب؟', 'کون سا دفتر؟', 'Hangi daire?');
+
+  /// Phase 24: shown when the office type was pre-selected from the
+  /// chosen purpose. Wording keeps it a suggestion, never a legal
+  /// determination of the responsible office.
+  static String suggestedOfficeNote(String lang) => _s(
+    lang,
+    'Suggested for your choice. You can change it.',
+    'Vorschlag für Ihr Anliegen. Sie können ihn ändern.',
+    'ستاسو د انتخاب لپاره وړاندیز شوی دی. تاسو یې بدلولی شئ.',
+    'برای انتخاب شما پیشنهاد شده است. می‌توانید آن را تغییر دهید.',
+    'مقترح لاختيارك. يمكنك تغييره.',
+    'آپ کے انتخاب کے لیے تجویز کیا گیا ہے۔ آپ اسے بدل سکتے ہیں۔',
+    'Seçiminiz için önerildi. Değiştirebilirsiniz.',
+  );
 
   static String officeType(String lang, OfficeType type) {
     switch (type) {

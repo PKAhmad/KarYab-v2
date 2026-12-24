@@ -65,6 +65,38 @@ class KColors {
   static const Color ctaEnd = Color(0xFF07112B);
 }
 
+// ── UI-language direction ────────────────────────────────────────────────────
+
+/// Wraps [child] in the reading direction of the UI [language].
+///
+/// The app has no MaterialApp locale, so the ambient direction is
+/// always LTR. Screens that never wrap their body, and every dialog
+/// or bottom sheet (new routes inherit the ambient LTR), therefore
+/// lay out left-to-right even in Pashto: back buttons sit top-left
+/// pointing left and forward chevrons point right. Wrapping the
+/// screen body (or the dialog/sheet content) in this makes Rows,
+/// alignments and matchTextDirection icons follow the reading
+/// direction (Phase 24 Directionality sweep).
+class KDirectionality extends StatelessWidget {
+  final String language;
+  final Widget child;
+
+  const KDirectionality({
+    super.key,
+    required this.language,
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Directionality(
+      textDirection:
+          karyabIsRtl(language) ? TextDirection.rtl : TextDirection.ltr,
+      child: child,
+    );
+  }
+}
+
 // ── Direction-safe data text ─────────────────────────────────────────────────
 
 /// Text for left-to-right data (phone numbers, email addresses, PLZ and

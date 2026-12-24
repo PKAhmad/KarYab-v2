@@ -297,8 +297,8 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       // Scalar answers + education + reference.
       final education = strOrNull('educationLevel');
       const presetEducation = {
-        'primary', 'secondary', 'highschool', 'vocational', 'university',
-        'masters',
+        'none', 'primary', 'secondary', 'highschool', 'vocational',
+        'university', 'masters', 'unknown',
       };
       final skills = _splitCsv(str('skill'));
       final languages = _splitCsv(str('languages'));
@@ -672,6 +672,12 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // Phase 24 Directionality sweep: whole screen follows the UI
+    // language (Phase 21 had wrapped only the header).
+    return KDirectionality(language: _lang, child: _buildScaffold(context));
+  }
+
+  Widget _buildScaffold(BuildContext context) {
     return PopScope(
       canPop: true,
       onPopInvokedWithResult: (didPop, result) {
@@ -1106,9 +1112,12 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
         ),
         const SizedBox(height: 12),
 
-        // Follow-up: school location + years attended - only asked once an
-        // education level has been picked above (educated users only).
-        if (_educationLevel != null) ...[
+        // Follow-up: school location + years attended - only asked once a
+        // real education level has been picked above (educated users
+        // only; Phase 24 'none'/'unknown' have no school to locate).
+        if (_educationLevel != null &&
+            _educationLevel != 'none' &&
+            _educationLevel != 'unknown') ...[
           _QCard(
             question: _schoolOrtQuestion,
             isRtl: _isRtl, showSpeaker: false, onSpeak: () {},
@@ -1651,12 +1660,17 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
 
   Widget _educationPicker() {
     const opts = [
+      // Phase 24: honest answers for users without schooling or
+      // unsure of the category. Both omit the education section in
+      // the CV instead of inventing a level.
+      ['none',       'No formal schooling',    'ښوونځي ته نه یم تللی', 'مدرسه نرفته‌ام', 'لم أذهب إلى المدرسة', 'میں اسکول نہیں گیا', 'Okula gitmedim'],
       ['primary',    'Primary school',         'ابتدایي',      'ابتدایی', 'الابتدائية', 'پرائمری اسکول', 'İlkokul'],
       ['secondary',  'Secondary school',       'منځنۍ یا متوسط',        'راهنمایی', 'المتوسطة', 'مڈل اسکول', 'Ortaokul'],
       ['highschool', 'High school (Abitur)',   'لیسه',         'دبیرستان', 'الثانوية', 'ہائی اسکول (Abitur)', 'Lise (Abitur)'],
       ['vocational', 'Vocational training',    'مسلکي روزنه یا اوسبلدونګ',  'آموزش حرفه‌ای', 'التدريب المهني أو Ausbildung', 'پیشہ ورانہ تربیت یا Ausbildung', 'Mesleki eğitim veya Ausbildung'],
       ['university', 'University degree',      'پوهنتون',      'دانشگاه', 'الجامعة', 'یونیورسٹی', 'Üniversite diploması'],
       ['masters',    'Master / PhD',           'ماستري',       'کارشناسی ارشد', 'الماجستير', 'ماسٹر / PhD', 'Yüksek lisans / Doktora'],
+      ['unknown',    "I don't know",           'نه پوهېږم',    'نمی‌دانم', 'لا أعرف', 'مجھے نہیں معلوم', 'Bilmiyorum'],
     ];
     final presetCodes = opts.map((o) => o[0]).toSet();
     final isCustom = _educationLevel != null && !presetCodes.contains(_educationLevel);
@@ -1678,18 +1692,26 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
             duration: const Duration(milliseconds: 150),
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             decoration: BoxDecoration(
-              color: sel
-                  ? const Color(0xFFEAFBE9)
-                  : Colors.white.withValues(alpha: 0.85),
+              // Phase 24: unselected options need a visible border and
+              // surface, or they read as plain text (design audit).
+              color: sel ? const Color(0xFFEAFBE9) : Colors.white,
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                color: sel ? _green : Colors.white.withValues(alpha: 0.9),
+                color: sel ? _green : const Color(0xFFDDE4EF),
                 width: sel ? 2.0 : 1.2,
               ),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
+                Icon(
+                  sel
+                      ? Icons.radio_button_checked_rounded
+                      : Icons.radio_button_unchecked_rounded,
+                  color: sel ? _green : _muted,
+                  size: 16,
+                ),
+                const SizedBox(width: 6),
                 Text(lbl,
                     style: TextStyle(
                       color: _navy,
@@ -2131,13 +2153,15 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
               width: double.infinity,
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: sel
-                    ? const Color(0xFFEAFBE9)
-                    : Colors.white.withValues(alpha: 0.8),
+                // Phase 24: visible border + opaque surface when
+                // unselected, so options look tappable.
+                color: sel ? const Color(0xFFEAFBE9) : Colors.white,
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                  color: sel ? const Color(0xFF39EA2B) : Colors.white,
-                  width: sel ? 2 : 1,
+                  color: sel
+                      ? const Color(0xFF39EA2B)
+                      : const Color(0xFFDDE4EF),
+                  width: sel ? 2 : 1.2,
                 ),
                 boxShadow: [
                   BoxShadow(
@@ -2832,7 +2856,9 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
       builder: (ctx) {
-        return Container(
+        return KDirectionality(
+          language: _lang,
+          child: Container(
           constraints:
               BoxConstraints(maxHeight: MediaQuery.of(ctx).size.height * 0.85),
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
@@ -2990,7 +3016,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
               ),
             ],
           ),
-        );
+        ));
       },
     ).whenComplete(manualCtrl.dispose);
   }
@@ -3666,7 +3692,7 @@ class _QCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment:
-            isRtl ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+            CrossAxisAlignment.start,
         children: [
           Row(
             textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,

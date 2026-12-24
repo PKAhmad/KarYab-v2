@@ -23,9 +23,10 @@ import '../utils/pdf_save_helper.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // OfficialLettersScreen (Phase 9) - the Behördenbriefe flow.
 //
-// Four steps: (1) the office (type picker, name, email with
-// validation, postal address), (2) the purpose and its fields, with
-// the user's profile data prefilled read-only like Phase 8, (3) the
+// Four steps (Phase 24 order): (1) the purpose and its fields, with
+// the user's profile data prefilled read-only like Phase 8, (2) the
+// office (type picker with a suggested type per purpose, name, email
+// with validation, postal address), (3) the
 // attachments, which become pages of the letter PDF and its Anlagen
 // list, (4) the review: the German letter, a plain-language
 // explanation in the user's language, a listen button, the legal
@@ -65,18 +66,25 @@ class OfficialLettersScreen extends StatefulWidget {
 }
 
 class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
-  // Office step.
-  OfficeType _officeType = OfficeType.auslaenderbehoerde;
-  final _officeNameCtrl = TextEditingController(
-    text: OfficeType.auslaenderbehoerde.germanLabel,
-  );
+  // Office step. Phase 24: no office is pre-selected by default; the
+  // chosen purpose suggests a type (see _suggestedOfficeFor), which
+  // the user can always change. Null means "not chosen yet" and is
+  // saved as OfficeType.other if the user only types name + email.
+  OfficeType? _officeType;
+  OfficeType? _suggestedOffice;
+
+  /// True once the user taps an office chip himself; later purpose
+  /// changes then stop re-suggesting over his choice.
+  bool _officeChosenManually = false;
+  final _officeNameCtrl = TextEditingController();
   final _officeEmailCtrl = TextEditingController();
   final _officeStreetCtrl = TextEditingController();
   final _officeCityCtrl = TextEditingController();
   bool _emailTouched = false;
 
-  // Purpose step.
-  late OfficialPurpose _purpose;
+  // Purpose step. Phase 24: no default purpose; the user must pick
+  // one on step 1 (initialPurpose deep-links still preset it).
+  OfficialPurpose? _purpose;
   final _companyCtrl = TextEditingController();
   final _jobTitleCtrl = TextEditingController();
   bool _isAusbildung = false;
@@ -171,7 +179,8 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
   @override
   void initState() {
     super.initState();
-    _purpose = widget.initialPurpose ?? OfficialPurpose.workPermit;
+    _purpose = widget.initialPurpose;
+    if (_purpose != null) _applySuggestedOffice(_purpose!);
     for (final c in _controllers) {
       c.addListener(_onChanged);
     }
@@ -189,6 +198,50 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
 
   void _onChanged() {
     if (mounted) setState(() {});
+  }
+
+  /// Phase 24: the office type suggested for a purpose. A suggestion
+  /// only, shown as such on the office step; purposes that can go to
+  /// many offices get no suggestion.
+  static OfficeType? _suggestedOfficeFor(OfficialPurpose purpose) {
+    switch (purpose) {
+      case OfficialPurpose.workPermit:
+      case OfficialPurpose.integrationCourse:
+      case OfficialPurpose.permitExtension:
+        return OfficeType.auslaenderbehoerde;
+      case OfficialPurpose.appointmentRegistration:
+        return OfficeType.buergerbuero;
+      case OfficialPurpose.appointmentJob:
+        return OfficeType.jobcenter;
+      case OfficialPurpose.appointmentGeneral:
+      case OfficialPurpose.submitDocuments:
+      case OfficialPurpose.question:
+        return null;
+    }
+  }
+
+  /// Pre-selects the suggested office for [purpose]. A name the user
+  /// typed himself is never overwritten; only an empty field or a
+  /// previous suggestion's prefill follows the new suggestion.
+  void _applySuggestedOffice(OfficialPurpose purpose) {
+    if (_officeChosenManually) return;
+    _suggestedOffice = _suggestedOfficeFor(purpose);
+    final suggested = _suggestedOffice;
+    final current = _officeNameCtrl.text.trim();
+    final isPrefill = OfficeType.values.any(
+      (t) => t.germanLabel.isNotEmpty && t.germanLabel == current,
+    );
+    if (suggested == null) {
+      // A purpose with no suggestion must not keep an earlier
+      // purpose's suggested office. A name typed by the user stays.
+      _officeType = null;
+      if (isPrefill) _officeNameCtrl.clear();
+      return;
+    }
+    _officeType = suggested;
+    if (current.isEmpty || isPrefill) {
+      _officeNameCtrl.text = suggested.germanLabel;
+    }
   }
 
   Future<void> _load() async {
@@ -253,9 +306,9 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
   bool get _gateStillFailing {
     switch (_step) {
       case 0:
-        return !_officeComplete;
-      case 1:
         return !_profileComplete || !_purposeComplete;
+      case 1:
+        return !_officeComplete;
       case 2:
         return _purpose == OfficialPurpose.submitDocuments &&
             _documentNames.isEmpty &&
@@ -267,6 +320,8 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
 
   bool get _purposeComplete {
     switch (_purpose) {
+      case null:
+        return false;
       case OfficialPurpose.workPermit:
         return _companyCtrl.text.trim().isNotEmpty &&
             _jobTitleCtrl.text.trim().isNotEmpty &&
@@ -295,7 +350,8 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
 
   OfficialLetterData? get _data {
     final p = _profile;
-    if (p == null) return null;
+    final purpose = _purpose;
+    if (p == null || purpose == null) return null;
     return OfficialLetterData(
       senderName: p.fullName,
       senderStreet: p.street,
@@ -304,12 +360,12 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
       nationality: p.country ?? '',
       phone: p.phone,
       email: p.email,
-      officeType: _officeType,
+      officeType: _officeType ?? OfficeType.other,
       officeName: _officeNameCtrl.text.trim(),
       officeStreet: _officeStreetCtrl.text.trim(),
       officeCity: _officeCityCtrl.text.trim(),
       officeEmail: _officeEmailCtrl.text.trim(),
-      purpose: _purpose,
+      purpose: purpose,
       company: _companyCtrl.text.trim(),
       jobTitle: _jobTitleCtrl.text.trim(),
       isAusbildung: _isAusbildung,
@@ -340,21 +396,21 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
     // visible and stacked on repeated taps, so after a single failed
     // tap the button was dead even once the input was fixed (the
     // CEO's phone report). The gates themselves are unchanged.
-    if (_step == 0 && !_officeComplete) {
+    if (_step == 0 && (!_profileComplete || !_purposeComplete)) {
+      setState(
+        () => _gateError = OfficialLetterStrings.fillPurposeFirst(lang),
+      );
+      // Phase 19: a voice-mode user cannot read the gate error, so
+      // it is spoken the moment it appears.
+      _speakOnTap(OfficialLetterStrings.fillPurposeFirst(lang));
+      return;
+    }
+    if (_step == 1 && !_officeComplete) {
       setState(() {
         _emailTouched = true;
         _gateError = OfficialLetterStrings.fillOfficeFirst(lang);
       });
-      // Phase 19: a voice-mode user cannot read the gate error, so
-      // it is spoken the moment it appears.
       _speakOnTap(OfficialLetterStrings.fillOfficeFirst(lang));
-      return;
-    }
-    if (_step == 1 && (!_profileComplete || !_purposeComplete)) {
-      setState(
-        () => _gateError = OfficialLetterStrings.fillPurposeFirst(lang),
-      );
-      _speakOnTap(OfficialLetterStrings.fillPurposeFirst(lang));
       return;
     }
     if (_step == 2 &&
@@ -663,8 +719,8 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
                                 const SizedBox(height: 14),
                                 _stepHeader(lang),
                                 const SizedBox(height: 14),
-                                if (_step == 0) _officeStep(lang),
-                                if (_step == 1) _purposeStep(lang),
+                                if (_step == 0) _purposeStep(lang),
+                                if (_step == 1) _officeStep(lang),
                                 if (_step == 2) _attachmentsStep(lang),
                                 if (_step == 3) _reviewStep(lang),
                               ],
@@ -721,9 +777,9 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
   String _stepName(String lang, int step) {
     switch (step) {
       case 0:
-        return OfficialLetterStrings.stepOffice(lang);
-      case 1:
         return OfficialLetterStrings.stepPurpose(lang);
+      case 1:
+        return OfficialLetterStrings.stepOffice(lang);
       case 2:
         return OfficialLetterStrings.stepAttachments(lang);
       default:
@@ -900,7 +956,7 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
     );
   }
 
-  // ── Step 1: office ───────────────────────────────────────────────────
+  // ── Step 2: office ───────────────────────────────────────────────────
 
   Widget _officeStep(String lang) {
     return Column(
@@ -939,6 +995,25 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
             if (_voice) _speakBtn(OfficialLetterStrings.whichOffice(lang)),
           ],
         ),
+        // Phase 24: say plainly that the pre-selected office is only
+        // a suggestion for the chosen purpose.
+        if (_suggestedOffice != null &&
+            _officeType == _suggestedOffice) ...[
+          const SizedBox(height: 4),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Text(
+                  OfficialLetterStrings.suggestedOfficeNote(lang),
+                  style: _panelText(lang, size: 12.5),
+                ),
+              ),
+              if (_voice)
+                _speakBtn(OfficialLetterStrings.suggestedOfficeNote(lang)),
+            ],
+          ),
+        ],
         const SizedBox(height: 10),
         Wrap(
           spacing: 8,
@@ -968,6 +1043,7 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
                 onSelected: (_) {
                   setState(() {
                     _officeType = type;
+                    _officeChosenManually = true;
                     final current = _officeNameCtrl.text.trim();
                     final isPrefill = OfficeType.values.any(
                       (t) =>
@@ -1051,7 +1127,7 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
     );
   }
 
-  // ── Step 2: purpose + fields ─────────────────────────────────────────
+  // ── Step 1: purpose + fields ─────────────────────────────────────────
 
   Widget _purposeStep(String lang) {
     return Column(
@@ -1079,7 +1155,10 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
               borderRadius: 16,
               padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
               onTap: () {
-                setState(() => _purpose = purpose);
+                setState(() {
+                  _purpose = purpose;
+                  _applySuggestedOffice(purpose);
+                });
                 // Phase 19: tapping a letter-type option speaks its
                 // name in voice mode.
                 _speakOnTap(OfficialLetterStrings.purposeName(lang, purpose));
@@ -1118,12 +1197,16 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
           ),
         const SizedBox(height: 6),
         _yourDataPanel(lang),
-        const SizedBox(height: 14),
-        KGlassCard(
-          borderRadius: 20,
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 6),
-          child: _purposeFields(lang),
-        ),
+        // Phase 24: the purpose fields appear once a purpose is
+        // chosen, so step 1 starts as one clear question.
+        if (_purpose != null) ...[
+          const SizedBox(height: 14),
+          KGlassCard(
+            borderRadius: 20,
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 6),
+            child: _purposeFields(lang),
+          ),
+        ],
       ],
     );
   }
@@ -1193,7 +1276,7 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
   }
 
   Widget _purposeFields(String lang) {
-    switch (_purpose) {
+    switch (_purpose!) {
       case OfficialPurpose.workPermit:
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

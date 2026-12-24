@@ -108,7 +108,9 @@ class _AccountScreenState extends State<AccountScreen> {
       if (!mounted) return;
       final restore = await showDialog<bool>(
         context: context,
-        builder: (ctx) => AlertDialog(
+        builder: (ctx) => KDirectionality(
+        language: _lang,
+        child: AlertDialog(
           title: Text(AccountStrings.restoreFoundTitle(_lang)),
           content: Text(
             AccountStrings.restoreFoundBody(_lang, _dateText(cloudAt)),
@@ -123,7 +125,7 @@ class _AccountScreenState extends State<AccountScreen> {
               child: Text(AccountStrings.restoreAction(_lang)),
             ),
           ],
-        ),
+        )),
       );
       if (restore == true) await _doRestore(user);
     } catch (_) {
@@ -180,7 +182,9 @@ class _AccountScreenState extends State<AccountScreen> {
     // only turns on when the user confirms it there.
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => KDirectionality(
+        language: _lang,
+        child: AlertDialog(
         title: Text(AccountStrings.cloudBackup(_lang)),
         content: Text(AccountStrings.backupConsent(_lang)),
         actions: [
@@ -193,7 +197,7 @@ class _AccountScreenState extends State<AccountScreen> {
             child: Text(AccountStrings.turnOn(_lang)),
           ),
         ],
-      ),
+      )),
     );
     if (confirmed != true) return;
     await _backup.setEnabled(true);
@@ -240,7 +244,9 @@ class _AccountScreenState extends State<AccountScreen> {
     final passwordController = TextEditingController();
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => KDirectionality(
+        language: _lang,
+        child: AlertDialog(
         title: Text(AccountStrings.deleteAccount(_lang)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -275,7 +281,7 @@ class _AccountScreenState extends State<AccountScreen> {
             child: Text(AccountStrings.delete(_lang)),
           ),
         ],
-      ),
+      )),
     );
     if (confirmed != true) return;
     setState(() => _busy = true);

@@ -280,6 +280,11 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // Phase 24 Directionality sweep.
+    return KDirectionality(language: _lang, child: _buildScaffold(context));
+  }
+
+  Widget _buildScaffold(BuildContext context) {
     return PopScope(
       canPop: true,
       onPopInvokedWithResult: (didPop, result) {
@@ -791,8 +796,8 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
                     : const Icon(Icons.person_rounded, color: _muted, size: 62),
               ),
               if (_photoPath != null)
-                Positioned(
-                  right: 0,
+                PositionedDirectional(
+                  end: 0,
                   bottom: 0,
                   child: Container(
                     width: 32,
@@ -912,7 +917,7 @@ class _QCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment:
-            isRtl ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+            CrossAxisAlignment.start,
         children: [
           Row(
             textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,

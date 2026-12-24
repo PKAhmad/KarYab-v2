@@ -221,6 +221,11 @@ class _DeutschCoursesScreenState extends State<DeutschCoursesScreen> {
   Widget build(BuildContext context) {
     _lang = context.watch<LanguageProvider>().language;
 
+    // Phase 24 Directionality sweep.
+    return KDirectionality(language: _lang, child: _buildScaffold(context));
+  }
+
+  Widget _buildScaffold(BuildContext context) {
     return PopScope(
       canPop: true,
       onPopInvokedWithResult: (didPop, result) {
@@ -510,9 +515,7 @@ class _DeutschCoursesScreenState extends State<DeutschCoursesScreen> {
             const SizedBox(width: 12),
             Expanded(
               child: Column(
-                crossAxisAlignment: _isRtl
-                    ? CrossAxisAlignment.end
-                    : CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     title,

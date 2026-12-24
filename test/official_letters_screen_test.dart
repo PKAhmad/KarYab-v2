@@ -14,10 +14,10 @@ import 'package:provider/provider.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // Phase 9 widget tests: the home dashboard entry card (the CEO could
 // not find the Phase 8 entry, so visibility is tested, not assumed)
-// and the official-letters flow itself: office step with email
-// validation, purpose step with the profile prefilled, attachments
-// step, and the review with the finished letter and the send button
-// gated by the read confirmation.
+// and the official-letters flow itself. Phase 24 order: purpose step
+// with the profile prefilled, office step with email validation,
+// attachments step, and the review with the finished letter and the
+// send button gated by the read confirmation.
 // ─────────────────────────────────────────────────────────────────────────────
 
 void main() {
@@ -143,46 +143,37 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    testWidgets('walks office, purpose and attachments to the review', (
+    testWidgets('walks purpose, office and attachments to the review', (
       tester,
     ) async {
       await pumpScreen(tester);
 
-      // Step 1: office, name prefilled, email gate blocks empty email.
+      // Step 1 (Phase 24): purpose first. Nothing is pre-selected,
+      // so Continue is gated until a purpose is picked and filled.
       expect(find.textContaining('Step 1 of 4'), findsOneWidget);
-      expect(find.text('Which office?'), findsOneWidget);
-      expect(find.text('Ausländerbehörde'), findsWidgets);
-      await tester.tap(find.text('Continue'));
-      await tester.pumpAndSettle();
-      expect(
-        find.text(
-          'Please fill in the name of the office and a correct '
-          'email address first.',
-        ),
-        findsOneWidget,
-      );
-      expect(find.textContaining('Step 1 of 4'), findsOneWidget);
-
-      // Let the error snackbar (4 s) leave; it floats over the
-      // Continue button while visible.
-      await tester.pump(const Duration(seconds: 5));
-      await tester.pumpAndSettle();
-
-      await tester.enterText(
-        find.widgetWithText(TextField, 'Email address of the office'),
-        'post@auslaenderbehoerde-berlin.de',
-      );
-      await tester.tap(find.text('Continue'));
-      await tester.pumpAndSettle();
-
-      // Step 2: purposes + the profile data, prefilled read-only.
-      expect(find.textContaining('Step 2 of 4'), findsOneWidget);
       expect(find.text('What do you need?'), findsOneWidget);
       expect(find.text('Work permission'), findsOneWidget);
       expect(find.text('Ahmad Ahmadi'), findsOneWidget);
       expect(find.text('Musterstraße 12, 10115 Berlin'), findsOneWidget);
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Please fill in the missing fields first.'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Step 1 of 4'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
 
-      // Work permit fields (default purpose): company, job, start date.
+      await tester.tap(find.text('Work permission'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Step 1 of 4'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+
+      // Work permit fields: company, job, start date.
       await tester.enterText(
         find.widgetWithText(TextField, 'Company'),
         'Beispiel GmbH',
@@ -197,6 +188,39 @@ void main() {
       await tester.tap(find.text('OK'));
       await tester.pumpAndSettle();
 
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+
+      // Step 2: office. The work-permit purpose suggests the
+      // Auslaenderbehoerde, visibly as a suggestion; the email gate
+      // still blocks an empty email.
+      expect(find.textContaining('Step 2 of 4'), findsOneWidget);
+      expect(find.text('Which office?'), findsOneWidget);
+      expect(
+        find.text('Suggested for your choice. You can change it.'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Ausländerbehörde'), findsWidgets);
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          'Please fill in the name of the office and a correct '
+          'email address first.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Step 2 of 4'), findsOneWidget);
+
+      // Let the error snackbar (4 s) leave; it floats over the
+      // Continue button while visible.
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(
+        find.widgetWithText(TextField, 'Email address of the office'),
+        'post@auslaenderbehoerde-berlin.de',
+      );
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
 
@@ -274,12 +298,8 @@ void main() {
         app(const OfficialLettersScreen(language: 'en', voiceMode: false)),
       );
       await tester.pumpAndSettle();
-      await tester.enterText(
-        find.widgetWithText(TextField, 'Email address of the office'),
-        'info@buergeramt-berlin.de',
-      );
-      await tester.tap(find.text('Continue'));
-      await tester.pumpAndSettle();
+      // Phase 24: the purpose list is step 1, no office email first.
+      expect(find.textContaining('Step 1 of 4'), findsOneWidget);
       await tester.ensureVisible(
         find.text('Ask a question or another problem'),
       );

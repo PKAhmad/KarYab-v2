@@ -657,6 +657,11 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // Phase 24 Directionality sweep.
+    return KDirectionality(language: _lang, child: _buildScaffold(context));
+  }
+
+  Widget _buildScaffold(BuildContext context) {
     return Scaffold(
       backgroundColor: KColors.pageBase,
       body: Stack(
@@ -987,7 +992,7 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
             Expanded(
               child: Column(
                 crossAxisAlignment:
-                    _isRtl ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+                    CrossAxisAlignment.start,
                 children: [
                   Text(
                     germanName,
@@ -1036,7 +1041,7 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
         _letterField(_closingLabel, _closingCtrl, minLines: 3),
         const SizedBox(height: 4),
         Align(
-          alignment: _isRtl ? Alignment.centerLeft : Alignment.centerRight,
+          alignment: AlignmentDirectional.centerEnd,
           child: KGlassCard(
             borderRadius: 20,
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
@@ -1078,7 +1083,7 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Align(
-            alignment: _isRtl ? Alignment.centerRight : Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: Text(
               label,
               textDirection: _isRtl ? TextDirection.rtl : TextDirection.ltr,

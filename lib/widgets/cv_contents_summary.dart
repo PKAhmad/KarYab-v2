@@ -53,8 +53,13 @@ class CvContentsSummary extends StatelessWidget {
       ),
       (
         CvPreviewStrings.summaryEducation(language),
-        (p.educationLevel ?? '').trim().isNotEmpty ||
-            (p.schulabschluss ?? '').trim().isNotEmpty
+        // Phase 24: 'none'/'unknown' education answers omit the
+        // section, so they do not count as included.
+        ((p.educationLevel ?? '').trim().isNotEmpty &&
+                p.educationLevel != 'none' &&
+                p.educationLevel != 'unknown') ||
+            ((p.schulabschluss ?? '').trim().isNotEmpty &&
+                p.schulabschluss != 'kein_abschluss')
       ),
       (CvPreviewStrings.summaryWork(language, workCount), workCount > 0),
       (

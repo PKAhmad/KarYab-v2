@@ -10,7 +10,13 @@ import '../services/tts_service.dart';
 
 class EducationScreen extends StatefulWidget {
   final String language;
-  const EducationScreen({super.key, required this.language});
+
+  /// Phase 24: the explicit voice-guidance choice from the welcome
+  /// screen, when the user made one there. Null keeps the old
+  /// behaviour (the education answer alone decides).
+  final bool? voiceChoice;
+
+  const EducationScreen({super.key, required this.language, this.voiceChoice});
 
   @override
   State<EducationScreen> createState() => _EducationScreenState();
@@ -121,7 +127,12 @@ class _EducationScreenState extends State<EducationScreen> {
   Future<void> _onContinue() async {
     if (_selectedCard == null) return;
     // Phase 18: Turkish is text-only, so it never enters voice mode.
-    final voiceMode = _selectedCard == 'no' && _lang != 'tr';
+    // Phase 24: an explicit voice choice from the welcome screen is
+    // honoured, but "cannot read" always forces voice on: a user who
+    // cannot read the toggle label must not end up without guidance.
+    final voiceMode =
+        (_selectedCard == 'no' && _lang != 'tr') ||
+        (widget.voiceChoice ?? false);
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('voice_mode', voiceMode);
     await prefs.setString('app_language', _lang);

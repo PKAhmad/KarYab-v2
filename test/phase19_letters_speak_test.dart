@@ -10,6 +10,8 @@ import 'package:karyab/data/repositories.dart';
 import 'package:karyab/models/user_profile.dart';
 import 'package:karyab/providers/language_provider.dart';
 import 'package:karyab/screens/official_letters_screen.dart';
+import 'package:karyab/services/official_letter.dart';
+import 'package:karyab/services/official_letter_strings.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -91,10 +93,20 @@ void main() {
         child: const MaterialApp(
           home: MediaQuery(
             data: MediaQueryData(disableAnimations: true),
-            child: OfficialLettersScreen(language: 'ps', voiceMode: true),
+            child: OfficialLettersScreen(
+              language: 'ps',
+              voiceMode: true,
+              initialPurpose: OfficialPurpose.integrationCourse,
+            ),
           ),
         ),
       ),
+    );
+    await tester.pumpAndSettle();
+
+    // Phase 24: purpose is step 1; Continue reaches the office step.
+    await tester.tap(
+      find.text(OfficialLetterStrings.continueLabel('ps')),
     );
     await tester.pumpAndSettle();
 

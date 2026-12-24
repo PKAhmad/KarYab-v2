@@ -337,6 +337,15 @@ class _ReviewScreenState extends State<ReviewScreen> {
     final voiceMode = context.read<LanguageProvider>().voiceMode;
     final p         = widget.profile;
 
+    // Phase 24 Directionality sweep.
+    return KDirectionality(
+      language: lang,
+      child: _buildScaffold(context, lang, isRtl, voiceMode, p),
+    );
+  }
+
+  Widget _buildScaffold(BuildContext context, String lang, bool isRtl,
+      bool voiceMode, UserProfile p) {
     return Scaffold(
       backgroundColor: const Color(0xFFF7FAFF),
       bottomNavigationBar: _buildBottomBar(context, lang, isRtl, voiceMode),
@@ -446,7 +455,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
               Expanded(
                 child: Column(
                   crossAxisAlignment:
-                      isRtl ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+                      CrossAxisAlignment.start,
                   children: [
                     Text(
                       p.fullName.isEmpty ? '—' : p.fullName,
@@ -857,7 +866,7 @@ class _SectionCard extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       child: Column(
         crossAxisAlignment:
-            isRtl ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+            CrossAxisAlignment.start,
         children: [
           Row(
             textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
@@ -964,7 +973,7 @@ class _JobHistoryEntry extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 8),
       child: Column(
         crossAxisAlignment:
-            isRtl ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+            CrossAxisAlignment.start,
         children: [
           Row(
             textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
@@ -985,7 +994,7 @@ class _JobHistoryEntry extends StatelessWidget {
           ),
           if (duration.isNotEmpty)
             Padding(
-              padding: const EdgeInsets.only(left: 20, top: 2),
+              padding: const EdgeInsetsDirectional.only(start: 20, top: 2),
               child: Text(
                 duration,
                 textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,

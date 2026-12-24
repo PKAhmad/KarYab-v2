@@ -112,7 +112,10 @@ class KarYabApp extends StatelessWidget {
             final lang = args is Map<String, dynamic>
                 ? args['language'] as String? ?? 'en'
                 : args as String? ?? 'en';
-            return fade(EducationScreen(language: lang));
+            // Phase 24: explicit voice choice from the welcome screen.
+            final voiceChoice = args is Map ? args['voiceMode'] as bool? : null;
+            return fade(
+                EducationScreen(language: lang, voiceChoice: voiceChoice));
           }
           case '/permissions': {
             final args = settings.arguments;
@@ -189,6 +192,9 @@ class KarYabApp extends StatelessWidget {
             return fade(JobApplyScreen(
               jobTitle:       args['jobTitle']       ?? '',
               companyName:    args['companyName']    ?? '',
+              companyStreet:  args['companyStreet']  ?? '',
+              companyPlz:     args['companyPlz']     ?? '',
+              companyCity:    args['companyCity']    ?? '',
               jobLocation:    args['jobLocation']    ?? '',
               formUrl:        args['formUrl']        ?? '',
               companyPhone:   args['companyPhone']   ?? '',

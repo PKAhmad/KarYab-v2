@@ -17,7 +17,9 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:provider/provider.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Phase 20 deep self-test of the official-letters flow (widget level).
+// Phase 20 deep self-test of the official-letters flow (widget level),
+// updated for the Phase 24 purpose-first step order (purpose, office,
+// attachments, review) with equal coverage.
 // The Phase 9/13 tests walked one happy path (work permit) and the
 // Continue regression. This file walks EVERY purpose through its
 // step-2 gate and to the review, checks the profile gate, the
@@ -144,10 +146,21 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    /// Phase 24 order: purpose is step 1, office step 2. This helper
+    /// fills the office email on step 2 and lands on attachments.
     Future<void> passOfficeStep(
       WidgetTester tester, {
       String email = 'post@auslaenderbehoerde-berlin.de',
     }) async {
+      // Purposes without a suggested office leave the name empty;
+      // the unchanged gate needs a name as well as a valid email.
+      final nameField = find.widgetWithText(
+        TextField,
+        OfficialLetterStrings.officeName('en'),
+      );
+      if (tester.widget<TextField>(nameField).controller!.text.isEmpty) {
+        await tester.enterText(nameField, 'Beispielamt Berlin');
+      }
       await tester.enterText(
         find.widgetWithText(
           TextField,
@@ -157,7 +170,7 @@ void main() {
       );
       await tester.tap(find.text(OfficialLetterStrings.continueLabel('en')));
       await tester.pumpAndSettle();
-      expect(find.textContaining('Step 2 of 4'), findsOneWidget);
+      expect(find.textContaining('Step 3 of 4'), findsOneWidget);
     }
 
     Future<void> selectPurpose(
@@ -246,13 +259,11 @@ void main() {
       OfficialPurpose purpose,
     ) async {
       await pumpScreen(tester);
-      await passOfficeStep(tester);
-      if (purpose != OfficialPurpose.workPermit) {
-        await selectPurpose(tester, purpose);
-      }
+      await selectPurpose(tester, purpose);
       await fillPurposeFields(tester, purpose);
       await tapContinue(tester);
-      expect(find.textContaining('Step 3 of 4'), findsOneWidget);
+      expect(find.textContaining('Step 2 of 4'), findsOneWidget);
+      await passOfficeStep(tester);
       await tapContinue(tester);
       expect(find.textContaining('Step 4 of 4'), findsOneWidget);
     }
@@ -269,70 +280,71 @@ void main() {
       tester,
     ) async {
       await pumpScreen(tester);
-      await passOfficeStep(tester);
+      // Phase 24: no purpose is pre-selected, so Continue is gated
+      // until one is picked and its fields are filled.
       await tapContinue(tester);
       expect(
         find.text(OfficialLetterStrings.fillPurposeFirst('en')),
         findsOneWidget,
       );
-      expect(find.textContaining('Step 2 of 4'), findsOneWidget);
+      expect(find.textContaining('Step 1 of 4'), findsOneWidget);
+      await selectPurpose(tester, OfficialPurpose.workPermit);
+      await tapContinue(tester);
+      expect(find.textContaining('Step 1 of 4'), findsOneWidget);
 
       await tester.enterText(
         find.widgetWithText(TextField, WorkPermitStrings.company('en')),
         'Beispiel GmbH',
       );
       await tapContinue(tester);
-      expect(find.textContaining('Step 2 of 4'), findsOneWidget);
+      expect(find.textContaining('Step 1 of 4'), findsOneWidget);
 
       await tester.enterText(
         find.widgetWithText(TextField, WorkPermitStrings.jobTitle('en')),
         'Lagerhelfer',
       );
       await tapContinue(tester);
-      expect(find.textContaining('Step 2 of 4'), findsOneWidget);
+      expect(find.textContaining('Step 1 of 4'), findsOneWidget);
 
       await pickDate(tester);
       await tapContinue(tester);
-      expect(find.textContaining('Step 3 of 4'), findsOneWidget);
+      expect(find.textContaining('Step 2 of 4'), findsOneWidget);
     });
 
     testWidgets('permit extension gate needs the expiry date', (
       tester,
     ) async {
       await pumpScreen(tester);
-      await passOfficeStep(tester);
       await selectPurpose(tester, OfficialPurpose.permitExtension);
       await tapContinue(tester);
       expect(
         find.text(OfficialLetterStrings.fillPurposeFirst('en')),
         findsOneWidget,
       );
-      expect(find.textContaining('Step 2 of 4'), findsOneWidget);
+      expect(find.textContaining('Step 1 of 4'), findsOneWidget);
       await pickDate(tester);
       await tapContinue(tester);
-      expect(find.textContaining('Step 3 of 4'), findsOneWidget);
+      expect(find.textContaining('Step 2 of 4'), findsOneWidget);
     });
 
     testWidgets('registration gate needs the new address', (tester) async {
       await pumpScreen(tester);
-      await passOfficeStep(tester);
       await selectPurpose(tester, OfficialPurpose.appointmentRegistration);
       await tapContinue(tester);
-      expect(find.textContaining('Step 2 of 4'), findsOneWidget);
+      expect(find.textContaining('Step 1 of 4'), findsOneWidget);
       await tester.enterText(
         find.widgetWithText(TextField, OfficialLetterStrings.newAddress('en')),
         'Torstraße 5, 10119 Berlin',
       );
       await tapContinue(tester);
-      expect(find.textContaining('Step 3 of 4'), findsOneWidget);
+      expect(find.textContaining('Step 2 of 4'), findsOneWidget);
     });
 
     testWidgets('question gate needs subject and own words', (tester) async {
       await pumpScreen(tester);
-      await passOfficeStep(tester);
       await selectPurpose(tester, OfficialPurpose.question);
       await tapContinue(tester);
-      expect(find.textContaining('Step 2 of 4'), findsOneWidget);
+      expect(find.textContaining('Step 1 of 4'), findsOneWidget);
       await tester.enterText(
         find.widgetWithText(
           TextField,
@@ -341,7 +353,7 @@ void main() {
         'Frage zu meinem Bescheid',
       );
       await tapContinue(tester);
-      expect(find.textContaining('Step 2 of 4'), findsOneWidget);
+      expect(find.textContaining('Step 1 of 4'), findsOneWidget);
       await tester.enterText(
         find.widgetWithText(
           TextField,
@@ -350,10 +362,10 @@ void main() {
         'Ich verstehe den letzten Satz nicht.',
       );
       await tapContinue(tester);
-      expect(find.textContaining('Step 3 of 4'), findsOneWidget);
+      expect(find.textContaining('Step 2 of 4'), findsOneWidget);
     });
 
-    testWidgets('purposes without required fields pass step 2 at once', (
+    testWidgets('purposes without required fields pass step 1 at once', (
       tester,
     ) async {
       for (final purpose in [
@@ -362,11 +374,10 @@ void main() {
         OfficialPurpose.appointmentJob,
       ]) {
         await pumpScreen(tester);
-        await passOfficeStep(tester);
         await selectPurpose(tester, purpose);
         await tapContinue(tester);
         expect(
-          find.textContaining('Step 3 of 4'),
+          find.textContaining('Step 2 of 4'),
           findsOneWidget,
           reason: '$purpose',
         );
@@ -375,7 +386,7 @@ void main() {
       }
     });
 
-    testWidgets('incomplete profile blocks step 2 with the profile note', (
+    testWidgets('incomplete profile blocks step 1 with the profile note', (
       tester,
     ) async {
       await KaryabData.profile.saveProfile(
@@ -389,15 +400,15 @@ void main() {
         ),
       );
       await pumpScreen(tester);
-      await passOfficeStep(tester);
       expect(
         find.text(WorkPermitStrings.needProfile('en')),
         findsOneWidget,
       );
       // Even with every purpose field filled, the gate holds.
+      await selectPurpose(tester, OfficialPurpose.workPermit);
       await fillPurposeFields(tester, OfficialPurpose.workPermit);
       await tapContinue(tester);
-      expect(find.textContaining('Step 2 of 4'), findsOneWidget);
+      expect(find.textContaining('Step 1 of 4'), findsOneWidget);
       expect(
         find.text(OfficialLetterStrings.fillPurposeFirst('en')),
         findsOneWidget,
@@ -474,7 +485,7 @@ void main() {
         payload: const {},
       );
       await pumpScreen(tester);
-      await passOfficeStep(tester);
+      await selectPurpose(tester, OfficialPurpose.workPermit);
       expect(find.text(WorkPermitStrings.savedOffer('en')), findsOneWidget);
       // Pick the saved job (the applications entry comes first in the
       // screen's offer list, the saved job second).
@@ -494,7 +505,7 @@ void main() {
       expect(jobField.controller!.text, 'Lagerhelfer');
       // The start date is still required after a prefill.
       await tapContinue(tester);
-      expect(find.textContaining('Step 2 of 4'), findsOneWidget);
+      expect(find.textContaining('Step 1 of 4'), findsOneWidget);
     });
 
     // ── Submit documents: attachments-step gate ──────────────────────
@@ -503,19 +514,23 @@ void main() {
       tester,
     ) async {
       await pumpScreen(tester);
-      await passOfficeStep(tester);
       await selectPurpose(tester, OfficialPurpose.submitDocuments);
       await tapContinue(tester);
-      expect(find.textContaining('Step 3 of 4'), findsOneWidget);
+      expect(find.textContaining('Step 2 of 4'), findsOneWidget);
+      await passOfficeStep(tester);
       await tapContinue(tester);
       expect(
         find.text(OfficialLetterStrings.docsNeeded('en')),
         findsOneWidget,
       );
       expect(find.textContaining('Step 3 of 4'), findsOneWidget);
-      // Back to the purpose step, name a document, then it passes.
+      // Back through the office step to the purpose step, name a
+      // document, then it passes.
       await tester.tap(find.text(OfficialLetterStrings.back('en')));
       await tester.pumpAndSettle();
+      await tester.tap(find.text(OfficialLetterStrings.back('en')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Step 1 of 4'), findsOneWidget);
       await tester.enterText(
         find.widgetWithText(
           TextField,
@@ -523,6 +538,8 @@ void main() {
         ),
         'Reisepass\nAufenthaltstitel',
       );
+      await tapContinue(tester);
+      expect(find.textContaining('Step 2 of 4'), findsOneWidget);
       await tapContinue(tester);
       expect(find.textContaining('Step 3 of 4'), findsOneWidget);
       await tapContinue(tester);
@@ -535,10 +552,10 @@ void main() {
 
     Future<void> toAttachmentsStep(WidgetTester tester) async {
       await pumpScreen(tester);
-      await passOfficeStep(tester);
       await selectPurpose(tester, OfficialPurpose.integrationCourse);
       await tapContinue(tester);
-      expect(find.textContaining('Step 3 of 4'), findsOneWidget);
+      expect(find.textContaining('Step 2 of 4'), findsOneWidget);
+      await passOfficeStep(tester);
     }
 
     testWidgets('picker stops at 6 files and says so', (tester) async {
@@ -716,13 +733,13 @@ void main() {
           'post@auslaenderbehoerde-berlin.de',
         );
 
-        // Back to the office step (review -> attachments -> purpose
-        // -> office), fix the email, walk forward again and resend.
-        for (var i = 0; i < 3; i++) {
+        // Back to the office step (review -> attachments -> office),
+        // fix the email, walk forward again and resend.
+        for (var i = 0; i < 2; i++) {
           await tester.tap(find.text(OfficialLetterStrings.back('en')));
           await tester.pumpAndSettle();
         }
-        expect(find.textContaining('Step 1 of 4'), findsOneWidget);
+        expect(find.textContaining('Step 2 of 4'), findsOneWidget);
         await tester.enterText(
           find.widgetWithText(
             TextField,
@@ -730,7 +747,7 @@ void main() {
           ),
           'neu@auslaenderbehoerde-berlin.de',
         );
-        for (var i = 0; i < 3; i++) {
+        for (var i = 0; i < 2; i++) {
           await tapContinue(tester);
         }
         expect(find.textContaining('Step 4 of 4'), findsOneWidget);

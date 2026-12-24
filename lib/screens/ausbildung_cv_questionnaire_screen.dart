@@ -1114,6 +1114,11 @@ class _AusbildungCvQuestionnaireScreenState
 
   @override
   Widget build(BuildContext context) {
+    // Phase 24 Directionality sweep.
+    return KDirectionality(language: _lang, child: _buildScaffold(context));
+  }
+
+  Widget _buildScaffold(BuildContext context) {
     return PopScope(
       canPop: true,
       onPopInvokedWithResult: (didPop, result) {
@@ -2439,7 +2444,7 @@ class _SectionCard extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       child: Column(
         crossAxisAlignment:
-            isRtl ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+            CrossAxisAlignment.start,
         children: [
           Row(
             textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,

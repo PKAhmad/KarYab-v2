@@ -400,7 +400,9 @@ class _MyCvsScreenState extends State<MyCvsScreen> {
     final controller = TextEditingController(text: rec.name);
     final newName = await showDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => KDirectionality(
+        language: _lang,
+        child: AlertDialog(
         title: Text(t('rename')),
         content: TextField(
           controller: controller,
@@ -417,7 +419,7 @@ class _MyCvsScreenState extends State<MyCvsScreen> {
             child: Text(t('save')),
           ),
         ],
-      ),
+      )),
     );
     if (newName == null || newName.isEmpty || newName == rec.name) return;
     try {
@@ -429,7 +431,9 @@ class _MyCvsScreenState extends State<MyCvsScreen> {
   Future<void> _delete(CvDocumentRecord rec) async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => KDirectionality(
+        language: _lang,
+        child: AlertDialog(
         title: Text(t('delete')),
         content: Text(t('deleteConfirm')),
         actions: [
@@ -445,7 +449,7 @@ class _MyCvsScreenState extends State<MyCvsScreen> {
             ),
           ),
         ],
-      ),
+      )),
     );
     if (confirmed != true) return;
     try {
@@ -457,7 +461,9 @@ class _MyCvsScreenState extends State<MyCvsScreen> {
   Future<void> _createNew() async {
     final kind = await showDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => KDirectionality(
+        language: _lang,
+        child: AlertDialog(
         title: Text(t('whichKind')),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -474,7 +480,7 @@ class _MyCvsScreenState extends State<MyCvsScreen> {
             ),
           ],
         ),
-      ),
+      )),
     );
     if (kind == null || !mounted) return;
     // With personal data on file, create the document right away (seeded

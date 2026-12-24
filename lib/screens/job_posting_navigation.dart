@@ -28,6 +28,9 @@ void openJobPosting(
       'jobTitle': job.title,
       'companyName': job.company,
       'companyAddress': addrParts.join(', '),
+      'companyStreet': job.strasseHausnummer,
+      'companyPlz': job.plz,
+      'companyCity': job.ort,
       'jobLocation': job.locationDisplay,
       'formUrl':
           'https://www.arbeitsagentur.de/jobsuche/jobdetail/${job.refnr}',

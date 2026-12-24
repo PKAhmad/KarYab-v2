@@ -95,7 +95,7 @@ void main() {
   }
 
   group('Official Letters voice coverage (Phase 19)', () {
-    testWidgets('voice mode adds speaker buttons across the office step', (
+    testWidgets('voice mode adds speaker buttons across the purpose step', (
       tester,
     ) async {
       await tester.pumpWidget(
@@ -105,8 +105,8 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      // Title, step name, intro listen button, "which office"
-      // heading, four field speakers and the postal note.
+      // Phase 24: purpose is step 1. Title, step name, intro listen
+      // button, purpose heading and purpose option speakers.
       expect(
         find.byIcon(Icons.volume_up_rounded),
         findsAtLeastNWidgets(8),
@@ -123,9 +123,10 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      // Step 1 shows exactly one speaker icon without voice mode:
-      // the intro listen button that predates Phase 19.
-      expect(find.byIcon(Icons.volume_up_rounded), findsOneWidget);
+      // Phase 24: step 1 is the purpose step. Outside voice mode it
+      // has no speaker icons; the pre-Phase-19 intro listen button
+      // remains on the office step (step 2).
+      expect(find.byIcon(Icons.volume_up_rounded), findsNothing);
     });
 
     // The tap-to-speak assertion for an office option lives in

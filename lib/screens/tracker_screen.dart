@@ -123,7 +123,9 @@ class _TrackerScreenState extends State<TrackerScreen> {
     var letterId = app.letterDocumentId;
     final saved = await showDialog<bool>(
       context: context,
-      builder: (ctx) => StatefulBuilder(
+      builder: (ctx) => KDirectionality(
+        language: _lang,
+        child: StatefulBuilder(
         builder: (ctx, setLocal) => AlertDialog(
           title: Text(JobsStrings.linkDocuments(_lang)),
           content: Column(
@@ -177,7 +179,7 @@ class _TrackerScreenState extends State<TrackerScreen> {
             ),
           ],
         ),
-      ),
+      )),
     );
     if (saved != true) return;
     final jobs = KaryabData.jobs;

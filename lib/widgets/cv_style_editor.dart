@@ -211,11 +211,13 @@ Future<void> showCvStyleEditor(
     context: context,
     backgroundColor: Colors.transparent,
     isScrollControlled: true,
-    builder: (ctx) => _CvStyleSheet(
+    builder: (ctx) => KDirectionality(
+        language: language,
+        child: _CvStyleSheet(
       language: language,
       initial: current,
       onChanged: onChanged,
-    ),
+    )),
   );
 }
 

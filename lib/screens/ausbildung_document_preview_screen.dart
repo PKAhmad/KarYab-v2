@@ -362,7 +362,10 @@ class _AusbildungDocumentPreviewScreenState
 
   @override
   Widget build(BuildContext context) {
-    final body = SafeArea(
+    // Phase 24 Directionality sweep.
+    final body = KDirectionality(
+      language: _lang,
+      child: SafeArea(
       top: !widget.embedded,
       child: Column(
         children: [
@@ -394,6 +397,7 @@ class _AusbildungDocumentPreviewScreenState
             ),
           ),
         ],
+      ),
       ),
     );
 
