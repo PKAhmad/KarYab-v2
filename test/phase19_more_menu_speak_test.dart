@@ -98,10 +98,14 @@ void main() {
 
     await tester.tap(find.text('نور'));
     await tester.pumpAndSettle();
-    expect(find.text('نظر واستوئ'), findsOneWidget);
+    // Phase 25: the feedback entry is hidden until its webhook is
+    // configured, so this taps My Cover Letters instead. The
+    // speak-on-tap behaviour under test is unchanged.
+    expect(find.text('نظر واستوئ'), findsNothing);
+    expect(find.text('زما پوښلیکونه'), findsOneWidget);
 
     calls.clear();
-    await tester.tap(find.text('نظر واستوئ'));
+    await tester.tap(find.text('زما پوښلیکونه'));
     // Pump until the speak has run its course, feeding the prepared
     // event if the label has a pre-recorded clip.
     for (var i = 0; i < 40; i++) {

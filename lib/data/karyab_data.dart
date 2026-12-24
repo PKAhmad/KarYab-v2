@@ -1,3 +1,5 @@
+import 'package:shared_preferences/shared_preferences.dart';
+
 import 'app_database.dart';
 import 'legacy_migration.dart';
 import 'profile_store.dart';
@@ -71,6 +73,37 @@ abstract final class KaryabData {
       _documents = null;
       _jobs = null;
       _guides = null;
+    }
+  }
+
+  /// Phase 25: delete ALL user data on this device (Privacy screen).
+  /// Clears every Drift table (profile, documents, letters,
+  /// certificates, saved jobs/searches, applications, job cache,
+  /// guide progress, app meta) and every SharedPreferences key
+  /// except the three pure settings the user needs to keep using
+  /// the app in their language: app_language, voice_mode,
+  /// sound_enabled. The user's own files outside the app (e.g. an
+  /// uploaded CV PDF in their downloads) are theirs and are not
+  /// touched; only the app's reference to them is deleted.
+  static Future<void> deleteAllData() async {
+    final db = _database;
+    if (db != null) {
+      await db.transaction(() async {
+        for (final table in db.allTables) {
+          await db.delete(table).go();
+        }
+      });
+    }
+    final prefs = await SharedPreferences.getInstance();
+    final keep = <String, Object?>{};
+    for (final key in ['app_language', 'voice_mode', 'sound_enabled']) {
+      keep[key] = prefs.get(key);
+    }
+    await prefs.clear();
+    for (final entry in keep.entries) {
+      final value = entry.value;
+      if (value is String) await prefs.setString(entry.key, value);
+      if (value is bool) await prefs.setBool(entry.key, value);
     }
   }
 

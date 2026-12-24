@@ -19,7 +19,8 @@ import '../utils/navigation_helpers.dart';
 import '../widgets/cv_upload_info_sheet.dart';
 import '../widgets/home_dashboard.dart';
 import '../services/account_strings.dart';
-import '../services/guides/guides.dart';
+import '../services/feedback_service.dart';
+import '../services/home_menu_strings.dart';
 import '../services/jobs_strings.dart';
 import '../services/official_letter_strings.dart';
 import '../widgets/feedback_sheet.dart';
@@ -30,6 +31,8 @@ import 'guides_screen.dart';
 import 'my_cvs_screen.dart';
 import 'my_letters_screen.dart';
 import 'official_letters_screen.dart';
+import 'privacy_data_screen.dart';
+import 'settings_screen.dart';
 
 class IntroductionScreen extends StatefulWidget {
   final String language;
@@ -350,22 +353,6 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
     }
   }
 
-  String get _card2Title {
-    switch (_lang) {
-      case 'ps':
-        return 'غواړي چی نژدي کارونه پیدا کړي؟';
-      case 'fa':
-        return 'کارهای نزدیک من را پیدا کنید';
-      case 'ar':
-        return 'ابحث عن وظائف قريبة مني';
-      case 'ur':
-        return 'میرے قریب نوکریاں تلاش کریں';
-      case 'tr':
-        return 'Yakınımdaki İşleri Bulun';
-      default:
-        return 'Find Jobs Near Me';
-    }
-  }
 
   String get _welcomeBack {
     switch (_lang) {
@@ -401,26 +388,6 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
     }
   }
 
-  String get _viewCvLabel {
-    switch (_lang) {
-      case 'ps':
-        return 'زما جوړه شوی CV وګورئ';
-      case 'fa':
-        return 'CV من را ببینید';
-      case 'ar':
-        return 'شاهد CV الخاص بي';
-      case 'ur':
-        return 'میری CV دیکھیں';
-      case 'tr':
-        return 'CV\'mi Görüntüleyin / İndirin';
-      default:
-        return 'View / Download My CV';
-    }
-  }
-
-  // Phase 17: same localized string as _card1Title above (was English-only
-  // until the CEO's 2026-12-01 phone pass).
-  String get _newCvLabel => _card1Title;
 
   String get _cvBadgeLabel {
     switch (_lang) {
@@ -439,56 +406,8 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
     }
   }
 
-  String get _uploadDifferentCvLabel {
-    switch (_lang) {
-      case 'ps':
-        return 'خپله CV اپلوډ کړئ';
-      case 'fa':
-        return 'CV خود را اپلوډ کنید';
-      case 'ar':
-        return 'حمّل CV الخاص بك';
-      case 'ur':
-        return 'اپنی CV اپلوڈ کریں';
-      case 'tr':
-        return 'Kendi CV\'nizi Yükleyin';
-      default:
-        return 'Upload Your own CV';
-    }
-  }
 
-  String get _card3Title {
-    switch (_lang) {
-      case 'ps':
-        return 'زه خپله CV لرم.';
-      case 'fa':
-        return 'من قبلاً CV دارم';
-      case 'ar':
-        return 'عندي CV من قبل';
-      case 'ur':
-        return 'میرے پاس پہلے سے CV ہے';
-      case 'tr':
-        return 'Zaten bir CV\'m var';
-      default:
-        return 'I Already Have a CV';
-    }
-  }
 
-  String get _learnGermanLabel {
-    switch (_lang) {
-      case 'ps':
-        return 'آلمانی زده کړئ';
-      case 'fa':
-        return 'آلمانی یاد بگیرید';
-      case 'ar':
-        return 'تعلم اللغة الألمانية';
-      case 'ur':
-        return 'جرمن زبان سیکھیں';
-      case 'tr':
-        return 'Almanca Öğrenin';
-      default:
-        return 'Learn German';
-    }
-  }
 
   String get _displayName {
     final trimmed = _userName.trim();
@@ -943,13 +862,55 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
                     ),
                   );
                 }),
+                // Phase 25: Settings, Help and Privacy entries.
+                // None of them duplicates a homepage button (the
+                // Phase 17 dedup rule). Help routes to the Guides:
+                // no support email exists in code/config yet.
                 entry(
-                  Icons.feedback_rounded,
-                  JobsStrings.sendFeedback(_lang),
+                  Icons.settings_rounded,
+                  HomeMenuStrings.settings(_lang),
                   () {
-                    showFeedbackSheet(context, language: _lang);
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => SettingsScreen(
+                          language: _lang,
+                          voiceMode: _voiceMode,
+                        ),
+                      ),
+                    );
                   },
                 ),
+                entry(Icons.help_rounded, HomeMenuStrings.help(_lang), () {
+                  _openGuides();
+                }),
+                entry(
+                  Icons.lock_rounded,
+                  HomeMenuStrings.privacyData(_lang),
+                  () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => PrivacyDataScreen(
+                          language: _lang,
+                          voiceMode: _voiceMode,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+                // Phase 25: the feedback entry stays hidden until
+                // its backend webhook is configured (the sheet and
+                // service code remain; entry returns automatically
+                // once Secrets.feedbackWebhookUrl is set).
+                if (FeedbackService().isConfigured)
+                  entry(
+                    Icons.feedback_rounded,
+                    JobsStrings.sendFeedback(_lang),
+                    () {
+                      showFeedbackSheet(context, language: _lang);
+                    },
+                  ),
                 const SizedBox(height: 6),
                 const Text(
                   'KarYab v1.0',
@@ -983,6 +944,206 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
       default:
         return 'No CV found. Please create one first.';
     }
+  }
+
+  // ── Phase 25: task-first home ─────────────────────────────────────────────
+  // One big Find Jobs button (CEO order) leading both home states,
+  // then one shared task tile grid: Create CV / Cover Letter,
+  // Ausbildung, German exams, Official letter, My documents, Use my
+  // own CV (PDF), German courses. Official Letters and the Guides
+  // (German exams) are direct tiles now, discoverable without
+  // expanding the status box. Speaker texts of the pre-existing
+  // tiles are kept verbatim per state so pre-recorded clips still
+  // match; new/renamed tiles speak their label (listed in the
+  // Phase 25 report for the next clip run).
+
+  Widget _findJobsCta() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      child: KPrimaryCta(
+        icon: Icons.search_rounded,
+        label: _findJobsLabel,
+        isRtl: _isRtl,
+        isSelected: _selectedCard == 'jobs',
+        showSpeaker: _showSpeaker,
+        onSpeaker: _showSpeaker
+            ? () => TtsService().speak(
+                _lang == 'ps'
+                    ? 'د خپل ښار نژدي کارونه پیدا کړئ'
+                    : _lang == 'ar'
+                    ? 'ابحث عن وظائف قريبة من مدينتك'
+                    : _lang == 'ur'
+                    ? 'اپنے شہر کے قریب نوکریاں تلاش کریں'
+                    : 'کارهای نزدیک را پیدا کنید',
+                _lang,
+              )
+            : null,
+        onTap: () => _selectCard('jobs', () {
+          Navigator.pushNamed(context, '/jobfinder', arguments: _lang);
+        }),
+      ),
+    );
+  }
+
+  Widget _taskGrid({required bool returning}) {
+    void speakLabel(String label) => TtsService().speak(label, _lang);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      child: GridView.count(
+        crossAxisCount: 2,
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        mainAxisSpacing: 12,
+        crossAxisSpacing: 12,
+        childAspectRatio: _voiceMode ? 0.95 : 1.25,
+        children: [
+          KGridTile(
+            icon: Icons.article_rounded,
+            iconColor: green,
+            label: _card1Title,
+            isRtl: _isRtl,
+            showSpeaker: _showSpeaker,
+            compact: !_voiceMode,
+            onSpeaker: _showSpeaker
+                ? () => TtsService().speak(
+                    returning
+                        ? (_lang == 'ps'
+                              ? 'نوی سییوی جوړ کړئ'
+                              : _lang == 'ar'
+                              ? 'أنشئ CV جديدا'
+                              : _lang == 'ur'
+                              ? 'نئی CV بنائیں'
+                              : 'ایجاد CV جدید')
+                        : (_lang == 'ps'
+                              ? 'آیا غواړی چی د ځان لپاره یوه نوی سییوی جوړ کړي؟'
+                              : _lang == 'ar'
+                              ? 'هل تريد إنشاء CV جديد لنفسك؟'
+                              : _lang == 'ur'
+                              ? 'کیا آپ اپنے لیے نئی CV بنانا چاہتے ہیں؟'
+                              : 'سییوی نو بسازید و کار پیدا کنید'),
+                    _lang,
+                  )
+                : null,
+            onTap: () => _selectCard('cv', _goToQuestionnaire),
+          ),
+          KGridTile(
+            icon: Icons.school_rounded,
+            iconColor: KColors.blue,
+            // "Ausbildung" is always German, never translated; the
+            // subtitle explains it in the UI language (Phase 25).
+            // Shown to voice-mode users too now: it is a core task,
+            // and the speaker button reads it aloud.
+            label: 'Ausbildung',
+            subtitle: HomeMenuStrings.ausbildungSubtitle(_lang),
+            isRtl: _isRtl,
+            showSpeaker: _showSpeaker,
+            compact: !_voiceMode,
+            onSpeaker: _showSpeaker
+                ? () => TtsService().speak(
+                    _lang == 'ps'
+                        ? 'د زده کړې کار ومومئ'
+                        : _lang == 'ar'
+                        ? 'ابحث عن مكان Ausbildung'
+                        : _lang == 'ur'
+                        ? 'Ausbildung کی جگہ تلاش کریں'
+                        : 'کارآموزی پیدا کنید',
+                    _lang,
+                  )
+                : null,
+            onTap: () => _selectCard('ausbildung', () {
+              Navigator.pushNamed(
+                context,
+                '/ausbildung',
+                arguments: {'language': _lang, 'voiceMode': _voiceMode},
+              );
+            }),
+          ),
+          KGridTile(
+            icon: Icons.menu_book_rounded,
+            iconColor: green,
+            label: HomeMenuStrings.germanExams(_lang),
+            isRtl: _isRtl,
+            showSpeaker: _showSpeaker,
+            compact: !_voiceMode,
+            onSpeaker: _showSpeaker
+                ? () => speakLabel(HomeMenuStrings.germanExams(_lang))
+                : null,
+            onTap: () => _selectCard('exams', _openGuides),
+          ),
+          KGridTile(
+            icon: Icons.mark_email_read_rounded,
+            iconColor: green,
+            label: OfficialLetterStrings.title(_lang),
+            isRtl: _isRtl,
+            showSpeaker: _showSpeaker,
+            compact: !_voiceMode,
+            onSpeaker: _showSpeaker
+                ? () => speakLabel(OfficialLetterStrings.title(_lang))
+                : null,
+            onTap: () => _selectCard('letters', _openOfficialLetters),
+          ),
+          KGridTile(
+            icon: Icons.folder_rounded,
+            iconColor: KColors.blue,
+            label: HomeMenuStrings.myDocuments(_lang),
+            isRtl: _isRtl,
+            showSpeaker: _showSpeaker,
+            compact: !_voiceMode,
+            onSpeaker: _showSpeaker
+                ? () => speakLabel(HomeMenuStrings.myDocuments(_lang))
+                : null,
+            onTap: () => _selectCard('documents', _openMyCvs),
+          ),
+          KGridTile(
+            icon: Icons.upload_file_rounded,
+            iconColor: KColors.blue,
+            label: HomeMenuStrings.useOwnCvPdf(_lang),
+            isRtl: _isRtl,
+            showSpeaker: _showSpeaker,
+            compact: !_voiceMode,
+            onSpeaker: _showSpeaker
+                ? () => TtsService().speak(
+                    returning
+                        ? (_lang == 'ps'
+                              ? 'خپله سییوی اپلوډ کړئ'
+                              : _lang == 'ar'
+                              ? 'حمّل CV الخاص بك'
+                              : _lang == 'ur'
+                              ? 'اپنی CV اپلوڈ کریں'
+                              : 'سییوی خود را اپلوډ کنید')
+                        : (_lang == 'ps'
+                              ? 'زه خپله سییوی لرم'
+                              : _lang == 'ar'
+                              ? 'عندي CV من قبل'
+                              : _lang == 'ur'
+                              ? 'میرے پاس پہلے سے CV ہے'
+                              : 'من قبلاً سییوی دارم'),
+                    _lang,
+                  )
+                : null,
+            onTap: () => _selectCard('upload', () => _uploadCv()),
+          ),
+          KGridTile(
+            icon: Icons.translate_rounded,
+            iconColor: KColors.purple,
+            label: HomeMenuStrings.germanCourses(_lang),
+            isRtl: _isRtl,
+            showSpeaker: _showSpeaker,
+            compact: !_voiceMode,
+            onSpeaker: _showSpeaker
+                ? () => speakLabel(HomeMenuStrings.germanCourses(_lang))
+                : null,
+            onTap: () => _selectCard('deutsch', () {
+              Navigator.pushNamed(
+                context,
+                '/deutsch-courses',
+                arguments: {'language': _lang, 'voiceMode': _voiceMode},
+              );
+            }),
+          ),
+        ],
+      ),
+    );
   }
 
   // ── Build ───────────────────────────────────────────────────────────────────
@@ -1108,7 +1269,10 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
                             // Pashto/Dari leaves voiceMode untouched -
                             // that was set explicitly on the education
                             // screen.
-                            final voiceMode = newLang == 'en' || newLang == 'tr'
+                            final voiceMode =
+                                newLang == 'en' ||
+                                    newLang == 'tr' ||
+                                    newLang == 'de'
                                 ? false
                                 : currentVoiceMode;
                             final prefs =
@@ -1189,159 +1353,12 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
                                 const SizedBox(height: 14),
                               ],
 
-                              // ── Phase 9: official letters card for
-                              // users without a dashboard yet (the card
-                              // also lives inside the dashboard itself,
-                              // so it is visible in both home states) ──
-                              if (!_dashHasData) ...[
-                                KGlassCard(
-                                  borderRadius: 24,
-                                  padding: const EdgeInsets.fromLTRB(
-                                    18,
-                                    16,
-                                    18,
-                                    16,
-                                  ),
-                                  onTap: _openOfficialLetters,
-                                  child: Row(
-                                      children: [
-                                        Container(
-                                          width: 44,
-                                          height: 44,
-                                          decoration: BoxDecoration(
-                                            color: green.withValues(
-                                              alpha: 0.16,
-                                            ),
-                                            shape: BoxShape.circle,
-                                          ),
-                                          child: const Icon(
-                                            Icons.mark_email_read_rounded,
-                                            color: green,
-                                            size: 23,
-                                          ),
-                                        ),
-                                        const SizedBox(width: 12),
-                                        Expanded(
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                OfficialLetterStrings.title(
-                                                  _lang,
-                                                ),
-                                                style: TextStyle(
-                                                  fontFamily: karyabFontFamily(
-                                                    _lang,
-                                                  ),
-                                                  color: navy,
-                                                  fontSize: 16,
-                                                  fontWeight: FontWeight.w800,
-                                                ),
-                                              ),
-                                              const SizedBox(height: 2),
-                                              Text(
-                                                OfficialLetterStrings.homeCardSub(
-                                                  _lang,
-                                                ),
-                                                style: TextStyle(
-                                                  fontFamily: karyabFontFamily(
-                                                    _lang,
-                                                  ),
-                                                  color: KColors.textSecondary,
-                                                  fontSize: 12,
-                                                  fontWeight: FontWeight.w600,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        Icon(
-                                          _isRtl
-                                              ? Icons.arrow_back_ios_new_rounded
-                                              : Icons.arrow_forward_ios_rounded,
-                                          color: KColors.textSecondary,
-                                          size: 16,
-                                        ),
-                                      ],
-                                    ),
-                                ),
-                                const SizedBox(height: 14),
-                              ],
-
-                              // ── Phase 11: guides card, same standalone
-                              // treatment as official letters above ──
-                              if (!_dashHasData) ...[
-                                KGlassCard(
-                                  borderRadius: 24,
-                                  padding: const EdgeInsets.fromLTRB(
-                                    18,
-                                    16,
-                                    18,
-                                    16,
-                                  ),
-                                  onTap: _openGuides,
-                                  child: Row(
-                                      children: [
-                                        Container(
-                                          width: 44,
-                                          height: 44,
-                                          decoration: BoxDecoration(
-                                            color: green.withValues(
-                                              alpha: 0.16,
-                                            ),
-                                            shape: BoxShape.circle,
-                                          ),
-                                          child: const Icon(
-                                            Icons.menu_book_rounded,
-                                            color: green,
-                                            size: 23,
-                                          ),
-                                        ),
-                                        const SizedBox(width: 12),
-                                        Expanded(
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                GuideStrings.title(_lang),
-                                                style: TextStyle(
-                                                  fontFamily: karyabFontFamily(
-                                                    _lang,
-                                                  ),
-                                                  color: navy,
-                                                  fontSize: 16,
-                                                  fontWeight: FontWeight.w800,
-                                                ),
-                                              ),
-                                              const SizedBox(height: 2),
-                                              Text(
-                                                GuideStrings.homeCardSub(_lang),
-                                                style: TextStyle(
-                                                  fontFamily: karyabFontFamily(
-                                                    _lang,
-                                                  ),
-                                                  color: KColors.textSecondary,
-                                                  fontSize: 12,
-                                                  fontWeight: FontWeight.w600,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        Icon(
-                                          _isRtl
-                                              ? Icons.arrow_back_ios_new_rounded
-                                              : Icons.arrow_forward_ios_rounded,
-                                          color: KColors.textSecondary,
-                                          size: 16,
-                                        ),
-                                      ],
-                                    ),
-                                ),
-                                const SizedBox(height: 14),
-                              ],
+                              // Phase 25: the standalone official-
+                              // letters and guides cards that used to
+                              // sit here (no-dashboard state) are gone:
+                              // both are now task tiles in the grid
+                              // below, discoverable without expanding
+                              // the status box in both home states.
 
                               // ── State 1: New user ──────────────────────────
                               // Bug fix: this used to gate on _cvCreated alone,
@@ -1354,168 +1371,13 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
                               // used to get back here.
                               if (!_cvCreated && !_ausbildungCvCreated) ...[
 
-                                // Action grid — 2 columns, same tile style and
-                                // educated/uneducated sizing rule as State 2's
-                                // grid below. Educated users additionally get
-                                // the Ausbildung tile (5 tiles total); everyone
-                                // gets Create CV, Find Jobs, Upload CV and
-                                // Deutschkurs.
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 8,
-                                  ),
-                                  child: GridView.count(
-                                    crossAxisCount: 2,
-                                    shrinkWrap: true,
-                                    physics:
-                                        const NeverScrollableScrollPhysics(),
-                                    mainAxisSpacing: 12,
-                                    crossAxisSpacing: 12,
-                                    childAspectRatio: _voiceMode ? 0.95 : 1.25,
-                                    children: [
-                                      KGridTile(
-                                        icon: Icons.article_rounded,
-                                        iconColor: green,
-                                        label: _card1Title,
-                                        isRtl: _isRtl,
-                                        showSpeaker: _showSpeaker,
-                                        compact: !_voiceMode,
-                                        onSpeaker: _showSpeaker
-                                            ? () => TtsService().speak(
-                                                _lang == 'ps'
-                                                    ? 'آیا غواړی چی د ځان لپاره یوه نوی سییوی جوړ کړي؟'
-                                                    : _lang == 'ar'
-                                                    ? 'هل تريد إنشاء CV جديد لنفسك؟'
-                                                    : _lang == 'ur'
-                                                    ? 'کیا آپ اپنے لیے نئی CV بنانا چاہتے ہیں؟'
-                                                    : 'سییوی نو بسازید و کار پیدا کنید',
-                                                _lang,
-                                              )
-                                            : null,
-                                        onTap: () => _selectCard(
-                                          'cv',
-                                          _goToQuestionnaire,
-                                        ),
-                                      ),
-                                      KGridTile(
-                                        icon: Icons.work_rounded,
-                                        iconColor: KColors.blue,
-                                        label: _card2Title,
-                                        isRtl: _isRtl,
-                                        showSpeaker: _showSpeaker,
-                                        compact: !_voiceMode,
-                                        onSpeaker: _showSpeaker
-                                            ? () => TtsService().speak(
-                                                _lang == 'ps'
-                                                    ? 'غواړي چی نژدي کارونه پیدا کړي؟'
-                                                    : _lang == 'ar'
-                                                    ? 'هل تريد البحث عن وظائف قريبة؟'
-                                                    : _lang == 'ur'
-                                                    ? 'کیا آپ قریبی نوکریاں تلاش کرنا چاہتے ہیں؟'
-                                                    : 'کارهای نزدیک من را پیدا کنید',
-                                                _lang,
-                                              )
-                                            : null,
-                                        onTap: () => _selectCard('jobs', () {
-                                          Navigator.pushNamed(
-                                            context,
-                                            '/jobfinder',
-                                            arguments: _lang,
-                                          );
-                                        }),
-                                      ),
-                                      KGridTile(
-                                        icon: Icons.upload_file_rounded,
-                                        iconColor: KColors.blue,
-                                        label: _card3Title,
-                                        isRtl: _isRtl,
-                                        showSpeaker: _showSpeaker,
-                                        compact: !_voiceMode,
-                                        onSpeaker: _showSpeaker
-                                            ? () => TtsService().speak(
-                                                _lang == 'ps'
-                                                    ? 'زه خپله سییوی لرم'
-                                                    : _lang == 'ar'
-                                                    ? 'عندي CV من قبل'
-                                                    : _lang == 'ur'
-                                                    ? 'میرے پاس پہلے سے CV ہے'
-                                                    : 'من قبلاً سییوی دارم',
-                                                _lang,
-                                              )
-                                            : null,
-                                        onTap: () => _selectCard(
-                                          'upload',
-                                          () => _uploadCv(),
-                                        ),
-                                      ),
-                                      if (!_voiceMode)
-                                        KGridTile(
-                                          icon: Icons.school_rounded,
-                                          iconColor: KColors.blue,
-                                          // "Ausbildung" is always German — never
-                                          // translated to PS/FA, same principle
-                                          // as the Job Type filter.
-                                          label: 'Ausbildung',
-                                          isRtl: _isRtl,
-                                          showSpeaker: _showSpeaker,
-                                          compact: true,
-                                          onSpeaker: _showSpeaker
-                                              ? () => TtsService().speak(
-                                                  _lang == 'ps'
-                                                      ? 'د زده کړې کار ومومئ'
-                                                      : _lang == 'ar'
-                                                      ? 'ابحث عن مكان Ausbildung'
-                                                      : _lang == 'ur'
-                                                      ? 'Ausbildung کی جگہ تلاش کریں'
-                                                      : 'کارآموزی پیدا کنید',
-                                                  _lang,
-                                                )
-                                              : null,
-                                          onTap: () =>
-                                              _selectCard('ausbildung', () {
-                                                Navigator.pushNamed(
-                                                  context,
-                                                  '/ausbildung',
-                                                  arguments: {
-                                                    'language': _lang,
-                                                    'voiceMode': _voiceMode,
-                                                  },
-                                                );
-                                              }),
-                                        ),
-                                      KGridTile(
-                                        icon: Icons.translate_rounded,
-                                        iconColor: KColors.purple,
-                                        label: _learnGermanLabel,
-                                        isRtl: _isRtl,
-                                        showSpeaker: _showSpeaker,
-                                        compact: !_voiceMode,
-                                        onSpeaker: _showSpeaker
-                                            ? () => TtsService().speak(
-                                                _lang == 'ps'
-                                                    ? 'آلمانی زده کړئ'
-                                                    : _lang == 'ar'
-                                                    ? 'تعلم اللغة الألمانية'
-                                                    : _lang == 'ur'
-                                                    ? 'جرمن زبان سیکھیں'
-                                                    : 'آلمانی یاد بگیرید',
-                                                _lang,
-                                              )
-                                            : null,
-                                        onTap: () => _selectCard('deutsch', () {
-                                          Navigator.pushNamed(
-                                            context,
-                                            '/deutsch-courses',
-                                            arguments: {
-                                              'language': _lang,
-                                              'voiceMode': _voiceMode,
-                                            },
-                                          );
-                                        }),
-                                      ),
-                                    ],
-                                  ),
-                                ),
+                                // Phase 25: task-first home. The big
+                                // Find Jobs button (CEO order) now
+                                // leads both home states, then the
+                                // shared task tile grid.
+                                _findJobsCta(),
+                                const SizedBox(height: 14),
+                                _taskGrid(returning: false),
                               ],
 
                               // ── State 2: Returning user ────────────────────
@@ -1634,195 +1496,11 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
 
                                 const SizedBox(height: 12),
 
-                                // Search bar — Find Jobs (primary filled)
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 8,
-                                  ),
-                                  child: KPrimaryCta(
-                                    icon: Icons.search_rounded,
-                                    label: _findJobsLabel,
-                                    isRtl: _isRtl,
-                                    isSelected: _selectedCard == 'jobs',
-                                    showSpeaker: _showSpeaker,
-                                    onSpeaker: _showSpeaker
-                                        ? () => TtsService().speak(
-                                            _lang == 'ps'
-                                                ? 'د خپل ښار نژدي کارونه پیدا کړئ'
-                                                : _lang == 'ar'
-                                                ? 'ابحث عن وظائف قريبة من مدينتك'
-                                                : _lang == 'ur'
-                                                ? 'اپنے شہر کے قریب نوکریاں تلاش کریں'
-                                                : 'کارهای نزدیک را پیدا کنید',
-                                            _lang,
-                                          )
-                                        : null,
-                                    onTap: () => _selectCard('jobs', () {
-                                      Navigator.pushNamed(
-                                        context,
-                                        '/jobfinder',
-                                        arguments: _lang,
-                                      );
-                                    }),
-                                  ),
-                                ),
-
+                                // Phase 25: same task-first layout
+                                // as the new-user state.
+                                _findJobsCta(),
                                 const SizedBox(height: 14),
-
-                                // Action grid — 2 columns. Ausbildung is
-                                // restricted to educated users (voiceMode ==
-                                // false); uneducated users get a clean 2x2 of
-                                // the remaining four tiles.
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 8,
-                                  ),
-                                  child: GridView.count(
-                                    crossAxisCount: 2,
-                                    shrinkWrap: true,
-                                    physics:
-                                        const NeverScrollableScrollPhysics(),
-                                    mainAxisSpacing: 12,
-                                    crossAxisSpacing: 12,
-                                    // Educated users get a 5th tile (Ausbildung)
-                                    // so their tiles need to be flatter/smaller
-                                    // to still fit one screen; uneducated stays
-                                    // at its current size.
-                                    childAspectRatio: _voiceMode ? 0.95 : 1.25,
-                                    children: [
-                                      KGridTile(
-                                        icon: Icons.add_circle_outline_rounded,
-                                        iconColor: green,
-                                        label: _newCvLabel,
-                                        isRtl: _isRtl,
-                                        showSpeaker: _showSpeaker,
-                                        compact: !_voiceMode,
-                                        onSpeaker: _showSpeaker
-                                            ? () => TtsService().speak(
-                                                _lang == 'ps'
-                                                    ? 'نوی سییوی جوړ کړئ'
-                                                    : _lang == 'ar'
-                                                    ? 'أنشئ CV جديدا'
-                                                    : _lang == 'ur'
-                                                    ? 'نئی CV بنائیں'
-                                                    : 'ایجاد CV جدید',
-                                                _lang,
-                                              )
-                                            : null,
-                                        onTap: _goToQuestionnaire,
-                                      ),
-                                      KGridTile(
-                                        icon: Icons.description_rounded,
-                                        iconColor: green,
-                                        label: _viewCvLabel,
-                                        isRtl: _isRtl,
-                                        showSpeaker: _showSpeaker,
-                                        compact: !_voiceMode,
-                                        onSpeaker: _showSpeaker
-                                            ? () => TtsService().speak(
-                                                _lang == 'ps'
-                                                    ? 'زما جوړه شوی سییوی ښکاره کړی'
-                                                    : _lang == 'ar'
-                                                    ? 'شاهد CV الخاص بي'
-                                                    : _lang == 'ur'
-                                                    ? 'میری CV دیکھیں'
-                                                    : 'سییوی من را ببینید',
-                                                _lang,
-                                              )
-                                            : null,
-                                        onTap: () {
-                                          _openSavedCv();
-                                        },
-                                      ),
-                                      KGridTile(
-                                        icon: Icons.upload_file_rounded,
-                                        iconColor: KColors.blue,
-                                        label: _uploadDifferentCvLabel,
-                                        isRtl: _isRtl,
-                                        showSpeaker: _showSpeaker,
-                                        compact: !_voiceMode,
-                                        onSpeaker: _showSpeaker
-                                            ? () => TtsService().speak(
-                                                _lang == 'ps'
-                                                    ? 'خپله سییوی اپلوډ کړئ'
-                                                    : _lang == 'ar'
-                                                    ? 'حمّل CV الخاص بك'
-                                                    : _lang == 'ur'
-                                                    ? 'اپنی CV اپلوڈ کریں'
-                                                    : 'سییوی خود را اپلوډ کنید',
-                                                _lang,
-                                              )
-                                            : null,
-                                        onTap: () => _uploadCv(),
-                                      ),
-                                      if (!_voiceMode)
-                                        KGridTile(
-                                          icon: Icons.school_rounded,
-                                          iconColor: KColors.blue,
-                                          // "Ausbildung" is always German —
-                                          // never translated to PS/FA, same
-                                          // principle as the Job Type filter.
-                                          label: 'Ausbildung',
-                                          isRtl: _isRtl,
-                                          showSpeaker: _showSpeaker,
-                                          compact: true,
-                                          onSpeaker: _showSpeaker
-                                              ? () => TtsService().speak(
-                                                  _lang == 'ps'
-                                                      ? 'د زده کړې کار ومومئ'
-                                                      : _lang == 'ar'
-                                                      ? 'ابحث عن مكان Ausbildung'
-                                                      : _lang == 'ur'
-                                                      ? 'Ausbildung کی جگہ تلاش کریں'
-                                                      : 'کارآموزی پیدا کنید',
-                                                  _lang,
-                                                )
-                                              : null,
-                                          onTap: () =>
-                                              _selectCard('ausbildung', () {
-                                                Navigator.pushNamed(
-                                                  context,
-                                                  '/ausbildung',
-                                                  arguments: {
-                                                    'language': _lang,
-                                                    'voiceMode': _voiceMode,
-                                                  },
-                                                );
-                                              }),
-                                        ),
-                                      KGridTile(
-                                        icon: Icons.translate_rounded,
-                                        iconColor: KColors.purple,
-                                        label: _learnGermanLabel,
-                                        isRtl: _isRtl,
-                                        showSpeaker: _showSpeaker,
-                                        compact: !_voiceMode,
-                                        onSpeaker: _showSpeaker
-                                            ? () => TtsService().speak(
-                                                _lang == 'ps'
-                                                    ? 'آلمانی زده کړئ'
-                                                    : _lang == 'ar'
-                                                    ? 'تعلم اللغة الألمانية'
-                                                    : _lang == 'ur'
-                                                    ? 'جرمن زبان سیکھیں'
-                                                    : 'آلمانی یاد بگیرید',
-                                                _lang,
-                                              )
-                                            : null,
-                                        onTap: () => _selectCard('deutsch', () {
-                                          Navigator.pushNamed(
-                                            context,
-                                            '/deutsch-courses',
-                                            arguments: {
-                                              'language': _lang,
-                                              'voiceMode': _voiceMode,
-                                            },
-                                          );
-                                        }),
-                                      ),
-                                    ],
-                                  ),
-                                ),
+                                _taskGrid(returning: true),
                               ],
                             ],
                           ),

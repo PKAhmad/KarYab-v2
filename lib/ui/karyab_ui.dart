@@ -388,6 +388,10 @@ class KLanguageDropdown extends StatelessWidget {
     ('ur', 'اردو', 'Urdu'),
     ('tr', 'Türkçe', 'Turkish'),
     ('en', 'English', 'English'),
+    // Phase 25: German was missing from the dropdown (welcome card
+    // had it since Phase 21), so German users could not re-select
+    // their language here or in Settings.
+    ('de', 'Deutsch', 'German'),
   ];
 
   String get _label {
@@ -402,6 +406,8 @@ class KLanguageDropdown extends StatelessWidget {
         return 'UR';
       case 'tr':
         return 'TR';
+      case 'de':
+        return 'DE';
       default:
         return 'EN';
     }
@@ -615,6 +621,10 @@ class KGridTile extends StatelessWidget {
   final IconData icon;
   final Color iconColor;
   final String label;
+
+  /// Phase 25: optional short explanation under the label (used by
+  /// the always-German "Ausbildung" tile). Same tile style.
+  final String? subtitle;
   final bool isRtl;
   final bool showSpeaker;
   final VoidCallback? onSpeaker;
@@ -626,6 +636,7 @@ class KGridTile extends StatelessWidget {
     required this.icon,
     required this.iconColor,
     required this.label,
+    this.subtitle,
     required this.isRtl,
     this.showSpeaker = false,
     this.onSpeaker,
@@ -696,6 +707,23 @@ class KGridTile extends StatelessWidget {
                           height: 1.25,
                         ),
                       ),
+                      if (subtitle != null) ...[
+                        const SizedBox(height: 2),
+                        Text(
+                          subtitle!,
+                          textDirection:
+                              isRtl ? TextDirection.rtl : TextDirection.ltr,
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: KColors.textSecondary,
+                            fontSize: fontSize - 1.5,
+                            fontWeight: FontWeight.w600,
+                            height: 1.2,
+                          ),
+                        ),
+                      ],
                     ],
                   ),
                 ),

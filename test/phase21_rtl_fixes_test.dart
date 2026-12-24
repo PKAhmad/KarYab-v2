@@ -360,18 +360,20 @@ void main() {
       await tester.tap(find.text('نور'));
       await tester.pumpAndSettle();
 
-      final feedback = find.text('نظر واستوئ');
-      expect(feedback, findsOneWidget);
+      // Phase 25: feedback entry hidden until configured; the
+      // Settings entry carries the same RTL check.
+      final settings = find.text('تنظیمات');
+      expect(settings, findsOneWidget);
       final directionality = tester.widget<Directionality>(
         find
-            .ancestor(of: feedback, matching: find.byType(Directionality))
+            .ancestor(of: settings, matching: find.byType(Directionality))
             .first,
       );
       expect(directionality.textDirection, TextDirection.rtl);
       // Leading icon sits right of the label in RTL.
       final iconCenter =
-          tester.getCenter(find.byIcon(Icons.feedback_rounded));
-      final textCenter = tester.getCenter(feedback);
+          tester.getCenter(find.byIcon(Icons.settings_rounded));
+      final textCenter = tester.getCenter(settings);
       expect(iconCenter.dx, greaterThan(textCenter.dx));
 
       await db.close();

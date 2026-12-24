@@ -4,6 +4,7 @@ import '../ui/karyab_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../services/analytics_service.dart';
+import '../services/home_menu_strings.dart';
 import '../services/tts_service.dart';
 import '../utils/navigation_helpers.dart';
 
@@ -46,6 +47,11 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   /// settings on Continue; the education answer can still force
   /// voice on for users who cannot read (see education_screen).
   bool _voiceGuidance = true;
+
+  /// Phase 25: onboarding trust note, shown once. Defaults to
+  /// shown until the stored flag says it was already seen, so a
+  /// first run always sees it.
+  bool _trustNoteSeen = false;
 
   LanguageOption get _selected =>
       languages.firstWhere((o) => o.id == selectedLanguage);
@@ -179,11 +185,22 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   void initState() {
     super.initState();
     AnalyticsService().logScreen('welcome');
+    SharedPreferences.getInstance().then((prefs) {
+      if (mounted) {
+        setState(
+          () => _trustNoteSeen =
+              prefs.getBool('trust_note_shown') ?? false,
+        );
+      }
+    });
   }
 
   Future<void> _onContinue() async {
     final langCode = _langCode;
     AnalyticsService().logLanguageSelected(langCode);
+    // Phase 25: the trust note has been shown; do not show it again.
+    final trustPrefs = await SharedPreferences.getInstance();
+    await trustPrefs.setBool('trust_note_shown', true);
 
     // Voice languages always go to Education first; Education itself
     // decides whether to route through Permissions (first run only)
@@ -327,6 +344,41 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                           ],
                           const SizedBox(height: 10),
                           const _InfoBox(),
+                          // Phase 25: onboarding trust note, shown
+                          // once, in the selected language.
+                          if (!_trustNoteSeen) ...[
+                            const SizedBox(height: 10),
+                            Directionality(
+                              textDirection: _selected.nativeIsRtl
+                                  ? TextDirection.rtl
+                                  : TextDirection.ltr,
+                              child: Row(
+                                crossAxisAlignment:
+                                    CrossAxisAlignment.start,
+                                children: [
+                                  const Icon(
+                                    Icons.lock_rounded,
+                                    color: Color(0xFF147C20),
+                                    size: 16,
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Expanded(
+                                    child: Text(
+                                      HomeMenuStrings.trustNote(
+                                        _langCode,
+                                      ),
+                                      style: const TextStyle(
+                                        color: Color(0xFF65738A),
+                                        fontSize: 11.5,
+                                        height: 1.4,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
                           const SizedBox(height: 10),
                           _ContinueButton(
                             label: _continueLabel,

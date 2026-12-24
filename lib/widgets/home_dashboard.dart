@@ -318,6 +318,16 @@ class _HomeDashboardState extends State<HomeDashboard> {
   bool get _isRtl =>
       language == 'ps' || language == 'fa' || language == 'ar' || language == 'ur';
 
+  /// Phase 25: a brand-new user (no profile progress, no saved
+  /// jobs, no applications, no unfinished CV) keeps the one-row
+  /// status, but the empty count blocks are hidden until there is
+  /// real progress to show. Returning users see today's behaviour.
+  bool get _isNewUser =>
+      widget.profilePercent == 0 &&
+      (widget.savedJobsCount ?? 0) == 0 &&
+      (widget.applicationsCount ?? 0) == 0 &&
+      widget.continueName == null;
+
   TextStyle _style(double size, FontWeight weight, Color color) {
     return TextStyle(
       fontFamily: karyabFontFamily(language),
@@ -359,10 +369,11 @@ class _HomeDashboardState extends State<HomeDashboard> {
                     const SizedBox(height: 14),
                     _guidesCard(),
                   ],
-                  if ((widget.savedJobsCount != null &&
-                          widget.onSavedJobs != null) ||
-                      (widget.applicationsCount != null &&
-                          widget.onTracker != null)) ...[
+                  if (!_isNewUser &&
+                      ((widget.savedJobsCount != null &&
+                              widget.onSavedJobs != null) ||
+                          (widget.applicationsCount != null &&
+                              widget.onTracker != null))) ...[
                     const SizedBox(height: 14),
                     _summaryRow(),
                   ],
@@ -427,7 +438,7 @@ class _HomeDashboardState extends State<HomeDashboard> {
               ],
             ),
           ),
-          if (widget.applicationsCount != null) ...[
+          if (!_isNewUser && widget.applicationsCount != null) ...[
             const SizedBox(width: 8),
             _countSegment(
               icon: Icons.fact_check_rounded,
@@ -435,7 +446,7 @@ class _HomeDashboardState extends State<HomeDashboard> {
               label: JobsStrings.myApplications(language),
             ),
           ],
-          if (widget.savedJobsCount != null) ...[
+          if (!_isNewUser && widget.savedJobsCount != null) ...[
             const SizedBox(width: 8),
             _countSegment(
               icon: Icons.bookmark_rounded,

@@ -153,12 +153,14 @@ void main() {
       await pumpHome(tester, voice: true);
       await tester.tap(find.text('نور'));
       await tester.pumpAndSettle();
+      // Phase 25: Account, My Cover Letters, Settings, Help and
+      // Privacy entries (feedback hidden until its webhook exists).
       expect(
         find.descendant(
           of: find.byType(ListTile),
           matching: find.byIcon(Icons.volume_up_rounded),
         ),
-        findsNWidgets(3),
+        findsNWidgets(5),
       );
       // The tap-to-speak assertion lives in
       // phase19_more_menu_speak_test.dart (same singleton reason as

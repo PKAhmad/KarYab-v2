@@ -23,9 +23,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 //     language dropdown and the sound toggle sit ON TOP OF ALL,
 //     above the Karyab name box. The name box still sits above the
 //     official-letters and guides cards.
-//  2. The top two cards (official letters, guides, in the state a
-//     fresh install shows) are real glass buttons (KGlassCard with a
-//     tap action, the kit's button widget) and still navigate.
+//  2. Phase 25: official letters and German exams (guides) are
+//     task tiles in the home grid, below the name box, and still
+//     navigate. (They were full-width cards before Phase 25.)
 //  3. No overflow at 360px width and text scale 1.3, EN and PS.
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -112,22 +112,24 @@ void main() {
         lessThan(nameTop),
       );
       expect(nameTop, lessThan(topOf(tester, find.text('Official letters'))));
-      expect(nameTop, lessThan(topOf(tester, find.text('Guides'))));
+      expect(nameTop, lessThan(topOf(tester, find.text('German exams'))));
 
-      // Both top cards are KGlassCard buttons with a real tap action.
-      for (final title in ['Official letters', 'Guides']) {
-        final card = tester.widget<KGlassCard>(
+      // Both tiles are KGridTile buttons with a real tap action.
+      for (final title in ['Official letters', 'German exams']) {
+        final tile = tester.widget<KGridTile>(
           find
               .ancestor(
                 of: find.text(title),
-                matching: find.byType(KGlassCard),
+                matching: find.byType(KGridTile),
               )
               .first,
         );
-        expect(card.onTap, isNotNull, reason: '$title must be a button');
+        expect(tile.onTap, isNotNull, reason: '$title must be a button');
       }
 
       // And they still navigate to their modules.
+      await tester.ensureVisible(find.text('Official letters'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Official letters'));
       await tester.pumpAndSettle();
       expect(find.byType(OfficialLettersScreen), findsOneWidget);
@@ -135,7 +137,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(IntroductionScreen), findsOneWidget);
 
-      await tester.tap(find.text('Guides'));
+      await tester.ensureVisible(find.text('German exams'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('German exams'));
       await tester.pumpAndSettle();
       expect(find.byType(GuidesScreen), findsOneWidget);
     });
