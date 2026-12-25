@@ -836,9 +836,8 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
       // Phase 27 fencing: fixed intro text is clip-only; the generated
       // letter and its explanation contain user data, so they are the
       // dynamic (Azure) path.
-      // Phase 28: dynamic letter/explanation reading falls back to
-      // the offline device voice and reports honestly when the phone
-      // has no voice for the language.
+      // Phase 31: no phone-installed voice is consulted; dynamic
+      // reading is Azure (when configured) or honest feedback.
       onPressed: () => dynamic
           ? speakDynamicWithFeedback(context, text, speakLang, lang)
           : TtsService().speak(text, speakLang),
@@ -1641,6 +1640,10 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
     if (d == null) return const SizedBox.shrink();
     final letter = buildOfficialLetter(d);
     final explanation = officialLetterExplanation(lang, d);
+    // Phase 31: explanation audio is the prerecorded generic clip
+    // (ps/fa/ar/ur); on-screen text above stays specific.
+    final genericExplanation =
+        officialLetterExplanationGeneric(lang, d.purpose);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -1719,7 +1722,8 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
               ),
               Align(
                 alignment: AlignmentDirectional.centerEnd,
-                child: _listenButton(explanation, lang, lang, dynamic: true),
+                child: _listenButton(genericExplanation ?? explanation, lang, lang,
+                    dynamic: genericExplanation == null),
               ),
             ],
           ),

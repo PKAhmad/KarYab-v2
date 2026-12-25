@@ -4,7 +4,6 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../config/secrets.dart';
-import 'device_tts.dart';
 import 'prerecorded_voice.dart';
 
 /// Phase 27 (owner decision 2026-12-24): how a speak request is served.
@@ -13,12 +12,13 @@ import 'prerecorded_voice.dart';
 /// (job cards/details, letter explanations with user data, the generated
 /// German letter, typed Other language names, personalised phrase
 /// additions) via [TtsService.speakDynamic].
-/// Phase 28 (CEO phone test): when Azure is unavailable (no key yet,
-/// error, offline), dynamic texts fall back to a verified OFFLINE
-/// device voice in the same language; if the phone has none, the
-/// caller is told so it can show honest feedback instead of a dead
-/// button. Fixed texts never use Azure or the device voice.
-enum SpeakRoute { clip, azureDynamic, deviceDynamic, silent }
+/// Phase 31 (CEO rule 2026-12-25): "The app shouldn't look for
+/// language in the phone installed or not." The Phase 28 offline
+/// device-voice fallback is removed: voice comes only from the app
+/// (prerecorded clips, later Azure for dynamic texts). When neither
+/// can speak, the caller is told so it can show honest feedback
+/// instead of a dead button.
+enum SpeakRoute { clip, azureDynamic, silent }
 
 class TtsService {
   static final TtsService _instance = TtsService._internal();
@@ -32,10 +32,6 @@ class TtsService {
   }
 
   final AudioPlayer _player = AudioPlayer();
-
-  /// Phase 28: offline device voice fallback for dynamic texts.
-  /// Injectable for tests; production uses the Android channel.
-  DeviceTts deviceTts = MethodChannelDeviceTts();
 
   /// Phase 28: Azure key override for tests (null = configured key).
   String? azureKeyOverride;
@@ -81,20 +77,6 @@ class TtsService {
     'ur': 'ur-PK',
     'tr': 'tr-TR',
     'en': 'de-DE',
-    'de': 'de-DE',
-  };
-
-  /// Device-voice locales (Phase 28). Unlike the Azure map above,
-  /// English really is English here; Dari uses the Persian device
-  /// voice when present (same language, Iranian accent), never a
-  /// different language.
-  static const Map<String, String> deviceLocales = {
-    'ps': 'ps-AF',
-    'fa': 'fa-IR',
-    'ar': 'ar',
-    'ur': 'ur-PK',
-    'tr': 'tr-TR',
-    'en': 'en',
     'de': 'de-DE',
   };
 
@@ -158,12 +140,10 @@ class TtsService {
     required bool hasClip,
     required bool dynamic,
     required bool hasAzureKey,
-    bool hasDeviceVoice = false,
   }) {
     if (hasClip) return SpeakRoute.clip;
     if (!dynamic) return SpeakRoute.silent;
     if (hasAzureKey) return SpeakRoute.azureDynamic;
-    if (hasDeviceVoice) return SpeakRoute.deviceDynamic;
     return SpeakRoute.silent;
   }
 
@@ -174,17 +154,18 @@ class TtsService {
 
   /// Fixed UI text: prerecorded clip only. No clip means silence until
   /// the text is recorded (Phase 27 fencing); never an Azure call and
-  /// never the device voice. Returns true when a clip was started.
+  /// never a phone-installed voice (Phase 31). Returns true when a
+  /// clip was started.
   Future<bool> speak(String text, String language) =>
       _speak(text, language, dynamic: false);
 
   /// Dynamic text that cannot be prerecorded (job title/company, letter
   /// explanation containing user data, generated German letter, typed
   /// language name, personalised phrase). Clip first if one happens to
-  /// match, then Azure when a key is configured, then the verified
-  /// offline device voice in the same language (Phase 28). Returns
-  /// false when nothing could speak, so the caller can show honest
-  /// feedback instead of leaving a dead button.
+  /// match, then Azure when a key is configured. No phone-installed
+  /// voice is ever consulted (Phase 31 CEO rule). Returns false when
+  /// nothing could speak, so the caller can show honest feedback
+  /// instead of leaving a dead button.
   Future<bool> speakDynamic(String text, String language) =>
       _speak(text, language, dynamic: true);
 
@@ -205,21 +186,10 @@ class TtsService {
     final myRequestId = _requestId;
 
     final asset = prerecordedVoiceAsset(language, text);
-    // Phase 28: device-voice availability is only worth an async
-    // platform check when it can actually be used (dynamic text, no
-    // clip, no Azure key). With a key, Azure runs first and the
-    // device voice is the fallback if Azure fails.
-    var hasDeviceVoice = false;
-    if (dynamic && asset == null && !_hasAzureKey) {
-      hasDeviceVoice =
-          await deviceTts.hasOfflineVoice(deviceLocales[language] ?? language);
-      if (myRequestId != _requestId) return false;
-    }
     final route = resolveRoute(
       hasClip: asset != null,
       dynamic: dynamic,
       hasAzureKey: _hasAzureKey,
-      hasDeviceVoice: hasDeviceVoice,
     );
     switch (route) {
       case SpeakRoute.silent:
@@ -237,8 +207,6 @@ class TtsService {
           if (myRequestId == _requestId) _setPlaying(false);
           return false;
         }
-      case SpeakRoute.deviceDynamic:
-        return _speakOnDevice(text, language, myRequestId);
       case SpeakRoute.azureDynamic:
         break;
     }
@@ -287,40 +255,25 @@ class TtsService {
       }
       if (myRequestId == _requestId) _setPlaying(false);
     } catch (_) {
-      // Azure unreachable or error: fall through to the offline
-      // device voice below (Phase 28) instead of staying silent.
+      // Azure unreachable or error: honest false; no phone voice is
+      // consulted as a fallback (Phase 31 CEO rule).
       if (myRequestId == _requestId) _setPlaying(false);
     }
-    if (myRequestId != _requestId) return false;
-    return _speakOnDevice(text, language, myRequestId);
-  }
-
-  /// Phase 28: speak with the phone's offline voice in the same
-  /// language. False when the phone has no such voice; the caller
-  /// shows honest feedback. Never switches language.
-  Future<bool> _speakOnDevice(
-      String text, String language, int myRequestId) async {
-    final locale = deviceLocales[language] ?? language;
-    if (!await deviceTts.hasOfflineVoice(locale)) return false;
-    if (myRequestId != _requestId) return false;
-    _setPlaying(true);
-    final ok = await deviceTts.speak(text, locale);
-    if (!ok && myRequestId == _requestId) _setPlaying(false);
-    return ok;
+    return false;
   }
 
   Future<void> stop() async {
     _requestId++;
     _setPlaying(false);
     await _player.stop();
-    await deviceTts.stop();
   }
 }
 
-/// Phase 28: dynamic speak with honest feedback. When nothing can
-/// speak the text on this phone (no clip, no Azure key, no offline
-/// device voice in that language), a snackbar in the UI language says
-/// so instead of leaving a dead button (CEO phone test).
+/// Dynamic speak with honest feedback. When the app has no voice for
+/// the text yet (no clip, no Azure key), a snackbar in the UI
+/// language says so instead of leaving a dead button. Wording is
+/// about the app's voice, never the phone's installed languages
+/// (Phase 31 CEO rule).
 Future<void> speakDynamicWithFeedback(
   BuildContext context,
   String text,
@@ -335,5 +288,32 @@ Future<void> speakDynamicWithFeedback(
         duration: const Duration(seconds: 4),
       ),
     );
+  }
+}
+
+/// Honest feedback when the app has no voice for a dynamic text yet
+/// (no clip and Azure not configured). Phase 31 wording: about the
+/// app, not about languages installed on the phone. New ps/fa/ar/ur/
+/// tr/de strings need CEO proofread.
+class VoiceUnavailableStrings {
+  const VoiceUnavailableStrings._();
+
+  static String message(String lang) {
+    switch (lang) {
+      case 'ps':
+        return 'د دې لپاره غږ لا نشته.';
+      case 'fa':
+        return 'صدای این هنوز موجود نیست.';
+      case 'ar':
+        return 'صوت هذا غير متوفر بعد.';
+      case 'ur':
+        return 'اس کے لیے آواز ابھی موجود نہیں ہے۔';
+      case 'tr':
+        return 'Bunun için ses henüz yok.';
+      case 'de':
+        return 'Die Stimme dafür ist noch nicht verfügbar.';
+      default:
+        return 'Voice for this is not available yet.';
+    }
   }
 }

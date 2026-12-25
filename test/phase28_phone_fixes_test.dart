@@ -5,7 +5,6 @@ import 'package:flutter_email_sender/flutter_email_sender.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:karyab/screens/welcome_screen.dart';
 import 'package:karyab/services/application_email_send.dart';
-import 'package:karyab/services/device_tts.dart';
 import 'package:karyab/services/official_letter_strings.dart';
 import 'package:karyab/services/prerecorded_voice.dart';
 import 'package:karyab/services/tts_service.dart';
@@ -15,26 +14,6 @@ import 'package:karyab/services/tts_service.dart';
 // 2. Official Letters Pashto/Dari voice silent (clips never recorded).
 // 3. Created letter could not be heard (dynamic path had no fallback).
 // 4. Application email recipient missing in Gmail (share sheet/mailto).
-
-class FakeDeviceTts implements DeviceTts {
-  FakeDeviceTts(this.offlineLocales);
-  final Set<String> offlineLocales;
-  final List<(String, String)> spoken = [];
-
-  @override
-  Future<bool> hasOfflineVoice(String locale) async =>
-      offlineLocales.contains(locale);
-
-  @override
-  Future<bool> speak(String text, String locale) async {
-    if (!offlineLocales.contains(locale)) return false;
-    spoken.add((text, locale));
-    return true;
-  }
-
-  @override
-  Future<void> stop() async {}
-}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -124,14 +103,13 @@ void main() {
       );
     });
 
-    test('fixed texts never route to Azure or device voice', () {
+    test('fixed texts never route to Azure (Phase 31: no phone voice)', () {
       for (final lang in ['ps', 'fa', 'ar', 'ur', 'tr', 'en', 'de']) {
         expect(
           TtsService.resolveRoute(
             hasClip: false,
             dynamic: false,
             hasAzureKey: true,
-            hasDeviceVoice: true,
           ),
           SpeakRoute.silent,
           reason: lang,
@@ -140,83 +118,58 @@ void main() {
     });
   });
 
-  group('Defect 3: dynamic voice fallback chain', () {
-    test('route order: clip, Azure, device, silent', () {
+  group('Defect 3: dynamic voice (Phase 31 app-only rule)', () {
+    // Phase 31 (CEO 2026-12-25): the app must not look for languages
+    // installed on the phone. The Phase 28 device-voice fallback was
+    // removed; dynamic texts are clip -> Azure -> honest false.
+    test('route order: clip, Azure, silent (never device)', () {
       expect(
         TtsService.resolveRoute(
-            hasClip: true,
-            dynamic: true,
-            hasAzureKey: true,
-            hasDeviceVoice: true),
+            hasClip: true, dynamic: true, hasAzureKey: true),
         SpeakRoute.clip,
       );
       expect(
         TtsService.resolveRoute(
-            hasClip: false,
-            dynamic: true,
-            hasAzureKey: true,
-            hasDeviceVoice: true),
+            hasClip: false, dynamic: true, hasAzureKey: true),
         SpeakRoute.azureDynamic,
       );
       expect(
         TtsService.resolveRoute(
-            hasClip: false,
-            dynamic: true,
-            hasAzureKey: false,
-            hasDeviceVoice: true),
-        SpeakRoute.deviceDynamic,
+            hasClip: false, dynamic: true, hasAzureKey: false),
+        SpeakRoute.silent,
       );
       expect(
         TtsService.resolveRoute(
-            hasClip: false,
-            dynamic: true,
-            hasAzureKey: false,
-            hasDeviceVoice: false),
+            hasClip: false, dynamic: false, hasAzureKey: true),
         SpeakRoute.silent,
       );
     });
 
-    test('speakDynamic uses offline device voice per language, '
-        'honest false when none', () async {
+    test('speakDynamic without Azure key is honest false in every '
+        'language, German letter included', () async {
       final tts = TtsService();
-      final originalDevice = tts.deviceTts;
       final originalKey = tts.azureKeyOverride;
-      addTearDown(() {
-        tts.deviceTts = originalDevice;
-        tts.azureKeyOverride = originalKey;
-      });
+      addTearDown(() => tts.azureKeyOverride = originalKey);
       tts.azureKeyOverride = '';
       tts.setSoundEnabled(true);
-
-      // Typical phone: German/English/Turkish/Arabic/Urdu offline
-      // voices present, Pashto/Dari absent.
-      final fake = FakeDeviceTts({'de-DE', 'en', 'tr-TR', 'ar', 'ur-PK'});
-      tts.deviceTts = fake;
-
       const letter = 'Sehr geehrte Damen und Herren, hiermit beantrage '
           'ich eine Arbeitserlaubnis.';
-      expect(await tts.speakDynamic(letter, 'de'), isTrue);
-      expect(fake.spoken.last, (letter, 'de-DE'));
-
-      for (final lang in ['en', 'tr', 'ar', 'ur']) {
-        expect(await tts.speakDynamic('dynamic text $lang', lang), isTrue,
+      expect(await tts.speakDynamic(letter, 'de'), isFalse);
+      for (final lang in ['ps', 'fa', 'ar', 'ur', 'tr', 'en']) {
+        expect(await tts.speakDynamic('dynamic text $lang', lang), isFalse,
             reason: lang);
-        expect(fake.spoken.last.$2, TtsService.deviceLocales[lang]);
       }
-      // No Pashto/Dari device voice: honest false, nothing spoken in
-      // a wrong language.
-      final before = fake.spoken.length;
-      expect(await tts.speakDynamic('د کار اجازه', 'ps'), isFalse);
-      expect(await tts.speakDynamic('اجازه کار', 'fa'), isFalse);
-      expect(fake.spoken.length, before);
     });
 
-    test('unavailable message exists in all 7 languages', () {
+    test('unavailable message exists in all 7 languages, app wording',
+        () {
       for (final lang in ['ps', 'fa', 'ar', 'ur', 'tr', 'en', 'de']) {
         expect(VoiceUnavailableStrings.message(lang).trim(), isNotEmpty,
             reason: lang);
         expect(VoiceUnavailableStrings.message(lang), isNot(contains('—')));
       }
+      expect(VoiceUnavailableStrings.message('en'),
+          'Voice for this is not available yet.');
     });
   });
 

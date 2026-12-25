@@ -22,19 +22,21 @@ void main() {
       // Letters, workspace/karyab/voice/phase19/missing-*.json).
       // Phase 29: +89 Pashto, +89 Persian, +27 Arabic, +20 Urdu
       // clips (workspace/karyab/voice/cliprun-2026-12-24/*-list.json).
-      expect(kPrerecordedVoice['ps']!.length, 324,
-          reason: 'ps should have 235 + 89 Phase 29 clips');
-      expect(kPrerecordedVoice['fa']!.length, 321,
-          reason: 'fa should have 232 + 89 Phase 29 clips');
-      expect(kPrerecordedVoice['ar']!.length, 324,
-          reason: 'ar should have 297 + 27 Phase 29 clips');
-      expect(kPrerecordedVoice['ur']!.length, 323,
-          reason: 'ur should have 303 + 20 Phase 29 clips');
+      // Phase 31: +8 generic explanation clips per language
+      // (workspace/karyab/voice/explanation-clips-2026-12-25/).
+      expect(kPrerecordedVoice['ps']!.length, 332,
+          reason: 'ps should have 324 + 8 Phase 31 clips');
+      expect(kPrerecordedVoice['fa']!.length, 329,
+          reason: 'fa should have 321 + 8 Phase 31 clips');
+      expect(kPrerecordedVoice['ar']!.length, 332,
+          reason: 'ar should have 324 + 8 Phase 31 clips');
+      expect(kPrerecordedVoice['ur']!.length, 331,
+          reason: 'ur should have 323 + 8 Phase 31 clips');
       var total = 0;
       kPrerecordedVoice.forEach((lang, byText) {
         total += byText.length;
       });
-      expect(total, 1292);
+      expect(total, 1324);
     });
 
     test('every entry has its asset file present and larger than 1 KB', () {

@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../data/karyab_data.dart';
 import '../models/user_profile.dart';
 import '../providers/language_provider.dart';
+import '../services/official_letter.dart';
 import '../services/tts_service.dart';
 import '../services/work_permit_letter.dart';
 import '../services/work_permit_pdf.dart';
@@ -367,7 +368,7 @@ class _WorkPermitScreenState extends State<WorkPermitScreen> {
       // letter and its explanation contain user data, so they are the
       // dynamic (Azure) path.
       onPressed: () => dynamic
-          ? TtsService().speakDynamic(text, speakLang)
+          ? speakDynamicWithFeedback(context, text, speakLang, lang)
           : TtsService().speak(text, speakLang),
       icon: const Icon(Icons.volume_up_rounded, color: KColors.green, size: 18),
       label: Text(
@@ -630,6 +631,9 @@ class _WorkPermitScreenState extends State<WorkPermitScreen> {
   Widget _explanationPanel(String lang) {
     final d = _data!;
     final explanation = workPermitExplanation(lang, d);
+    // Phase 31: generic prerecorded explanation clip (ps/fa/ar/ur).
+    final genericExplanation = officialLetterExplanationGeneric(
+        lang, OfficialPurpose.workPermit);
     return KGlassCard(
       borderRadius: 20,
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
@@ -647,7 +651,8 @@ class _WorkPermitScreenState extends State<WorkPermitScreen> {
           Text(explanation, style: _panelText(lang)),
           Align(
             alignment: AlignmentDirectional.centerEnd,
-            child: _listenButton(explanation, lang, lang, dynamic: true),
+            child: _listenButton(genericExplanation ?? explanation, lang, lang,
+              dynamic: genericExplanation == null),
           ),
         ],
       ),
