@@ -14,25 +14,18 @@ import '../providers/language_provider.dart';
 import '../services/analytics_service.dart';
 import '../services/cv_completion.dart';
 import '../services/tts_service.dart';
+import '../ui/dock_overlay.dart';
 import '../ui/karyab_ui.dart';
 import '../utils/navigation_helpers.dart';
 import '../widgets/cv_upload_info_sheet.dart';
 import '../widgets/home_dashboard.dart';
-import '../services/account_strings.dart';
-import '../services/feedback_service.dart';
 import '../services/home_menu_strings.dart';
-import '../services/jobs_strings.dart';
 import '../services/official_letter_strings.dart';
-import '../widgets/feedback_sheet.dart';
-import 'account_screen.dart';
 import 'ausbildung_document_preview_screen.dart';
 import 'cv_preview_screen.dart';
 import 'guides_screen.dart';
 import 'my_cvs_screen.dart';
-import 'my_letters_screen.dart';
 import 'official_letters_screen.dart';
-import 'privacy_data_screen.dart';
-import 'settings_screen.dart';
 
 class IntroductionScreen extends StatefulWidget {
   final String language;
@@ -647,97 +640,12 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
     );
   }
 
-  String get _dockHomeLabel {
-    switch (_lang) {
-      case 'ps':
-        return 'کور';
-      case 'fa':
-        return 'خانه';
-      case 'ar':
-        return 'الرئيسية';
-      case 'ur':
-        return 'ہوم';
-      case 'tr':
-        return 'Ana Sayfa';
-      default:
-        return 'Home';
-    }
-  }
-
-  String get _dockJobsLabel {
-    switch (_lang) {
-      case 'ps':
-        return 'کارونه';
-      case 'fa':
-        return 'کارها';
-      case 'ar':
-        return 'الوظائف';
-      case 'ur':
-        return 'نوکریاں';
-      case 'tr':
-        return 'İşler';
-      default:
-        return 'Jobs';
-    }
-  }
-
-  String get _dockDocsLabel {
-    switch (_lang) {
-      case 'ps':
-        return 'زما سیوي';
-      case 'fa':
-        return 'CVهای من';
-      case 'ar':
-        return 'سيري الذاتية';
-      case 'ur':
-        return 'میری CVs';
-      case 'tr':
-        return 'CV\'lerim';
-      default:
-        return 'My CVs';
-    }
-  }
-
-  String get _dockMoreLabel {
-    switch (_lang) {
-      case 'ps':
-        return 'نور';
-      case 'fa':
-        return 'بیشتر';
-      case 'ar':
-        return 'المزيد';
-      case 'ur':
-        return 'مزید';
-      case 'tr':
-        return 'Daha Fazla';
-      default:
-        return 'More';
-    }
-  }
-
-  // Phase 19: the More-menu entries speak their label on tap in
-  // voice mode (the low-literacy mode, ps/fa/ar/ur only - the same
-  // languages that have pre-recorded voice).
-  bool get _menuVoiceActive =>
-      _voiceMode &&
-      (_lang == 'ps' || _lang == 'fa' || _lang == 'ar' || _lang == 'ur');
-
-  String get _myLettersLabel {
-    switch (_lang) {
-      case 'ps':
-        return 'زما پوښلیکونه';
-      case 'fa':
-        return 'نامه‌های من';
-      case 'ar':
-        return 'رسائلي';
-      case 'ur':
-        return 'میرے خطوط';
-      case 'tr':
-        return 'Ön Yazılarım';
-      default:
-        return 'My Cover Letters';
-    }
-  }
+  // Phase 30: dock labels live in ui/dock_overlay.dart, shared with
+  // the three-dots overlay dock on non-home screens.
+  String get _dockHomeLabel => dockHomeLabel(_lang);
+  String get _dockJobsLabel => dockJobsLabel(_lang);
+  String get _dockDocsLabel => dockDocsLabel(_lang);
+  String get _dockMoreLabel => dockMoreLabel(_lang);
 
   void _onDockTap(int index) {
     switch (index) {
@@ -763,172 +671,9 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
   }
 
   void _showMoreSheet() {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder: (ctx) {
-        Widget entry(IconData icon, String label, VoidCallback onTap) {
-          // Phase 19: the ListTile gets its own transparent Material
-          // so its tap splash paints over the sheet's decorated
-          // background instead of being hidden behind it (the
-          // framework asserts on the old structure in debug builds).
-          return Material(
-            type: MaterialType.transparency,
-            child: ListTile(
-            leading: Icon(icon, color: navy),
-            title: Text(
-              label,
-              style: TextStyle(
-                fontFamily: karyabFontFamily(_lang),
-                color: navy,
-                fontSize: 15,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            // Phase 19: speaker affordance on the entry in voice mode.
-            trailing: _menuVoiceActive
-                ? const Icon(
-                    Icons.volume_up_rounded,
-                    color: KColors.green,
-                    size: 20,
-                  )
-                : null,
-            onTap: () {
-              Navigator.pop(ctx);
-              onTap();
-              // Phase 19 (CEO order): in voice mode the tapped
-              // entry's label is played. It is spoken after the
-              // navigation above, so the route-change stop
-              // (VoiceRouteObserver) cannot cut it; the destination
-              // screen's own voice, if any, supersedes it via the
-              // normal speak() rule.
-              if (_menuVoiceActive) {
-                TtsService().speak(label, _lang);
-              }
-            },
-            ),
-          );
-        }
-
-        // Overflow fix (Phase 10): ten entries no longer fit a plain
-        // Column on shorter phones / larger text scales - cap the
-        // height and scroll, same pattern as the template pickers.
-        // Phase 21: the sheet is a new route and inherited the app-level
-        // LTR direction, so in Pashto the menu stayed left-aligned.
-        // Wrap it in the UI language's direction.
-        return Directionality(
-          textDirection: _isRtl ? TextDirection.rtl : TextDirection.ltr,
-          child: Container(
-          decoration: kSheetDecoration,
-          constraints: BoxConstraints(
-            maxHeight: MediaQuery.of(ctx).size.height * 0.85,
-          ),
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(8, 12, 8, 24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const KSheetHandle(),
-                const SizedBox(height: 10),
-                entry(
-                  Icons.account_circle_rounded,
-                  AccountStrings.account(_lang),
-                  () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => AccountScreen(
-                          language: _lang,
-                          voiceMode: _voiceMode,
-                        ),
-                      ),
-                    );
-                  },
-                ),
-                // Phase 17 dedup (CEO order 2026-12-01): the More menu
-                // no longer repeats destinations that already have a
-                // home-page button or a status-box entry. Removed: Saved
-                // jobs, My applications (both in the status box), Official
-                // letters, Guides (both home cards / status box), View my
-                // CV, Create CV/Cover letter, Upload CV, Learn German
-                // (all home grid tiles). Kept: Account, My cover letters
-                // and Send feedback, which exist only here.
-                entry(Icons.mail_rounded, _myLettersLabel, () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => MyLettersScreen(
-                        language: _lang,
-                        voiceMode: _voiceMode,
-                      ),
-                    ),
-                  );
-                }),
-                // Phase 25: Settings, Help and Privacy entries.
-                // None of them duplicates a homepage button (the
-                // Phase 17 dedup rule). Help routes to the Guides:
-                // no support email exists in code/config yet.
-                entry(
-                  Icons.settings_rounded,
-                  HomeMenuStrings.settings(_lang),
-                  () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => SettingsScreen(
-                          language: _lang,
-                          voiceMode: _voiceMode,
-                        ),
-                      ),
-                    );
-                  },
-                ),
-                entry(Icons.help_rounded, HomeMenuStrings.help(_lang), () {
-                  _openGuides();
-                }),
-                entry(
-                  Icons.lock_rounded,
-                  HomeMenuStrings.privacyData(_lang),
-                  () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => PrivacyDataScreen(
-                          language: _lang,
-                          voiceMode: _voiceMode,
-                        ),
-                      ),
-                    );
-                  },
-                ),
-                // Phase 25: the feedback entry stays hidden until
-                // its backend webhook is configured (the sheet and
-                // service code remain; entry returns automatically
-                // once Secrets.feedbackWebhookUrl is set).
-                if (FeedbackService().isConfigured)
-                  entry(
-                    Icons.feedback_rounded,
-                    JobsStrings.sendFeedback(_lang),
-                    () {
-                      showFeedbackSheet(context, language: _lang);
-                    },
-                  ),
-                const SizedBox(height: 6),
-                const Text(
-                  'KarYab v1.0',
-                  style: TextStyle(
-                    color: KColors.textSecondary,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w400,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          ),
-        );
-      },
-    );
+    // Phase 30: sheet body moved to ui/dock_overlay.dart so the
+    // three-dots overlay on other screens opens the identical menu.
+    showMoreMenuSheet(context, language: _lang, voiceMode: _voiceMode);
   }
 
   String get _noCvFoundText {

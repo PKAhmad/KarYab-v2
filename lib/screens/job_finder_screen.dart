@@ -19,6 +19,28 @@ import '../utils/navigation_helpers.dart';
 import '../ui/karyab_ui.dart';
 import '../widgets/job_title_text.dart';
 
+/// Phase 30 bug fix: the job-card speaker sentence per UI language.
+/// Dari ('fa') previously fell into the else branch and spoke the
+/// Pashto sentence with lang 'ps'. The fa sentence is authored
+/// mirroring the ps structure (flagged for CEO proofread in the
+/// Phase 30 report).
+({String text, String lang}) jobCardSpeech(
+  String uiLang,
+  String title,
+  String company,
+) {
+  switch (uiLang) {
+    case 'ar':
+      return (text: 'وظيفة $title في شركة $company', lang: 'ar');
+    case 'ur':
+      return (text: 'کمپنی $company میں $title کی ملازمت', lang: 'ur');
+    case 'fa':
+      return (text: 'شغل $title در شرکت $company', lang: 'fa');
+    default:
+      return (text: 'د $company شرکت کې $title دنده', lang: 'ps');
+  }
+}
+
 // ── Data models ───────────────────────────────────────────────────────────────
 
 // Why a job list request failed, so the UI can show a specific message
@@ -2193,20 +2215,10 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
             if (showSpeaker) ...[
               const SizedBox(width: 10),
               GestureDetector(
-                onTap: () => _lang == 'ar'
-                    ? TtsService().speakDynamic(
-                        'وظيفة ${job.title} في شركة ${job.company}',
-                        'ar',
-                      )
-                    : _lang == 'ur'
-                    ? TtsService().speakDynamic(
-                        'کمپنی ${job.company} میں ${job.title} کی ملازمت',
-                        'ur',
-                      )
-                    : TtsService().speakDynamic(
-                        'د ${job.company} شرکت کې ${job.title} دنده',
-                        'ps',
-                      ),
+                onTap: () {
+                  final speech = jobCardSpeech(_lang, job.title, job.company);
+                  TtsService().speakDynamic(speech.text, speech.lang);
+                },
                 child: Container(
                   width: 36,
                   height: 36,

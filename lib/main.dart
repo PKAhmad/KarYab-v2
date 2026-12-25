@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 
 import 'constants/app_colors.dart';
 import 'data/karyab_data.dart';
+import 'ui/dock_overlay.dart';
 import 'ui/karyab_ui.dart';
 import 'providers/language_provider.dart';
 import 'services/voice_route_observer.dart';
@@ -59,6 +60,12 @@ Future<void> main() async {
 class KarYabApp extends StatelessWidget {
   const KarYabApp({super.key});
 
+  // Phase 30: shared navigator key + route observer for the
+  // three-dots dock overlay (full menu on home, dots elsewhere).
+  static final GlobalKey<NavigatorState> navigatorKey =
+      GlobalKey<NavigatorState>();
+  static final DockRouteObserver dockRouteObserver = DockRouteObserver();
+
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
@@ -70,11 +77,23 @@ class KarYabApp extends StatelessWidget {
       // Phase 19: VoiceRouteObserver stops any playing voice on
       // every route change (the CEO's voice-interrupt rule); the
       // analytics observer is unaffected.
+      navigatorKey: navigatorKey,
       navigatorObservers: [
         if (firebaseReady)
           FirebaseAnalyticsObserver(analytics: FirebaseAnalytics.instance),
         VoiceRouteObserver(),
+        dockRouteObserver,
       ],
+      // Phase 30: three-dots menu overlay on non-home screens.
+      builder: (context, child) => Stack(
+        children: [
+          if (child != null) child,
+          KDockOverlay(
+            observer: dockRouteObserver,
+            navigatorKey: navigatorKey,
+          ),
+        ],
+      ),
       initialRoute: '/welcome',
       theme: ThemeData(
         brightness: Brightness.dark,
@@ -121,7 +140,8 @@ class KarYabApp extends StatelessWidget {
         switch (settings.name) {
           case '/welcome':
           case '/':
-            return MaterialPageRoute(builder: (_) => const WelcomeScreen());
+            return MaterialPageRoute(
+                settings: settings, builder: (_) => const WelcomeScreen());
           case '/education': {
             final args = settings.arguments;
             final lang = args is Map<String, dynamic>
@@ -270,7 +290,8 @@ class KarYabApp extends StatelessWidget {
             return fade(DeutschCoursesScreen(language: lang));
           }
           default:
-            return MaterialPageRoute(builder: (_) => const WelcomeScreen());
+            return MaterialPageRoute(
+                settings: settings, builder: (_) => const WelcomeScreen());
         }
       },
         ),
