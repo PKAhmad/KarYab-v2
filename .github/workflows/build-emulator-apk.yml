@@ -8,8 +8,6 @@ on:
     branches:
       - main
       - v2
-    paths:
-      - '.github/workflows/build-emulator-apk.yml'
 
 jobs:
   build-emulator-apk:
