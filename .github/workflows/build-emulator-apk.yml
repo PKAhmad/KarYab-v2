@@ -1,0 +1,44 @@
+name: Build emulator APK (x86_64)
+
+# x86_64-only debug APK for online emulators (Ramus/Appetize cap uploads
+# at 150 MB; the universal debug APK is ~206 MB).
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - v2
+    paths:
+      - '.github/workflows/build-emulator-apk.yml'
+
+jobs:
+  build-emulator-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.9'
+          channel: stable
+      - name: Create secrets placeholder (empty values only)
+        run: |
+          mkdir -p lib/config
+          cat > lib/config/secrets.dart <<'EOF'
+          // CI-generated placeholder. Real keys are never committed.
+          class Secrets {
+            static const String azureTtsKey = '';
+            static const String feedbackWebhookUrl = '';
+          }
+          EOF
+      - run: flutter pub get
+      - name: Build x86_64 debug APK
+        run: flutter build apk --debug --split-per-abi --target-platform android-x64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: karyab-v2-emulator-apk
+          path: build/app/outputs/flutter-apk/app-x86_64-debug.apk
+          if-no-files-found: error
