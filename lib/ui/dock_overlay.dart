@@ -37,6 +37,12 @@ import 'karyab_ui.dart';
 // finished setup), while a sheet/dialog is on top, and while the
 // keyboard is open so it never covers form actions.
 
+/// Phase 34: shared RouteObserver so screens can reload when they
+/// become current again (home dashboard refresh after returning via
+/// the dock / back navigation). Registered in main.dart.
+final RouteObserver<PageRoute<dynamic>> karyabRouteObserver =
+    RouteObserver<PageRoute<dynamic>>();
+
 /// Dock item labels, shared by the home dock and the overlay dock so
 /// the two can never drift. Strings moved verbatim from
 /// IntroductionScreen (Phase 30); German falls through to the English

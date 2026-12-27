@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import 'constants/app_colors.dart';
 import 'data/karyab_data.dart';
 import 'ui/dock_overlay.dart';
+import 'ui/karyab_localizations.dart';
 import 'ui/karyab_ui.dart';
 import 'providers/language_provider.dart';
 import 'services/voice_route_observer.dart';
@@ -82,6 +83,7 @@ class KarYabApp extends StatelessWidget {
       navigatorObservers: [
         VoiceRouteObserver(),
         dockRouteObserver,
+        karyabRouteObserver,
       ],
       // Phase 30: three-dots menu overlay on non-home screens.
       builder: (context, child) => Stack(
@@ -99,7 +101,11 @@ class KarYabApp extends StatelessWidget {
       // ambient direction remains LTR and screens wrap themselves in
       // KDirectionality as before.
       localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
+        // Phase 34: wrapper over the global delegate fixing ps/ur
+        // date-picker header + weekday letters (see
+        // karyab_localizations.dart). Must sit at app level: the
+        // picker's own locale override shadows builder delegates.
+        KaryabMaterialLocalizationsDelegate(),
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],

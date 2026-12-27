@@ -865,11 +865,11 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
       child: Row(
         children: [
           KNavButton(
-            // Phase 32: back points right in RTL (top-right corner
-            // via the KDirectionality wrap in build).
-            icon: (_lang == 'ps' || _lang == 'fa' || _lang == 'ar' || _lang == 'ur')
-                ? Icons.arrow_forward_ios_rounded
-                : Icons.arrow_back_ios_new_rounded,
+            // Phase 34: arrow_back_ios_new flips itself in RTL
+            // (matchTextDirection) and points right at the top-right
+            // corner. Picking arrow_forward for RTL flipped twice
+            // and pointed left (emulator re-test).
+            icon: Icons.arrow_back_ios_new_rounded,
             onTap: () {
               TtsService().stop();
               Navigator.pop(context);
@@ -1132,12 +1132,11 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
             ),
             GestureDetector(
               onTap: _refetch,
-              // Phase 21: no RTL Directionality wrap on this screen, so
-              // the forward arrow is picked explicitly.
-              child: Icon(
-                isRtl
-                    ? Icons.arrow_back_rounded
-                    : Icons.arrow_forward_rounded,
+              // Phase 34: inside KDirectionality, arrow_forward
+              // flips itself in RTL; picking arrow_back flipped
+              // twice and pointed right.
+              child: const Icon(
+                Icons.arrow_forward_rounded,
                 color: _green,
                 size: 20,
               ),
@@ -1655,10 +1654,9 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
             ),
           ),
           const SizedBox(width: 4),
-          Icon(
-            isRtl
-                ? Icons.arrow_back_ios_new_rounded
-                : Icons.arrow_forward_ios_rounded,
+          // Forward chevron: flips itself inside KDirectionality.
+          const Icon(
+            Icons.arrow_forward_ios_rounded,
             color: _green,
             size: 14,
           ),

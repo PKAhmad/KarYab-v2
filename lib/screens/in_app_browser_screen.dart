@@ -79,16 +79,18 @@ class _InAppBrowserScreenState extends State<InAppBrowserScreen> {
   Widget build(BuildContext context) {
     final lang = widget.language;
 
-    return Scaffold(
+    // Phase 34: KDirectionality so the back button sits top-right
+    // in RTL like every other screen; arrow_back_ios_new flips
+    // itself and points right there.
+    return KDirectionality(
+      language: lang,
+      child: Scaffold(
       backgroundColor: KColors.pageBase,
       appBar: AppBar(
         backgroundColor: KLiquid.navyTop,
         leading: IconButton(
-          // In Pashto/Dari the way back points right (Phase 5 RTL pass).
-          icon: Icon(
-            (lang == 'ps' || lang == 'fa' || lang == 'ar' || lang == 'ur')
-                ? Icons.arrow_forward_ios_rounded
-                : Icons.arrow_back_ios_new_rounded,
+          icon: const Icon(
+            Icons.arrow_back_ios_new_rounded,
             color: Colors.white,
             size: 20,
           ),
@@ -194,6 +196,7 @@ class _InAppBrowserScreenState extends State<InAppBrowserScreen> {
             ),
           ],
         ),
+      ),
       ),
     );
   }

@@ -682,7 +682,13 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
     final picked = await showDatePicker(
       context: context,
       // Phase 32: picker in the UI language, not always English.
+      // Phase 34: explicit header/buttons in all 7 languages; ps/ur
+      // weekday letters come from the app-level wrapper delegate
+      // (framework/intl data leaves them in English).
       locale: karyabLocale(_lang),
+      helpText: OfficialLetterStrings.selectDate(_lang),
+      cancelText: OfficialLetterStrings.dateCancel(_lang),
+      confirmText: OfficialLetterStrings.dateConfirm(_lang),
       initialDate: now,
       firstDate: now.subtract(const Duration(days: 365 * 2)),
       lastDate: now.add(const Duration(days: 365 * 2)),
@@ -713,7 +719,11 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
                       children: [
                         Expanded(
                           child: SingleChildScrollView(
-                            padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+                            // Phase 34: bottom padding clears the three-dots
+                            // overlay (bottom+88, 52 high) so the last
+                            // card / Save PDF row can scroll fully
+                            // above it instead of hiding under it.
+                            padding: const EdgeInsets.fromLTRB(20, 12, 20, 152),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
@@ -1772,7 +1782,9 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
   // never overlaps a button, unlike the SnackBar it replaces.
   Widget _gateErrorBar() {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+      // Phase 34: end inset clears the three-dots overlay sitting
+      // above the bottom bar on the end side.
+      padding: const EdgeInsetsDirectional.fromSTEB(20, 10, 76, 0),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

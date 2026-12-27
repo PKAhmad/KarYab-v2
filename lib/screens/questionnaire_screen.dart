@@ -3049,10 +3049,9 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
                 ),
               ),
             ),
-            Icon(
-                _isRtl
-                    ? Icons.chevron_left_rounded
-                    : Icons.chevron_right_rounded,
+            // Forward chevron flips itself inside KDirectionality
+            // (Phase 34 double-flip fix).
+            Icon(Icons.chevron_right_rounded,
                 color: hasValue ? _green : _muted),
           ],
         ),

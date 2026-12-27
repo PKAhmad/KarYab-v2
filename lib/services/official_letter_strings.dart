@@ -43,6 +43,43 @@ class OfficialLetterStrings {
     }
   }
 
+  /// Date picker header (Phase 34: framework Pashto leaves
+  /// "SELECT DATE" untranslated). CEO proofread owed.
+  static String selectDate(String lang) => _s(
+    lang,
+    'Select date',
+    'Datum auswählen',
+    'نېټه وټاکئ',
+    'تاریخ را انتخاب کنید',
+    'اختر التاريخ',
+    'تاریخ منتخب کریں',
+    'Tarih seçin',
+  );
+
+  /// Date picker cancel button.
+  static String dateCancel(String lang) => _s(
+    lang,
+    'Cancel',
+    'Abbrechen',
+    'لغوه کړئ',
+    'لغو کن',
+    'إلغاء',
+    'منسوخ کریں',
+    'İptal',
+  );
+
+  /// Date picker confirm button.
+  static String dateConfirm(String lang) => _s(
+    lang,
+    'OK',
+    'OK',
+    'سمه ده',
+    'تأیید',
+    'موافق',
+    'ٹھیک ہے',
+    'Tamam',
+  );
+
   /// Module title: home card, More sheet entry and screen title.
   static String title(String lang) => _s(
     lang,

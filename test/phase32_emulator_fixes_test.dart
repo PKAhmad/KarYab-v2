@@ -216,8 +216,10 @@ void main() {
       );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
-      expect(find.byIcon(Icons.arrow_forward_ios_rounded), findsWidgets);
-      final icon = find.byIcon(Icons.arrow_forward_ios_rounded).first;
+      // Phase 34: back icon (flips itself in RTL to point right);
+      // the forward icon picked here before flipped twice.
+      expect(find.byIcon(Icons.arrow_back_ios_new_rounded), findsWidgets);
+      final icon = find.byIcon(Icons.arrow_back_ios_new_rounded).first;
       final center = tester.getCenter(icon);
       expect(center.dx, greaterThan(400));
       expect(center.dy, lessThan(120));

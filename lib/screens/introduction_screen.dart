@@ -40,7 +40,8 @@ class IntroductionScreen extends StatefulWidget {
   State<IntroductionScreen> createState() => _IntroductionScreenState();
 }
 
-class _IntroductionScreenState extends State<IntroductionScreen> {
+class _IntroductionScreenState extends State<IntroductionScreen>
+    with RouteAware, WidgetsBindingObserver {
   static const Color navy = KColors.navy;
   static const Color green = KColors.green;
 
@@ -83,6 +84,7 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
   void initState() {
     super.initState();
     _voiceMode = widget.voiceMode;
+    WidgetsBinding.instance.addObserver(this);
     TtsService().addListener(_onSoundChange);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
@@ -97,14 +99,36 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    // Phase 34: subscribe once; didPopNext reloads the dashboard when
+    // the user returns home (dock Home pops to this existing route,
+    // so initState/didChangeDependencies never re-run and the status
+    // row stayed hidden after the personal step was saved).
+    final route = ModalRoute.of(context);
+    if (route is PageRoute<dynamic>) {
+      karyabRouteObserver.subscribe(this, route);
+    }
     setState(() => _isLoading = true);
     _loadSavedData();
+  }
+
+  @override
+  void didPopNext() {
+    // Back home from questionnaire / letters / dock: refresh profile
+    // percent, counts and CV state without a loading flash.
+    _loadSavedData();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _loadSavedData();
   }
 
   @override
   void dispose() {
     // Phase 26: unregister before stop(); stop notifies
     // listeners and setState during dispose asserts.
+    karyabRouteObserver.unsubscribe(this);
+    WidgetsBinding.instance.removeObserver(this);
     TtsService().removeListener(_onSoundChange);
     TtsService().stop();
     super.dispose();

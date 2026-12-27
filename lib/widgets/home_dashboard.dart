@@ -622,10 +622,10 @@ class _HomeDashboardState extends State<HomeDashboard> {
               ],
             ),
           ),
-          Icon(
-            _isRtl
-                ? Icons.arrow_back_ios_new_rounded
-                : Icons.arrow_forward_ios_rounded,
+          // Forward chevron flips itself inside the dashboard
+          // Directionality (Phase 34 double-flip fix).
+          const Icon(
+            Icons.arrow_forward_ios_rounded,
             color: Colors.white54,
             size: 16,
           ),
@@ -674,10 +674,10 @@ class _HomeDashboardState extends State<HomeDashboard> {
               ],
             ),
           ),
-          Icon(
-            _isRtl
-                ? Icons.arrow_back_ios_new_rounded
-                : Icons.arrow_forward_ios_rounded,
+          // Forward chevron flips itself inside the dashboard
+          // Directionality (Phase 34 double-flip fix).
+          const Icon(
+            Icons.arrow_forward_ios_rounded,
             color: Colors.white54,
             size: 16,
           ),
