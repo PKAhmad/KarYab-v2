@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -14,8 +17,11 @@ import 'repositories.dart';
 // precisely as the pre-v2 app did. main() calls [init] before runApp():
 // it opens the Drift database, runs the one-time legacy migration, and
 // swaps the store to Drift. If anything in that sequence fails, the app
-// silently keeps the v1 backend - storage trouble must never lock a user
-// out of their own CV data.
+// keeps the v1 backend (degraded mode) - storage trouble must never lock
+// a user out of their own CV data. Phase 33: degraded mode is no longer
+// silent or split-brain: a marker is recorded, and on the next
+// successful Drift open the prefs profile is re-imported (it wins), so
+// edits made during degraded mode survive recovery.
 // ─────────────────────────────────────────────────────────────────────────────
 
 abstract final class KaryabData {
@@ -25,6 +31,17 @@ abstract final class KaryabData {
   static JobsRepository? _jobs;
   static GuidesRepository? _guides;
   static bool _initialised = false;
+  static bool _degradedMode = false;
+
+  /// SharedPreferences marker set when Drift failed to open.
+  static const String degradedMarkerKey = 'data_degraded_since';
+
+  /// Prefs key listing PDF filenames this app saved to Downloads, so
+  /// delete-all can remove exactly those copies (Phase 33).
+  static const String savedDownloadsKey = 'app_saved_downloads';
+
+  /// True when Drift failed to open and the v1 prefs store is active.
+  static bool get degradedMode => _degradedMode;
 
   /// Profile + document-domain key/value access. Always safe to call.
   static ProfileRepository get profile => ProfileRepository(_store);
@@ -63,17 +80,44 @@ abstract final class KaryabData {
         db: db,
         legacy: const SharedPreferencesLegacyStore(),
       );
+      // Phase 33 recovery: a previous launch ran degraded on prefs;
+      // re-import its profile so those edits are not lost.
+      final prefs = await SharedPreferences.getInstance();
+      if (prefs.getString(degradedMarkerKey) != null) {
+        await reimportDegradedData(
+          db: db,
+          legacy: const SharedPreferencesLegacyStore(),
+        );
+        await prefs.remove(degradedMarkerKey);
+        if (kDebugMode) {
+          debugPrint('[KaryabData] recovered from degraded mode, '
+              'prefs profile re-imported');
+        }
+      }
+      _degradedMode = false;
       _database = db;
       _documents = DocumentRepository(db);
       _jobs = JobsRepository(db);
       _guides = GuidesRepository(db);
       _store = DriftProfileStore(db);
-    } catch (_) {
+    } catch (e) {
       // Degraded mode: _store stays the v1 SharedPreferences backend.
+      // Record the marker so recovery re-imports prefs edits, and log
+      // in debug builds only (no personal data in the message).
+      _degradedMode = true;
       _database = null;
       _documents = null;
       _jobs = null;
       _guides = null;
+      if (kDebugMode) {
+        debugPrint('[KaryabData] Drift open failed (${e.runtimeType}); '
+            'degraded prefs mode');
+      }
+      try {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString(
+            degradedMarkerKey, DateTime.now().toIso8601String());
+      } catch (_) {}
     }
   }
 
@@ -98,6 +142,22 @@ abstract final class KaryabData {
       });
     }
     final prefs = await SharedPreferences.getInstance();
+    // Phase 33: remove the Downloads copies THIS app saved (recorded
+    // by savePdfToDownloads). Files the user saved themselves, and an
+    // uploaded CV original, are never touched.
+    final savedDownloads =
+        prefs.getStringList(savedDownloadsKey) ?? const <String>[];
+    for (final name in savedDownloads) {
+      for (final dir in const [
+        '/storage/emulated/0/Download',
+        '/storage/emulated/0/Download/KarYab',
+      ]) {
+        try {
+          final file = File('$dir/$name');
+          if (await file.exists()) await file.delete();
+        } catch (_) {}
+      }
+    }
     final keep = <String, Object?>{};
     for (final key in ['app_language', 'voice_mode', 'sound_enabled']) {
       keep[key] = prefs.get(key);
@@ -123,6 +183,29 @@ abstract final class KaryabData {
     } catch (_) {
       // No temp directory available (tests/web): nothing to clear.
     }
+    // Phase 33: sweep app documents/support files too (staged copies,
+    // cropped photos), except the Drift database file itself, whose
+    // tables were cleared above and which must stay valid.
+    for (final dirFn in [getApplicationDocumentsDirectory,
+        getApplicationSupportDirectory]) {
+      try {
+        final dir = await dirFn();
+        await for (final entity in dir.list()) {
+          final name = entity.path.split('/').last;
+          if (name.contains('karyab') && name.endsWith('.sqlite')) continue;
+          if (name.endsWith('.sqlite') ||
+              name.endsWith('.sqlite-journal') ||
+              name.endsWith('.sqlite-wal') ||
+              name.endsWith('.sqlite-shm')) {
+            continue;
+          }
+          try {
+            await entity.delete(recursive: true);
+          } catch (_) {}
+        }
+      } catch (_) {}
+    }
+    _degradedMode = false;
   }
 
   /// Test seam: replace the active store/database (e.g. with an in-memory
@@ -150,5 +233,6 @@ abstract final class KaryabData {
     _jobs = null;
     _guides = null;
     _initialised = false;
+    _degradedMode = false;
   }
 }

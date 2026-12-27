@@ -8,7 +8,6 @@ import 'package:printing/printing.dart';
 import '../models/document_template.dart';
 import '../data/karyab_data.dart';
 import '../models/user_profile.dart';
-import '../services/analytics_service.dart';
 import '../services/cv_pdf_generator.dart';
 import '../utils/navigation_helpers.dart';
 import '../utils/pdf_save_helper.dart';
@@ -112,10 +111,6 @@ class _LetterDocumentScreenState extends State<LetterDocumentScreen> {
     super.initState();
     _lang = widget.language;
     if (_isCoverLetter) _composeTexts();
-    AnalyticsService().logScreen(
-        widget.docType == LetterDocType.coverLetter
-            ? 'cover_letter'
-            : 'deckblatt');
     if (widget.docType == LetterDocType.coverLetter) {
       _loadAnschreibenTemplate();
     } else {

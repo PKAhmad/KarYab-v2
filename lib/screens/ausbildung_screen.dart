@@ -8,7 +8,6 @@ import 'package:url_launcher/url_launcher.dart';
 import '../data/karyab_data.dart';
 import '../data/repositories.dart';
 import '../providers/language_provider.dart';
-import '../services/analytics_service.dart';
 import '../services/job_search_service.dart';
 import '../services/jobs_strings.dart';
 import '../services/tts_service.dart';
@@ -254,7 +253,6 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
   @override
   void initState() {
     super.initState();
-    AnalyticsService().logScreen('ausbildung');
     _loadSavedRefnrs();
     TtsService().addListener(_onSoundChange);
     WidgetsBinding.instance.addPostFrameCallback((_) {

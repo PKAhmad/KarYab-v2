@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../ui/karyab_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../services/analytics_service.dart';
 import '../services/home_menu_strings.dart';
 import '../services/tts_service.dart';
 import '../utils/navigation_helpers.dart';
@@ -203,7 +202,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   @override
   void initState() {
     super.initState();
-    AnalyticsService().logScreen('welcome');
     SharedPreferences.getInstance().then((prefs) {
       if (mounted) {
         setState(
@@ -216,7 +214,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 
   Future<void> _onContinue() async {
     final langCode = _langCode;
-    AnalyticsService().logLanguageSelected(langCode);
     // Phase 25: the trust note has been shown; do not show it again.
     final trustPrefs = await SharedPreferences.getInstance();
     await trustPrefs.setBool('trust_note_shown', true);

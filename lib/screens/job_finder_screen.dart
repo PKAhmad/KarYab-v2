@@ -9,7 +9,6 @@ import 'package:url_launcher/url_launcher.dart';
 import '../data/karyab_data.dart';
 import '../data/repositories.dart';
 import '../providers/language_provider.dart';
-import '../services/analytics_service.dart';
 import '../services/job_search_service.dart';
 import '../services/job_terms_dictionary.dart';
 import '../services/jobs_strings.dart';
@@ -421,7 +420,6 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
       _selectedJobType = initialType;
     }
     _loadSavedRefnrs();
-    AnalyticsService().logScreen('job_finder');
     TtsService().addListener(_onSoundChange);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
@@ -661,7 +659,6 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
     setState(() {
       _jobsFuture = _fetchJobs();
     });
-    AnalyticsService().logJobSearch(_city, _selectedCategoryKey);
   }
 
   // ── API — job detail ───────────────────────────────────────────────────────

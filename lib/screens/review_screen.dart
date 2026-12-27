@@ -7,7 +7,6 @@ import 'package:provider/provider.dart';
 
 import '../models/user_profile.dart';
 import '../providers/language_provider.dart';
-import '../services/analytics_service.dart';
 import '../services/tts_service.dart';
 
 class ReviewScreen extends StatefulWidget {
@@ -314,7 +313,6 @@ class _ReviewScreenState extends State<ReviewScreen> {
   @override
   void initState() {
     super.initState();
-    AnalyticsService().logScreen('review');
     TtsService().addListener(_onTts);
   }
 

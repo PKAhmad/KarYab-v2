@@ -48,6 +48,12 @@ class TtsService {
   int _requestId = 0;
 
   // ── Azure credentials ──────────────────────────────────────────────────────
+  // GUARD (Phase 33, audit P0-5): this key is a compile-time const, so
+  // any real value placed in secrets.dart ships INSIDE the APK and can
+  // be extracted and abused. No key exists yet and CI writes an empty
+  // placeholder. Do NOT put a production key here: the owner must
+  // first choose a proxy holding the key, or explicitly accept a
+  // capped free-tier resource (TECHNOLOGY_REGISTER.md section 3).
   static const String _apiKey = Secrets.azureTtsKey;
   static const String _region = 'westeurope';
 

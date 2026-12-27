@@ -1,4 +1,3 @@
-import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -26,7 +25,9 @@ import 'screens/ausbildung_screen.dart';
 import 'screens/deutsch_courses_screen.dart';
 import 'models/user_profile.dart';
 
-/// True when Firebase initialised. Analytics/auth/backup are optional:
+/// True when Firebase initialised. Auth/backup are optional and
+/// inactive; there is NO analytics (removed Phase 33: collection
+/// without consent broke the "data stays on your phone" promise).
 /// the app must always start, even if Firebase fails (self-test
 /// 2026-12-24: a failed initializeApp left a blank screen because
 /// runApp was never reached).
@@ -76,12 +77,9 @@ class KarYabApp extends StatelessWidget {
       title: 'KarYab',
       debugShowCheckedModeBanner: false,
       // Phase 19: VoiceRouteObserver stops any playing voice on
-      // every route change (the CEO's voice-interrupt rule); the
-      // analytics observer is unaffected.
+      // every route change (the CEO's voice-interrupt rule).
       navigatorKey: navigatorKey,
       navigatorObservers: [
-        if (firebaseReady)
-          FirebaseAnalyticsObserver(analytics: FirebaseAnalytics.instance),
         VoiceRouteObserver(),
         dockRouteObserver,
       ],

@@ -6,7 +6,6 @@ import 'package:geolocator/geolocator.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../services/analytics_service.dart';
 import '../services/tts_service.dart';
 
 // Shown once per install, right before Introduction — after Education for
@@ -41,7 +40,6 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
   @override
   void initState() {
     super.initState();
-    AnalyticsService().logScreen('permissions');
     _loadStatuses();
   }
 

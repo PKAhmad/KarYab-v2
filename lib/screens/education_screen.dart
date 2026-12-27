@@ -5,7 +5,6 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../providers/language_provider.dart';
-import '../services/analytics_service.dart';
 import '../services/tts_service.dart';
 
 class EducationScreen extends StatefulWidget {
@@ -38,7 +37,6 @@ class _EducationScreenState extends State<EducationScreen> {
   @override
   void initState() {
     super.initState();
-    AnalyticsService().logScreen('education');
     TtsService().addListener(_onSoundChange);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) context.read<LanguageProvider>().syncFromNav(widget.language);
@@ -298,7 +296,6 @@ class _EducationScreenState extends State<EducationScreen> {
                                     selected: _selectedCard == 'yes',
                                     onTap: () {
                                       setState(() => _selectedCard = 'yes');
-                                      AnalyticsService().logEducationLevel(true);
                                     },
                                   ),
                                 ),
@@ -310,7 +307,6 @@ class _EducationScreenState extends State<EducationScreen> {
                                     selected: _selectedCard == 'no',
                                     onTap: () {
                                       setState(() => _selectedCard = 'no');
-                                      AnalyticsService().logEducationLevel(false);
                                       if (_lang == 'ps') {
                                         TtsService().speak(
                                           'زه لوستل او لیکل نشم کولی،یعنی زه تعلیم نه لرم',

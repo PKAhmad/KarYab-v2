@@ -57,3 +57,16 @@ android/key.properties
 workflow/
 .n8nac/
 n8nac-config.json
+
+# Phase 33: agent tooling / junk never enters the public repo again
+# (an n8n token hid in .agents/ since the initial commit).
+.agents/
+.claude/
+skills-lock.json
+location_log.txt
+*.zip
+*.docx
+/Welcome Screen/
+/Templates/
+/Original Screens/
+kar_yab_home.dart

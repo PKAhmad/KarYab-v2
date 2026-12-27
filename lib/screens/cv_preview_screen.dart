@@ -14,7 +14,6 @@ import '../models/cv_style.dart';
 import '../models/document_template.dart';
 import '../models/user_profile.dart';
 import '../providers/language_provider.dart';
-import '../services/analytics_service.dart';
 import '../services/ats_checker.dart';
 import '../services/cv_pdf_generator.dart';
 import '../services/cv_preview_strings.dart';
@@ -90,7 +89,6 @@ class _CvPreviewScreenState extends State<CvPreviewScreen> {
   @override
   void initState() {
     super.initState();
-    AnalyticsService().logScreen('cv_preview');
     TtsService().addListener(_onSoundChange);
     _loadRefData();
     WidgetsBinding.instance.addPostFrameCallback((_) => _ensureTemplateReady());
@@ -377,14 +375,10 @@ class _CvPreviewScreenState extends State<CvPreviewScreen> {
       if (!mounted) return;
       if (saved) {
         _saveCvStatus();
-        AnalyticsService().logCVDownloaded();
-        AnalyticsService().logCVCreated();
         kSnack(context, 'CV saved to Downloads', kind: KSnackKind.success);
       } else {
         await Printing.sharePdf(bytes: bytes, filename: _pdfFilename);
         _saveCvStatus();
-        AnalyticsService().logCVDownloaded();
-        AnalyticsService().logCVCreated();
       }
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -402,8 +396,6 @@ class _CvPreviewScreenState extends State<CvPreviewScreen> {
           await generateCv(_effectiveProfile, _template, style: _style);
       await Printing.sharePdf(bytes: bytes, filename: _pdfFilename);
       _saveCvStatus();
-      AnalyticsService().logCVDownloaded();
-      AnalyticsService().logCVCreated();
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -441,13 +433,11 @@ class _CvPreviewScreenState extends State<CvPreviewScreen> {
 
   Future<void> _saveCvStatus() async {
     try {
-      print('DEBUG saving cv_created = true');
       await KaryabData.profile.setBool('cv_created', true);
       await KaryabData.profile.setString(
           'user_name', widget.profile.fullName.split(' ').first);
       await KaryabData.profile.setString(
           'questionnaire_full_name', widget.profile.fullName);
-      print('DEBUG cv_created saved successfully');
     } catch (_) {}
   }
 

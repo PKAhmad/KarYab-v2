@@ -11,7 +11,31 @@ on:
       - v2
 
 jobs:
+  # Phase 33: builds must not succeed when tests/analyze break.
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.9'
+          channel: stable
+      - name: Create secrets placeholder (empty values only)
+        run: |
+          mkdir -p lib/config
+          cat > lib/config/secrets.dart <<'EOF'
+          // CI-generated placeholder. Real keys are never committed.
+          class Secrets {
+            static const String azureTtsKey = '';
+            static const String feedbackWebhookUrl = '';
+          }
+          EOF
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+
   build-apk:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - name: Check out the v2 branch

@@ -4,6 +4,9 @@ import 'package:flutter/foundation.dart';
 import 'package:media_store_plus/media_store_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../data/karyab_data.dart';
 
 // Saves a PDF into the public Downloads folder.
 //
@@ -46,6 +49,17 @@ Future<bool> savePdfToDownloads(Uint8List bytes, String filename) async {
       _log('MediaStore.saveFile returned null on API $sdk');
       return false;
     }
+    // Phase 33: remember app-saved Downloads copies so delete-all can
+    // remove exactly these files (never the user's own files).
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final saved =
+          prefs.getStringList(KaryabData.savedDownloadsKey) ?? <String>[];
+      if (!saved.contains(filename)) {
+        saved.add(filename);
+        await prefs.setStringList(KaryabData.savedDownloadsKey, saved);
+      }
+    } catch (_) {}
     return true;
   } catch (e, st) {
     _log('save failed: ${e.runtimeType}: $e\n$st');

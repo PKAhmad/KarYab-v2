@@ -2,7 +2,7 @@
 
 Every external service Karyab touches, what data it sees, what it costs,
 and how to switch it off. Update this file whenever a service is added,
-changed or removed. Last reviewed: Phase 27, 2026-12-24.
+changed or removed. Last reviewed: Phase 33, 2026-12-27.
 
 Rule: the app must keep working (degraded, honestly) with any single
 service below switched off. No API key ever ships inside the APK unless
@@ -76,9 +76,12 @@ the owner explicitly accepts that risk in writing here.
 - State: code and dependencies exist; project `karyab-eb2e9` is
   registered to the placeholder package `com.example.karyab`.
   Activation waits for naming day (final name + package rename).
-- Data sent today: none for auth/backup (not activated). Analytics
-  observer is wired in `main.dart`; verify what it collects before
-  launch and reflect it in the privacy policy and Play Data Safety.
+- Data sent today: none for auth/backup (not activated). Firebase
+  Analytics was REMOVED in Phase 33 (observer, event logging and the
+  dependency): it collected screen views, education level and typed
+  job-search city with no consent, against the "data stays on your
+  phone" promise. Re-adding analytics needs an explicit opt-in,
+  privacy-policy disclosure and a Play Data Safety update first.
 - Price/quota: Spark free tier expected to cover launch scale.
 - Disable/replace: remove Firebase dependencies and the account screen;
   the app is local-first and loses nothing core.
@@ -132,4 +135,7 @@ the owner explicitly accepts that risk in writing here.
 - Generated PDFs go to the app temp directory for sharing; saving to
   the public Downloads folder happens only when the user taps Save.
 - Delete-all-data (Privacy screen) clears the database, preferences
-  (except language/voice/sound settings) and temp files.
+  (except language/voice/sound settings), temp files, app
+  documents/support files (except the cleared database file) and the
+  Downloads PDF copies the app itself saved (recorded at save time;
+  Phase 33). The user's own files are never touched.

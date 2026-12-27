@@ -9,7 +9,6 @@ import '../data/karyab_data.dart';
 import '../models/cv_style.dart';
 import '../models/document_template.dart';
 import '../models/user_profile.dart';
-import '../services/analytics_service.dart';
 import '../services/ats_checker.dart';
 import '../services/cv_pdf_generator.dart';
 import '../utils/navigation_helpers.dart';
@@ -77,7 +76,6 @@ class _AusbildungDocumentPreviewScreenState
   void initState() {
     super.initState();
     _lang = widget.language;
-    AnalyticsService().logScreen('ausbildung_documents');
     _loadCvTemplate();
   }
 

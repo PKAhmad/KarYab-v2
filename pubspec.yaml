@@ -12,7 +12,6 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-  google_fonts: ^6.2.1
   provider: ^6.1.2
   image_picker: ^1.0.7
   pdf: ^3.10.8
@@ -22,7 +21,6 @@ dependencies:
   shared_preferences: ^2.3.2
   audioplayers: ^5.2.1
   firebase_core: ^3.6.0
-  firebase_analytics: ^11.3.3
   image_cropper: ^12.2.1
   file_picker: ^8.0.0
   share_plus: ^10.0.0

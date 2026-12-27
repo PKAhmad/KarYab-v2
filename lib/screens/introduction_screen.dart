@@ -11,7 +11,6 @@ import 'package:url_launcher/url_launcher.dart';
 import '../data/karyab_data.dart';
 import '../models/user_profile.dart';
 import '../providers/language_provider.dart';
-import '../services/analytics_service.dart';
 import '../services/cv_completion.dart';
 import '../services/tts_service.dart';
 import '../ui/dock_overlay.dart';
@@ -84,7 +83,6 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
   void initState() {
     super.initState();
     _voiceMode = widget.voiceMode;
-    AnalyticsService().logScreen('introduction');
     TtsService().addListener(_onSoundChange);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
@@ -234,8 +232,6 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
       final hasPhoto = photo.isNotEmpty && await File(photo).exists();
       final voiceMode = prefs.getBool('voice_mode') ?? false;
       final savedLang = prefs.getString('app_language');
-      print('DEBUG cv_created: $created');
-      print('DEBUG user_name: $name');
       if (mounted) {
         setState(() {
           _cvCreated = created;
@@ -472,8 +468,8 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
           ),
         );
       }
-    } catch (e) {
-      debugPrint('Upload error: $e');
+    } catch (_) {
+      // No logging of file errors: paths are personal data.
     }
   }
 
@@ -581,8 +577,8 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
           ),
         ),
       );
-    } catch (e) {
-      debugPrint('Error loading CV: $e');
+    } catch (_) {
+      // No logging of file errors: paths are personal data.
     }
   }
 

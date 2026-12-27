@@ -8,7 +8,6 @@ import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../data/karyab_data.dart';
-import '../services/analytics_service.dart';
 import '../services/official_letter.dart';
 import '../services/official_letter_strings.dart';
 import '../services/tts_service.dart';
@@ -75,7 +74,6 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
     super.initState();
     _lang = widget.language;
     _voiceMode = widget.voiceMode;
-    AnalyticsService().logScreen('personal_data');
     TtsService().addListener(_onSoundChange);
     _loadExisting();
   }

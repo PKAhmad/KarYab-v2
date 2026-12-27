@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../data/karyab_data.dart';
 import '../models/user_profile.dart';
-import '../services/analytics_service.dart';
 import '../services/tts_service.dart';
 import '../ui/karyab_ui.dart';
 import 'ausbildung_cv_questionnaire_screen.dart';
@@ -52,7 +51,6 @@ class _ChooseCvTypeScreenState extends State<ChooseCvTypeScreen> {
     super.initState();
     _lang = widget.language;
     _voiceMode = widget.voiceMode;
-    AnalyticsService().logScreen('choose_cv_type');
   }
 
   @override

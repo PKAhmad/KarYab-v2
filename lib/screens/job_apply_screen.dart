@@ -13,13 +13,34 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:path_provider/path_provider.dart';
 
 import '../models/user_profile.dart';
-import '../services/analytics_service.dart';
 import '../services/job_terms_dictionary.dart';
 import '../services/jobs_strings.dart';
 import '../services/application_email_send.dart';
 import '../services/tts_service.dart';
 import '../utils/navigation_helpers.dart';
 import 'letter_editor_screen.dart';
+
+
+// Phase 33: an uploaded CV lives wherever the user picked it from.
+// Copy it into the app temp (cache) directory before attaching or
+// sharing: the FileProvider now exposes ONLY the cache, so an
+// external path could no longer be granted to the mail app anyway.
+Future<File?> stageUploadedCvForAttach() async {
+  final uploadedPath =
+      await KaryabData.profile.getString('uploaded_cv_path') ?? '';
+  final cvType = await KaryabData.profile.getString('cv_type') ?? '';
+  if (cvType != 'uploaded' || uploadedPath.isEmpty) return null;
+  final source = File(uploadedPath);
+  if (!await source.exists()) return null;
+  try {
+    final tempDir = await getTemporaryDirectory();
+    final staged = File('${tempDir.path}/uploaded_cv.pdf');
+    await source.copy(staged.path);
+    return staged;
+  } catch (_) {
+    return null;
+  }
+}
 
 // ── Screen ────────────────────────────────────────────────────────────────────
 
@@ -113,7 +134,6 @@ class _JobApplyScreenState extends State<JobApplyScreen>
   @override
   void initState() {
     super.initState();
-    AnalyticsService().logScreen('job_apply');
     TtsService().addListener(_onSoundChange);
     _language = widget.language;
     _loadUserData();
@@ -852,7 +872,6 @@ class _JobApplyScreenState extends State<JobApplyScreen>
   }
 
   Future<void> _openForm(BuildContext context) async {
-    AnalyticsService().logJobApply('online_form');
     _preCoverLetterToTemp();
     if (!context.mounted) return;
     showModalBottomSheet(
@@ -911,7 +930,6 @@ class _JobApplyScreenState extends State<JobApplyScreen>
   }
 
   Future<void> _callPhone(BuildContext context) async {
-    AnalyticsService().logJobApply('phone');
     final uri = Uri.parse('tel:${widget.companyPhone}');
     if (!await launchUrl(uri)) {
       if (context.mounted) _snack(context, 'Could not open phone app');
@@ -919,7 +937,6 @@ class _JobApplyScreenState extends State<JobApplyScreen>
   }
 
   Future<void> _openWhatsApp(BuildContext context) async {
-    AnalyticsService().logJobApply('whatsapp');
     final phone = _cleanPhone(widget.companyPhone).replaceAll('+', '');
     final msg = Uri.encodeComponent(_waMessage);
     final uri = Uri.parse('https://wa.me/$phone?text=$msg');
@@ -929,7 +946,6 @@ class _JobApplyScreenState extends State<JobApplyScreen>
   }
 
   Future<void> _openMaps(BuildContext context) async {
-    AnalyticsService().logJobApply('in_person');
     // FIX 6: lead with the precise street/PLZ/city when we have one,
     // rather than the company name. Google Maps' free-text /search/
     // endpoint can match a well-known business name to its own indexed
@@ -984,7 +1000,6 @@ class _JobApplyScreenState extends State<JobApplyScreen>
       .replaceAll('|', '');
 
   Future<void> _downloadPdf() async {
-    AnalyticsService().logCoverLetterDownloaded();
     try {
       final font = pw.Font.helvetica();
       final boldFont = pw.Font.helveticaBold();
@@ -1101,9 +1116,8 @@ class _JobApplyScreenState extends State<JobApplyScreen>
           ),
         );
       }
-    } catch (e, stackTrace) {
-      print('PDF ERROR: $e');
-      print('PDF STACKTRACE: $stackTrace');
+    } catch (_) {
+      // No logging: PDF errors can carry personal data (Phase 33).
       if (context.mounted) _snack(context, _pdfErrorMsg);
     }
   }
@@ -2571,16 +2585,8 @@ class _CaptchaGuideSheetState extends State<_CaptchaGuideSheet> {
       } catch (_) {}
     }
 
-    // Fallback for CV: uploaded file
-    if (cvFile == null) {
-      final uploadedPath =
-          await KaryabData.profile.getString('uploaded_cv_path') ?? '';
-      final cvType = await KaryabData.profile.getString('cv_type') ?? '';
-      if (cvType == 'uploaded' && uploadedPath.isNotEmpty) {
-        final f = File(uploadedPath);
-        if (await f.exists()) cvFile = f;
-      }
-    }
+    // Fallback for CV: uploaded file, staged into temp (Phase 33).
+    cvFile ??= await stageUploadedCvForAttach();
 
     return {'cv': cvFile, 'cover': coverFile};
   }
@@ -3370,16 +3376,8 @@ class _GmailInstructionSheetState extends State<_GmailInstructionSheet> {
       if (await f.exists()) coverFile = f;
     }
 
-    // Fallback for CV: uploaded file
-    if (cvFile == null) {
-      final uploadedPath =
-          await KaryabData.profile.getString('uploaded_cv_path') ?? '';
-      final cvType = await KaryabData.profile.getString('cv_type') ?? '';
-      if (cvType == 'uploaded' && uploadedPath.isNotEmpty) {
-        final f = File(uploadedPath);
-        if (await f.exists()) cvFile = f;
-      }
-    }
+    // Fallback for CV: uploaded file, staged into temp (Phase 33).
+    cvFile ??= await stageUploadedCvForAttach();
 
     return {'cv': cvFile, 'cover': coverFile};
   }

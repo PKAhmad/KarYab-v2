@@ -179,3 +179,45 @@ Future<void> migrateLegacyData({
 
   await store.setString(kMigrationDoneKey, DateTime.now().toIso8601String());
 }
+
+/// Phase 33: recovery from degraded (SharedPreferences fallback) mode.
+///
+/// If the Drift database failed to open on a previous launch, the app
+/// ran on the v1 prefs store and the user may have edited their
+/// profile there. Without this step those edits would silently vanish
+/// when Drift opens again (split-brain, audit P1-10). The prefs
+/// profile therefore WINS over the Drift profile on recovery, and
+/// document keys fill any gaps. Called only when the degraded marker
+/// is present, so normal launches never overwrite Drift data with
+/// stale v1 prefs.
+Future<void> reimportDegradedData({
+  required AppDatabase db,
+  required LegacyKeyValueStore legacy,
+}) async {
+  final store = DriftProfileStore(db);
+  try {
+    final raw = await legacy.getString(kLegacyProfileKey);
+    if (raw != null && raw.isNotEmpty) {
+      final decoded = jsonDecode(raw);
+      if (decoded is Map<String, dynamic> && decoded.isNotEmpty) {
+        await store.saveProfileMap(decoded);
+      }
+    }
+  } catch (_) {
+    // Corrupt prefs profile: keep the Drift copy.
+  }
+  for (final key in kMigratedStringKeys) {
+    try {
+      if (await store.getString(key) != null) continue;
+      final value = await legacy.getString(key);
+      if (value != null) await store.setString(key, value);
+    } catch (_) {}
+  }
+  for (final key in kMigratedBoolKeys) {
+    try {
+      if (await store.getString(key) != null) continue;
+      final value = await legacy.getBool(key);
+      if (value != null) await store.setBool(key, value);
+    } catch (_) {}
+  }
+}

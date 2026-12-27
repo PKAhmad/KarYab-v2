@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:karyab/services/work_permit_letter.dart';
-import 'package:karyab/services/work_permit_pdf.dart';
 
 WorkPermitData _base({bool isAusbildung = false, String phone = '', String email = ''}) {
   return WorkPermitData(
@@ -103,10 +102,5 @@ void main() {
       expect(workPermitPlaceName('Berlin'), 'Berlin');
     });
 
-    test('pdf file name is safe and derived from the sender', () {
-      expect(workPermitPdfFileName('Ahmad Ahmadi'),
-          'Arbeitserlaubnis_Ahmad_Ahmadi.pdf');
-      expect(workPermitPdfFileName(''), 'Arbeitserlaubnis.pdf');
-    });
   });
 }

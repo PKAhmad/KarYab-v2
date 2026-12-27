@@ -10,12 +10,13 @@
     <!-- Legacy storage write: only for the direct-path PDF save fallback on
          Android 9/10 (API 28-29, see pdf_save_helper.dart). Android 11+
          saves through MediaStore and needs no storage permission. The
-         maxSdkVersion 29 half of the Android 10 PDF-save fix (the other
-         half is requestLegacyExternalStorage below). -->
+         maxSdkVersion 29. Phase 33 removed the legacy-external-storage flag:
+         API 30+ saves via MediaStore, API 28-29 direct write with this
+         permission; legacy mode is ignored on modern Android anyway. -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="29"/>
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
-        android:maxSdkVersion="32"/>
+    <!-- Phase 33: no READ_EXTERNAL_STORAGE. File/photo picking uses the
+         system picker (SAF / photo picker), which needs no permission. -->
     <!-- Phase 31: no TTS_SERVICE query. The app never looks for
          voices installed on the phone (CEO rule 2026-12-25); voice
          comes from prerecorded clips and later Azure. -->
@@ -32,7 +33,6 @@
         android:label="KarYab"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
-        android:requestLegacyExternalStorage="true"
         android:usesCleartextTraffic="false"
         android:allowBackup="false"
         android:fullBackupContent="@xml/full_backup_content"

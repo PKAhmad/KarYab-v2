@@ -1,7 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../ui/karyab_ui.dart';
+
+/// Phase 33 navigation policy for the in-app browser. Only HTTPS pages
+/// may load inside the app: job-posting and course links are untrusted
+/// input, and a file/content/javascript/data URL inside an app-branded
+/// screen is a phishing/local-file risk for low-literacy users.
+/// mailto/tel are handed to the system apps instead. JavaScript stays
+/// enabled (application forms and BAMF/VHS need it) but no JS channel
+/// is exposed, so pages cannot reach app data.
+bool isAllowedInAppNavigation(Uri uri) =>
+    uri.scheme == 'https' && uri.host.isNotEmpty;
+
+bool isExternalHandoff(Uri uri) =>
+    uri.scheme == 'mailto' || uri.scheme == 'tel';
 
 class InAppBrowserScreen extends StatefulWidget {
   final String url;
@@ -31,6 +45,16 @@ class _InAppBrowserScreenState extends State<InAppBrowserScreen> {
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setNavigationDelegate(
         NavigationDelegate(
+          onNavigationRequest: (request) {
+            final uri = Uri.tryParse(request.url);
+            if (uri != null && isAllowedInAppNavigation(uri)) {
+              return NavigationDecision.navigate;
+            }
+            if (uri != null && isExternalHandoff(uri)) {
+              launchUrl(uri, mode: LaunchMode.externalApplication);
+            }
+            return NavigationDecision.prevent;
+          },
           onPageStarted: (url) {
             setState(() => _isLoading = true);
           },
@@ -41,8 +65,14 @@ class _InAppBrowserScreenState extends State<InAppBrowserScreen> {
             setState(() => _isLoading = false);
           },
         ),
-      )
-      ..loadRequest(Uri.parse(widget.url));
+      );
+    final initial = Uri.tryParse(widget.url);
+    if (initial != null && isAllowedInAppNavigation(initial)) {
+      _controller.loadRequest(initial);
+    } else {
+      // Non-HTTPS start URL: never load it in-app (Phase 33 policy).
+      _isLoading = false;
+    }
   }
 
   @override

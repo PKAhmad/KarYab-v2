@@ -7,7 +7,6 @@ import '../ui/karyab_ui.dart';
 import 'package:http/http.dart' as http;
 import '../data/karyab_data.dart';
 import '../models/user_profile.dart';
-import '../services/analytics_service.dart';
 import '../services/cv_completion.dart';
 import '../services/profile_summary_bank.dart';
 import '../services/tts_service.dart';
@@ -166,7 +165,6 @@ class _AusbildungCvQuestionnaireScreenState
     super.initState();
     _lang = widget.language;
     _voiceMode = widget.voiceMode;
-    AnalyticsService().logScreen('ausbildung_cv_questionnaire');
     TtsService().addListener(_onSoundChange);
     // Only reload previous answers in edit mode - a fresh "Create CV" pass
     // (isEditMode: false, the default) starts blank except for the shared

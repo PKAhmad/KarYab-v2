@@ -10,7 +10,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../data/karyab_data.dart';
 import '../models/user_profile.dart';
 import '../providers/language_provider.dart';
-import '../services/analytics_service.dart';
 import '../services/cv_completion.dart';
 import '../services/profile_summary_bank.dart';
 import '../services/tts_service.dart';
@@ -177,7 +176,6 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
   void initState() {
     super.initState();
     _voiceMode = widget.voiceMode;
-    AnalyticsService().logScreen('questionnaire');
     _lang = widget.language;
     TtsService().addListener(_onTtsChange);
     _initVoiceMode();

@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Phase 33: narrowed from external/files/cache roots. Every file the
+     app shares or attaches is staged in the temp (cache) directory
+     first, including a copy of an uploaded CV. Nothing outside the
+     cache can be granted through this provider, so the Drift database
+     and user files are unreachable even if a share path is wrong. -->
 <paths>
-    <external-path name="external" path="."/>
     <cache-path name="cache" path="."/>
-    <files-path name="files" path="."/>
-    <external-files-path name="external_files" path="."/>
 </paths>
