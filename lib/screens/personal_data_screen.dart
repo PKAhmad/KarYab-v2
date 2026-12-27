@@ -9,6 +9,8 @@ import 'package:permission_handler/permission_handler.dart';
 
 import '../data/karyab_data.dart';
 import '../services/analytics_service.dart';
+import '../services/official_letter.dart';
+import '../services/official_letter_strings.dart';
 import '../services/tts_service.dart';
 import 'ausbildung_cv_questionnaire_screen.dart';
 import 'questionnaire_screen.dart';
@@ -151,6 +153,16 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
     final phone = _phoneCtrl.text.trim();
     if (name.isEmpty || phone.isEmpty || _country == null) {
       setState(() => _error = _requiredMsg);
+      return;
+    }
+    // Phase 32: email is optional, but a typed one must be valid -
+    // the emulator test saved a garbage concatenated address that
+    // then landed in the official letter. Reuses the Official
+    // Letters message (7 languages, clips already recorded).
+    final email = _emailCtrl.text.trim();
+    if (email.isNotEmpty && !isValidOfficeEmail(email)) {
+      setState(() => _error = OfficialLetterStrings.emailInvalid(_lang));
+      if (_showSpeaker) _speak(OfficialLetterStrings.emailInvalid(_lang));
       return;
     }
     setState(() {

@@ -406,7 +406,10 @@ class _KDockOverlayState extends State<KDockOverlay> {
         }
         break;
       case 1:
-        navigator.pushNamed('/jobfinder', arguments: lang);
+        navigator.pushNamed(
+          '/jobfinder',
+          arguments: {'language': lang, 'voiceMode': voiceMode},
+        );
         break;
       case 2:
         navigator.pushNamed(
@@ -512,7 +515,13 @@ class _KDockOverlayState extends State<KDockOverlay> {
                   else
                     PositionedDirectional(
                       end: 16,
-                      bottom: bottomInset + 16,
+                      // Phase 32: sit ABOVE the screens' bottom CTA
+                      // bars (Continue / Save PDF), not on top of
+                      // them (emulator test: dots covered the bar's
+                      // end and the Save PDF label). The expanded
+                      // dock still overlays temporarily until tapped
+                      // away, which is the CEO's menu behaviour.
+                      bottom: bottomInset + 88,
                       child: Semantics(
                         button: true,
                         label: dockMoreLabel(lang),

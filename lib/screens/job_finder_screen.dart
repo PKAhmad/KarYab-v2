@@ -2076,7 +2076,13 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
     final dist = _distanceLabel(job);
     final icon = _jobTypeIcon(job.title);
     final voice = widget.voiceMode;
-    final showSpeakerOnCard = voice && (_lang == 'ps' || _lang == 'fa' || _lang == 'ar' || _lang == 'ur');
+    // Phase 32: the card speaker follows the voice guidance choice,
+    // not the education mode. An educated user who kept voice
+    // guidance on (welcome toggle) gets the speaker on the compact
+    // card too; voice off = no speaker, as before.
+    final showSpeakerOnCard =
+        (voice || TtsService().soundEnabled) &&
+            (_lang == 'ps' || _lang == 'fa' || _lang == 'ar' || _lang == 'ur');
 
     return KGlassCard(
       borderRadius: 18,
@@ -2084,13 +2090,41 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
       onTap: () => _openJobDirect(job),
       child: voice
           ? _buildVoiceCard(job, dist, icon, showSpeakerOnCard, isRtl)
-          : _buildCompactCard(job, dist, icon, isRtl),
+          : _buildCompactCard(job, dist, icon, showSpeakerOnCard, isRtl),
+    );
+  }
+
+  Widget _cardSpeaker(_Job job) {
+    return GestureDetector(
+      onTap: () {
+        final speech = jobCardSpeech(_lang, job.title, job.company);
+        // Phase 32: honest feedback when no voice yet.
+        speakDynamicWithFeedback(context, speech.text, speech.lang, _lang);
+      },
+      child: Container(
+        width: 36,
+        height: 36,
+        decoration: BoxDecoration(
+          color: KColors.mint,
+          shape: BoxShape.circle,
+          border: Border.all(
+            color: _green.withValues(alpha: 0.3),
+            width: 1,
+          ),
+        ),
+        child: const Icon(
+          Icons.volume_up_rounded,
+          color: _green,
+          size: 18,
+        ),
+      ),
     );
   }
 
   // ── Compact card (educated) ────────────────────────────────────────────────
 
-  Widget _buildCompactCard(_Job job, String dist, IconData icon, bool isRtl) {
+  Widget _buildCompactCard(
+      _Job job, String dist, IconData icon, bool showSpeaker, bool isRtl) {
     return Row(
       textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -2131,11 +2165,11 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
                   ),
                   const SizedBox(width: 3),
                   Expanded(
-                    child: Text(
+                    // Phase 32: PLZ/city is LTR data ("10119 Berlin"
+                    // showed reversed in RTL).
+                    child: KLtrText(
                       dist,
-                      textDirection: isRtl
-                          ? TextDirection.rtl
-                          : TextDirection.ltr,
+                      textAlign: isRtl ? TextAlign.right : TextAlign.left,
                       style: const TextStyle(color: _muted, fontSize: 12),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -2146,6 +2180,10 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
             ],
           ),
         ),
+        if (showSpeaker) ...[
+          const SizedBox(width: 4),
+          _cardSpeaker(job),
+        ],
         const SizedBox(width: 4),
         IconButton(
           icon: Icon(
@@ -2214,29 +2252,7 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
             ),
             if (showSpeaker) ...[
               const SizedBox(width: 10),
-              GestureDetector(
-                onTap: () {
-                  final speech = jobCardSpeech(_lang, job.title, job.company);
-                  TtsService().speakDynamic(speech.text, speech.lang);
-                },
-                child: Container(
-                  width: 36,
-                  height: 36,
-                  decoration: BoxDecoration(
-                    color: KColors.mint,
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: _green.withValues(alpha: 0.3),
-                      width: 1,
-                    ),
-                  ),
-                  child: const Icon(
-                    Icons.volume_up_rounded,
-                    color: _green,
-                    size: 18,
-                  ),
-                ),
-              ),
+              _cardSpeaker(job),
             ],
           ],
         ),
@@ -2247,9 +2263,9 @@ class _JobFinderScreenState extends State<JobFinderScreen> {
             const Icon(Icons.location_on_rounded, color: _muted, size: 14),
             const SizedBox(width: 4),
             Expanded(
-              child: Text(
+              child: KLtrText(
                 dist,
-                textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
+                textAlign: isRtl ? TextAlign.right : TextAlign.left,
                 style: const TextStyle(color: _muted, fontSize: 12),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,

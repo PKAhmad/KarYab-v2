@@ -805,7 +805,12 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
     _lang = context.watch<LanguageProvider>().language;
     final isRtl = _lang == 'ps' || _lang == 'fa' || _lang == 'ar' || _lang == 'ur';
 
-    return PopScope(
+    // Phase 32: this screen missed the Directionality sweep, so in
+    // Pashto the back button sat top-left pointing left while every
+    // other screen has it top-right pointing right.
+    return KDirectionality(
+      language: _lang,
+      child: PopScope(
       canPop: true,
       onPopInvokedWithResult: (didPop, result) {
         TtsService().stop();
@@ -850,6 +855,7 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
           ],
         ),
       ),
+      ),
     );
   }
 
@@ -861,7 +867,11 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
       child: Row(
         children: [
           KNavButton(
-            icon: Icons.arrow_back_ios_new_rounded,
+            // Phase 32: back points right in RTL (top-right corner
+            // via the KDirectionality wrap in build).
+            icon: (_lang == 'ps' || _lang == 'fa' || _lang == 'ar' || _lang == 'ur')
+                ? Icons.arrow_forward_ios_rounded
+                : Icons.arrow_back_ios_new_rounded,
             onTap: () {
               TtsService().stop();
               Navigator.pop(context);
@@ -1613,8 +1623,9 @@ class _AusbildungScreenState extends State<AusbildungScreen> {
                     ),
                     const SizedBox(width: 3),
                     Expanded(
-                      child: Text(
+                      child: KLtrText(
                         job.locationDisplay,
+                        textAlign: isRtl ? TextAlign.right : TextAlign.left,
                         style: const TextStyle(color: _muted, fontSize: 12),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,

@@ -135,6 +135,56 @@ class KLtrText extends StatelessWidget {
   }
 }
 
+/// A generated German letter shown inside a right-to-left UI.
+///
+/// Phase 32 (emulator test 2026-12-27): the review screen rendered
+/// the German letter right-aligned with punctuation flipped to the
+/// line start (",Sehr geehrte Damen und Herren", ".dürfen") because
+/// the ambient direction was RTL. German documents are always LTR,
+/// left-aligned, whatever the UI language. Display only; the PDF
+/// text is untouched.
+class KGermanLetterText extends StatelessWidget {
+  final String text;
+  final TextStyle? style;
+
+  const KGermanLetterText(this.text, {super.key, this.style});
+
+  @override
+  Widget build(BuildContext context) {
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: SelectableText(
+        text,
+        textAlign: TextAlign.left,
+        style: style ??
+            const TextStyle(
+              color: KColors.navy,
+              fontSize: 13.5,
+              height: 1.5,
+            ),
+      ),
+    );
+  }
+}
+
+/// Flutter [Locale] for a UI language code, for framework widgets
+/// that localise themselves (date picker, Phase 32). All seven UI
+/// languages are supported by flutter_localizations; unknown codes
+/// fall back to English.
+Locale karyabLocale(String language) {
+  switch (language) {
+    case 'ps':
+    case 'fa':
+    case 'ar':
+    case 'ur':
+    case 'tr':
+    case 'de':
+      return Locale(language);
+    default:
+      return const Locale('en');
+  }
+}
+
 // ── Background ───────────────────────────────────────────────────────────────
 
 class KOrb extends StatelessWidget {
@@ -417,6 +467,10 @@ class KLanguageDropdown extends StatelessWidget {
   Widget build(BuildContext context) {
     return PopupMenuButton<String>(
       onSelected: onSelect,
+      // Phase 32: the app theme is dark, so the menu surface came
+      // out navy while the item text is navy too - unreadable on
+      // device. Pin the menu to white; item colours stay as designed.
+      color: Colors.white,
       position: PopupMenuPosition.under,
       padding: EdgeInsets.zero,
       itemBuilder: (context) => [

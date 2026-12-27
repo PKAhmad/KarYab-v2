@@ -470,7 +470,14 @@ class _CvPreviewScreenState extends State<CvPreviewScreen> {
           'questionnaire_full_name', widget.profile.fullName);
     } catch (_) {}
     if (!mounted) return;
-    Navigator.pushNamed(context, '/jobfinder', arguments: lang);
+    Navigator.pushNamed(
+      context,
+      '/jobfinder',
+      arguments: {
+        'language': lang,
+        'voiceMode': context.read<LanguageProvider>().voiceMode,
+      },
+    );
   }
 
   // ── Build ─────────────────────────────────────────────────────────────────

@@ -193,8 +193,10 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
       String? dashContinueName;
       int? dashContinuePercent;
       if (profileMap != null && profileMap.isNotEmpty) {
-        final jobPct = cvCompletionPercent(profileMap, 'job');
-        final ausPct = cvCompletionPercent(profileMap, 'ausbildung');
+        // Phase 32: include the personal-data step, else home
+        // shows 0% right after it is saved.
+        final jobPct = profileCompletionPercent(profileMap, 'job');
+        final ausPct = profileCompletionPercent(profileMap, 'ausbildung');
         dashPercent = jobPct > ausPct ? jobPct : ausPct;
       }
       try {
@@ -652,7 +654,13 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
       case 0:
         break; // Already home.
       case 1:
-        Navigator.pushNamed(context, '/jobfinder', arguments: _lang);
+        Navigator.pushNamed(
+          context,
+          '/jobfinder',
+          // Phase 32: voiceMode was dropped here, so job cards
+          // never showed their speaker for voice users.
+          arguments: {'language': _lang, 'voiceMode': _voiceMode},
+        );
         break;
       case 2:
         Navigator.pushNamed(
@@ -726,7 +734,11 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
               )
             : null,
         onTap: () => _selectCard('jobs', () {
-          Navigator.pushNamed(context, '/jobfinder', arguments: _lang);
+          Navigator.pushNamed(
+            context,
+            '/jobfinder',
+            arguments: {'language': _lang, 'voiceMode': _voiceMode},
+          );
         }),
       ),
     );

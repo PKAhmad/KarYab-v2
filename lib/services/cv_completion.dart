@@ -89,6 +89,29 @@ int cvCompletionPercent(Map<String, dynamic> payload, String kind) {
   return (done * 100 / sections.length).round();
 }
 
+/// True when the shared personal-data step has been saved (name plus
+/// at least one contact/address field).
+bool personalDataFilled(Map<String, dynamic> payload) {
+  if (!_filled(payload, 'fullName')) return false;
+  return _filled(payload, 'phone') ||
+      _filled(payload, 'email') ||
+      _filled(payload, 'city') ||
+      _filled(payload, 'street') ||
+      _filled(payload, 'country');
+}
+
+/// Home profile percent: CV sections plus the personal-data step as
+/// one more section. Phase 32 (emulator test): home showed 0% after
+/// the personal step was saved because cvCompletionPercent only
+/// counts CV sections, none of which the personal step fills.
+int profileCompletionPercent(Map<String, dynamic> payload, String kind) {
+  final sections = cvSectionKeys(kind);
+  final total = sections.length + 1;
+  final done = sections.where((s) => cvSectionFilled(payload, kind, s)).length +
+      (personalDataFilled(payload) ? 1 : 0);
+  return (done * 100 / total).round();
+}
+
 /// True when the document is not a wizard draft: either finished via the
 /// wizard, or created before wizard bookkeeping existed.
 bool cvDocumentFinished(Map<String, dynamic> payload) {

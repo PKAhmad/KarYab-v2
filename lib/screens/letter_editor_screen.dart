@@ -1545,6 +1545,8 @@ class _LetterEditorScreenState extends State<LetterEditorScreen> {
               Text(
                 block.text,
                 textDirection: TextDirection.ltr,
+                // Phase 32: German block left-aligned in RTL UI.
+                textAlign: TextAlign.left,
                 style: const TextStyle(
                   color: KColors.navy,
                   fontSize: 13.5,

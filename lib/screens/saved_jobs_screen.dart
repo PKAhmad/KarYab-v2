@@ -303,7 +303,7 @@ class _SavedJobsScreenState extends State<SavedJobsScreen> {
                         isRtl: _isRtl,
                       ),
                       const SizedBox(height: 4),
-                      Text(
+                      KLtrText(
                         job.location,
                         style: const TextStyle(color: _muted, fontSize: 12),
                         maxLines: 1,
@@ -753,7 +753,7 @@ class _SavedSearchResultsScreenState extends State<SavedSearchResultsScreen> {
                         isRtl: _isRtl,
                       ),
                       const SizedBox(height: 4),
-                      Text(
+                      KLtrText(
                         job.locationDisplay,
                         style: const TextStyle(color: _muted, fontSize: 12),
                         maxLines: 1,

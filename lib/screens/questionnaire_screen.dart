@@ -2993,7 +2993,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
                                   // are untranslated proper nouns (e.g.
                                   // "Amazon"), valid to speak for Dari too.
                                   if (_lang == 'ps' || _lang == 'fa' || _lang == 'ar' || _lang == 'ur') {
-                                    TtsService().speakDynamic(name, _lang);
+                                    speakDynamicWithFeedback(context, name, _lang, _lang);
                                   }
                                 },
                                 child: Container(

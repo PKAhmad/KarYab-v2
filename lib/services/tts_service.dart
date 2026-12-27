@@ -282,12 +282,20 @@ Future<void> speakDynamicWithFeedback(
 ) async {
   final ok = await TtsService().speakDynamic(text, speakLanguage);
   if (!ok && context.mounted && TtsService().soundEnabled) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(VoiceUnavailableStrings.message(uiLanguage)),
-        duration: const Duration(seconds: 4),
-      ),
-    );
+    // Phase 32: floating, raised above the screens' bottom CTA bars
+    // and the three-dots button - the fixed bottom snackbar was
+    // hidden behind them on the letter review screen (emulator
+    // test: German Listen looked silent with no feedback).
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(VoiceUnavailableStrings.message(uiLanguage)),
+          duration: const Duration(seconds: 4),
+          behavior: SnackBarBehavior.floating,
+          margin: const EdgeInsets.fromLTRB(16, 0, 16, 110),
+        ),
+      );
   }
 }
 

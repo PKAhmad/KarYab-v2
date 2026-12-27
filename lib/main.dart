@@ -2,6 +2,7 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 
 import 'constants/app_colors.dart';
@@ -94,6 +95,25 @@ class KarYabApp extends StatelessWidget {
           ),
         ],
       ),
+      // Phase 32: framework localisation delegates so self-localising
+      // widgets (the date picker) can render in the UI language via
+      // an explicit locale. The app locale itself stays unset: the
+      // ambient direction remains LTR and screens wrap themselves in
+      // KDirectionality as before.
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const [
+        Locale('en'),
+        Locale('ps'),
+        Locale('fa'),
+        Locale('ar'),
+        Locale('ur'),
+        Locale('tr'),
+        Locale('de'),
+      ],
       initialRoute: '/welcome',
       theme: ThemeData(
         brightness: Brightness.dark,
@@ -116,7 +136,13 @@ class KarYabApp extends StatelessWidget {
         // upward drift, so card-to-detail navigation feels like one
         // continuous surface. Reduced motion is honoured by the
         // framework's animation system on the device.
+        // Phase 32: settings MUST be passed through. Without them
+        // every fade route reported a null name, so the Phase 30
+        // dock overlay never recognised home/onboarding and drew
+        // its three-dots button over the home dock's More item
+        // (emulator test 2026-12-27: label hidden, dots on home).
         PageRouteBuilder<dynamic> fade(Widget screen) => PageRouteBuilder(
+              settings: settings,
               pageBuilder: (_, __, ___) => screen,
               transitionsBuilder: (_, animation, __, child) {
                 final curved = CurvedAnimation(

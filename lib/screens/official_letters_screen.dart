@@ -681,6 +681,8 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
     final now = DateTime.now();
     final picked = await showDatePicker(
       context: context,
+      // Phase 32: picker in the UI language, not always English.
+      locale: karyabLocale(_lang),
       initialDate: now,
       firstDate: now.subtract(const Duration(days: 365 * 2)),
       lastDate: now.add(const Duration(days: 365 * 2)),
@@ -1360,6 +1362,11 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
                 Switch(
                   value: _isAusbildung,
                   activeThumbColor: KColors.green,
+                  // Phase 32: default is OFF (verified); make the
+                  // off state visibly grey - the dark-theme default
+                  // navy track read as ON in the emulator test.
+                  inactiveThumbColor: Colors.white,
+                  inactiveTrackColor: KColors.border,
                   onChanged: (v) => setState(() => _isAusbildung = v),
                 ),
                 Expanded(
@@ -1671,14 +1678,9 @@ class _OfficialLettersScreenState extends State<OfficialLettersScreen> {
         KGlassSurface(
           borderRadius: 20,
           padding: const EdgeInsets.all(16),
-          child: SelectableText(
-            letter,
-            style: const TextStyle(
-              color: KColors.navy,
-              fontSize: 13.5,
-              height: 1.5,
-            ),
-          ),
+          // Phase 32: German letter is LTR/left-aligned even in an
+          // RTL UI (was right-aligned, punctuation flipped).
+          child: KGermanLetterText(letter),
         ),
         const SizedBox(height: 14),
         KGlassCard(

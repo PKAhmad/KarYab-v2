@@ -192,6 +192,8 @@ class _WorkPermitScreenState extends State<WorkPermitScreen> {
     final now = DateTime.now();
     final picked = await showDatePicker(
       context: context,
+      // Phase 32: picker in the UI language, not always English.
+      locale: karyabLocale(_lang),
       initialDate: now,
       firstDate: now.subtract(const Duration(days: 365)),
       lastDate: now.add(const Duration(days: 365 * 2)),
@@ -550,6 +552,9 @@ class _WorkPermitScreenState extends State<WorkPermitScreen> {
               Switch(
                 value: _isAusbildung,
                 activeThumbColor: KColors.green,
+                // Phase 32: visibly-grey off state (default OFF).
+                inactiveThumbColor: Colors.white,
+                inactiveTrackColor: KColors.border,
                 onChanged: (v) => setState(() => _isAusbildung = v),
               ),
               Expanded(
@@ -615,14 +620,8 @@ class _WorkPermitScreenState extends State<WorkPermitScreen> {
         KGlassSurface(
           borderRadius: 20,
           padding: const EdgeInsets.all(16),
-          child: SelectableText(
-            letter,
-            style: const TextStyle(
-              color: KColors.navy,
-              fontSize: 13.5,
-              height: 1.5,
-            ),
-          ),
+          // Phase 32: German letter LTR/left-aligned in RTL UI.
+          child: KGermanLetterText(letter),
         ),
       ],
     );
